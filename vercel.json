@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!googled9221f00fb2d9c19\\.html).*)",
+      "source": "/((?!.*\\.).*)",
       "destination": "/index.html"
     }
   ]
