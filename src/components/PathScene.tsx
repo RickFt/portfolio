@@ -1,4 +1,4 @@
-import { Bloom, EffectComposer, Noise, Vignette } from "@react-three/postprocessing"
+import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { RefObject } from "react"
@@ -55,24 +55,6 @@ function flightHeight(x: number, z: number) {
   const warpZ = fbm(x * 0.16 + 19.2, z * 0.16 - 7.4)
   const hills = fbm(x * 0.045 + warp * 0.85, z * 0.045 + warpZ * 0.85)
   return hills * 4.4
-}
-
-const springA = new THREE.Vector3()
-const springB = new THREE.Vector3()
-
-function springToward(
-  current: THREE.Vector3,
-  velocity: THREE.Vector3,
-  target: THREE.Vector3,
-  omega: number,
-  dt: number,
-) {
-  const decay = Math.exp(-omega * dt)
-  springA.copy(current).sub(target)
-  springB.copy(velocity).addScaledVector(springA, omega)
-  springA.addScaledVector(springB, dt).multiplyScalar(decay)
-  velocity.copy(springB).multiplyScalar(decay).addScaledVector(springA, -omega)
-  current.copy(target).add(springA)
 }
 
 const ROUTE = new THREE.CatmullRomCurve3(
@@ -373,87 +355,71 @@ function Stars({ lite }: { lite: boolean }) {
   )
 }
 
-function Flight({ progress }: { progress: RefObject<number> }) {
+function Flight({
+  progress,
+  ride,
+}: {
+  progress: RefObject<number>
+  ride: boolean
+}) {
   const camera = useThree((state) => state.camera)
-  const smooth = useRef(0)
+  const smooth = useRef(0.08)
   const ready = useRef(false)
   const reduce = useRef(false)
-  const lastTarget = useRef(0)
-  const scrollDir = useRef(1)
+  const height = useRef(12)
   const point = useMemo(() => new THREE.Vector3(), [])
   const ahead = useMemo(() => new THREE.Vector3(), [])
   const tangent = useMemo(() => new THREE.Vector3(), [])
   const desired = useMemo(() => new THREE.Vector3(), [])
-  const gaze = useMemo(() => new THREE.Vector3(0.9, 0, 0), [])
   const look = useMemo(() => new THREE.Vector3(), [])
   const lookCurrent = useMemo(() => new THREE.Vector3(), [])
-  const velocity = useMemo(() => new THREE.Vector3(), [])
-  const lookVelocity = useMemo(() => new THREE.Vector3(), [])
+  const posCurrent = useMemo(() => new THREE.Vector3(), [])
 
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   }, [])
 
   useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.033)
-    const target = reduce.current ? 0.05 : THREE.MathUtils.clamp(progress.current, 0, 1)
-    const targetDelta = target - lastTarget.current
-    if (Math.abs(targetDelta) > 0.22) {
-      velocity.set(0, 0, 0)
-      lookVelocity.set(0, 0, 0)
-      smooth.current = THREE.MathUtils.lerp(smooth.current, target, 0.35)
-    }
-    if (Math.abs(targetDelta) > 0.0008) {
-      const nextDir = Math.sign(targetDelta)
-      if (nextDir !== 0 && nextDir !== scrollDir.current) {
-        scrollDir.current = nextDir
-        velocity.multiplyScalar(0.08)
-        lookVelocity.multiplyScalar(0.08)
-      } else if (nextDir !== 0) {
-        scrollDir.current = nextDir
-      }
-    }
-    lastTarget.current = target
-
-    const next = THREE.MathUtils.damp(smooth.current, target, reduce.current ? 8 : 2.4, dt)
-    const maxStep = (Math.abs(target - smooth.current) > 0.18 ? 0.55 : 0.9) * dt
-    const step = THREE.MathUtils.clamp(next - smooth.current, -maxStep, maxStep)
-    if (Math.abs(step) >= maxStep - 1e-6) {
-      velocity.multiplyScalar(0.35)
-      lookVelocity.multiplyScalar(0.35)
-    }
-    smooth.current += step
+    const dt = Math.min(delta, 0.05)
+    // Always look forward on the path. Reverse scroll only slides back — no camera flip.
+    const target = reduce.current || !ride ? 0.12 : THREE.MathUtils.clamp(progress.current, 0, 0.92)
+    smooth.current = THREE.MathUtils.damp(smooth.current, target, reduce.current ? 4 : 1.35, dt)
 
     const t = smooth.current
-    const travel = Math.min(Math.max(t, 0), 0.985)
-    const lookLead = scrollDir.current * 0.1
-    const lookT = THREE.MathUtils.clamp(travel + lookLead, 0, 1)
+    const travel = THREE.MathUtils.clamp(t, 0, 0.97)
+    const lookT = Math.min(travel + 0.085, 1)
     ROUTE.getPointAt(travel, point)
     ROUTE.getPointAt(lookT, ahead)
     ROUTE.getTangentAt(travel, tangent)
-    if (scrollDir.current < 0) tangent.multiplyScalar(-1)
 
-    const cruise = THREE.MathUtils.smoothstep(t, 0.0, 0.7)
-    const lift = THREE.MathUtils.lerp(11.2, 7.1, cruise)
-    const back = THREE.MathUtils.lerp(7.2, 5.6, cruise)
+    const cruise = THREE.MathUtils.smoothstep(t, 0, 0.75)
+    const lift = THREE.MathUtils.lerp(10.5, 8.2, cruise)
+    const back = THREE.MathUtils.lerp(6.8, 5.8, cruise)
+    // Terrain only nudges altitude — no hard tracking of every hill.
+    const ground = flightHeight(point.x - tangent.x * back, point.z - tangent.z * back)
+    const wantedY = THREE.MathUtils.lerp(lift + 1.2, ground * 0.22 + lift, 0.35)
+    height.current = THREE.MathUtils.damp(height.current, wantedY, 1.1, dt)
+
     desired.copy(point).addScaledVector(tangent, -back)
-    desired.y = flightHeight(desired.x, desired.z) + lift
-    ahead.y = flightHeight(ahead.x, ahead.z) + THREE.MathUtils.lerp(8.4, 3.4, cruise)
-    look.copy(ahead).add(gaze)
+    desired.y = height.current
+    look.copy(ahead)
+    look.y = height.current - THREE.MathUtils.lerp(1.8, 2.6, cruise)
 
-    if (!ready.current || reduce.current) {
-      camera.position.copy(desired)
+    if (!ready.current) {
+      posCurrent.copy(desired)
       lookCurrent.copy(look)
-      velocity.set(0, 0, 0)
-      lookVelocity.set(0, 0, 0)
       ready.current = true
     } else {
-      springToward(camera.position, velocity, desired, 2.05, dt)
-      springToward(lookCurrent, lookVelocity, look, 2.25, dt)
-      const maxSpeed = 18
-      if (velocity.length() > maxSpeed) velocity.setLength(maxSpeed)
-      if (lookVelocity.length() > maxSpeed) lookVelocity.setLength(maxSpeed)
+      // Pure damp — no spring, no overshoot.
+      posCurrent.x = THREE.MathUtils.damp(posCurrent.x, desired.x, 1.6, dt)
+      posCurrent.y = THREE.MathUtils.damp(posCurrent.y, desired.y, 1.6, dt)
+      posCurrent.z = THREE.MathUtils.damp(posCurrent.z, desired.z, 1.6, dt)
+      lookCurrent.x = THREE.MathUtils.damp(lookCurrent.x, look.x, 1.8, dt)
+      lookCurrent.y = THREE.MathUtils.damp(lookCurrent.y, look.y, 1.8, dt)
+      lookCurrent.z = THREE.MathUtils.damp(lookCurrent.z, look.z, 1.8, dt)
     }
+
+    camera.position.copy(posCurrent)
     camera.up.set(0, 1, 0)
     camera.lookAt(lookCurrent)
   })
@@ -462,23 +428,24 @@ function Flight({ progress }: { progress: RefObject<number> }) {
 }
 
 function PostFX({ lite }: { lite: boolean }) {
-  if (lite) {
-    return (
-      <EffectComposer multisampling={0} enableNormalPass={false}>
-        <Vignette eskil={false} offset={0.18} darkness={0.48} />
-      </EffectComposer>
-    )
-  }
+  if (lite) return null
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      <Bloom intensity={0.22} luminanceThreshold={0.72} luminanceSmoothing={0.28} mipmapBlur />
-      <Noise opacity={0.018} />
-      <Vignette eskil={false} offset={0.16} darkness={0.5} />
+      <Bloom intensity={0.12} luminanceThreshold={0.78} luminanceSmoothing={0.35} mipmapBlur />
+      <Vignette eskil={false} offset={0.2} darkness={0.42} />
     </EffectComposer>
   )
 }
 
-function Scene({ progress, lite }: { progress: RefObject<number>; lite: boolean }) {
+function Scene({
+  progress,
+  lite,
+  ride,
+}: {
+  progress: RefObject<number>
+  lite: boolean
+  ride: boolean
+}) {
   return (
     <>
       <Sky />
@@ -487,30 +454,33 @@ function Scene({ progress, lite }: { progress: RefObject<number>; lite: boolean 
       <Terrain lite={lite} />
       <Water />
       <River />
-      <Flight progress={progress} />
+      <Flight progress={progress} ride={ride} />
       <PostFX lite={lite} />
     </>
   )
 }
 
-export function PathScene() {
+export function PathScene({ ride = true }: { ride?: boolean }) {
   const progress = useRef(0)
-  const lite = useRef(false)
-  const [, bump] = useState(0)
+  const [lite, setLite] = useState(false)
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 900px), (prefers-reduced-motion: reduce)")
-    const sync = () => {
-      lite.current = mq.matches
-      bump((value) => value + 1)
-    }
+    const sync = () => setLite(mq.matches)
     sync()
     mq.addEventListener("change", sync)
 
     let ticking = false
     const update = () => {
+      if (!ride) {
+        progress.current = 0.12
+        ticking = false
+        return
+      }
       const max = document.documentElement.scrollHeight - window.innerHeight
-      progress.current = max > 0 ? window.scrollY / max : 0
+      // Cap how far a short page can yank the camera.
+      const raw = max > 0 ? window.scrollY / max : 0
+      progress.current = THREE.MathUtils.clamp(raw, 0, 1)
       ticking = false
     }
     const onScroll = () => {
@@ -526,24 +496,24 @@ export function PathScene() {
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", update)
     }
-  }, [])
+  }, [ride])
 
   return (
     <div className="path-scene" aria-hidden="true">
       <Canvas
-        camera={{ position: [-10, 14, 36], fov: 48, near: 0.1, far: 400 }}
-        dpr={lite.current ? [1, 1] : [1, 1.35]}
+        camera={{ position: [-10, 12, 32], fov: 46, near: 0.1, far: 400 }}
+        dpr={lite ? [1, 1] : [1, 1.25]}
         gl={{
-          antialias: !lite.current,
+          antialias: !lite,
           alpha: false,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
         }}
         onCreated={({ gl }) => {
-          gl.toneMappingExposure = 0.94
+          gl.toneMappingExposure = 0.9
         }}
       >
-        <Scene progress={progress} lite={lite.current} />
+        <Scene progress={progress} lite={lite} ride={ride} />
       </Canvas>
     </div>
   )

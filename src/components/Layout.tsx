@@ -61,7 +61,7 @@ export function Layout() {
 
   return (
     <>
-      <PathScene />
+      <PathScene ride={location.pathname === "/"} />
       <div className="path-veil" aria-hidden="true" />
       <a className="skip" href="#contenu">
         {copy.skip}

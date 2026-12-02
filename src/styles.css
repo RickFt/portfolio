@@ -1149,41 +1149,36 @@ a:hover {
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(40px);
-  filter: blur(8px);
+  transform: translateY(16px);
 }
 
 [data-reveal].is-in {
-  animation: reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .page-enter {
-  animation: page-in 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: page-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes word-in {
   from {
     opacity: 0;
-    transform: translateY(0.7em) rotate(3deg);
-    filter: blur(10px);
+    transform: translateY(0.35em);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(40px);
-    filter: blur(8px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
