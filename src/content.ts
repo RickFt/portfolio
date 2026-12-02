@@ -686,11 +686,11 @@ export const works: Work[] = [
         math: "S(mn)=n\\,S(m)+m^{2}(m+1)\\dfrac{n(n-1)}{2}+m^{3}\\,S(n-1)",
       },
       {
-        label: { fr: "Première écriture, n = 2", en: "First writing, n = 2" },
+        label: { fr: "Première écriture : n = 2 dans S(mn)", en: "First writing: n = 2 in S(mn)" },
         math: "S(2m)=2S(m)+2m^{3}+m^{2}",
       },
       {
-        label: { fr: "Seconde écriture, S(2) = 5", en: "Second writing, S(2) = 5" },
+        label: { fr: "Seconde écriture : m = 2, puis n renommé en m", en: "Second writing: m = 2, then n renamed to m" },
         math: "S(2m)=8S(m)-2m^{2}-m",
       },
       {
