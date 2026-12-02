@@ -465,19 +465,19 @@ export const missions: Mission[] = [
       fr: [
         "Développement de fonctionnalités pour des systèmes de trading critiques, et accélération d’algorithmes de traitement de flux financiers.",
         "Travail quotidien avec le front-office, les quantitatifs et les testeurs, dans un cadre réglementé : revues de code, tests unitaires, CI.",
-        "De ma propre initiative, création d’un outil centralisé de tests automatisés pour l’application, du choix des technologies jusqu’au développement.",
+        "Outil centralisé de tests automatisés pour l’application : j’ai dû porter seul tout le scope (benchmarking, choix des techs, exécution, suivi).",
       ],
       en: [
         "Feature work on critical trading systems, and faster algorithms for financial flow processing.",
         "Day-to-day work with the front office, quants and testers, in a regulated setting: code review, unit tests, CI.",
-        "On my own initiative, a centralised automated testing tool for the application, from technology choice through to full build.",
+        "A centralised automated testing tool for the application: I had to own the full scope alone (benchmarking, tech choices, execution, follow-up).",
       ],
     },
     aside: {
       title: { fr: "Interface de test", en: "Test interface" },
       text: {
-        fr: "Outil centralisé de tests automatisés pour toute l’application de prêt-emprunt. Les scénarios se lancent sur l’ensemble du système. Il reste dans le cadre de la banque.",
-        en: "A centralised automated testing tool for the whole securities-lending application. Scenarios run across the entire system. It stays inside the bank.",
+        fr: "Outil de tests automatisés pour toute l’application de prêt-emprunt. Scope complet porté seul : benchmarking, choix des technologies, build, exécution des scénarios, suivi. Il reste dans le cadre de la banque.",
+        en: "An automated testing tool for the whole securities-lending application. Full scope owned alone: benchmarking, technology choices, build, running scenarios, follow-up. It stays inside the bank.",
       },
     },
   },
