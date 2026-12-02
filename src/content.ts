@@ -126,9 +126,9 @@ export const ui: Record<
     navLabel: "Sections",
     langLabel: "Langue",
     newTab: "nouvel onglet",
-    title: "Ricky Fingoue Tanko · Ingénieur logiciel",
+    title: "Ricky Fingoue Tanko · Ingénieur produit, IA & logiciel",
     description:
-      "Ricky Fingoue Tanko, ingénieur logiciel à Rouen. Glauco AI, Altozia, Projet X, trois ans de prêt-emprunt de titres chez BNP Paribas CIB, et une recherche en topological deep learning.",
+      "Ricky Fingoue Tanko, ingénieur produit, IA et logiciel à Rouen. CTO de Glauco AI (MLOps), fondateur d’Altozia, Projet X, trois ans en finance de marché chez BNP Paribas CIB.",
     nav: [
       { href: "/#projets", label: "Produits" },
       { href: "/#travaux", label: "Travaux" },
@@ -136,11 +136,11 @@ export const ui: Record<
       { href: "/#parcours", label: "Parcours" },
       { href: "/#contact", label: "Contact" },
     ],
-    heroKicker: "Ingénieur logiciel · Rouen",
+    heroKicker: "Ingénieur produit, IA & logiciel · Rouen · remote",
     heroTitle: "Je construis des produits, et j'aime explorer comment les choses fonctionnent.",
     heroDeck:
-      "Diplômé de l’ESIGELEC. Trois ans sur une application de prêt-emprunt de titres chez BNP Paribas CIB. Co-fondateur de Glauco AI, fondateur d’Altozia. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
-    stack: "Java · Spring · Python · React · TypeScript · SQL · MLOps",
+      "Diplômé de l’ESIGELEC. Co-fondateur et CTO de Glauco AI, où je porte produit, technique et MLOps. Fondateur d’Altozia. Trois ans en finance de marché chez BNP Paribas CIB. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
+    stack: "Produit · IA / ML · MLOps · DevOps · Python · SQL · Java / Spring · React",
     facts: [
       "ESIGELEC, diplôme d’ingénieur",
       "Médecine, Université de Rouen, 2e année",
@@ -188,9 +188,9 @@ export const ui: Record<
     navLabel: "Sections",
     langLabel: "Language",
     newTab: "new tab",
-    title: "Ricky Fingoue Tanko · Software engineer",
+    title: "Ricky Fingoue Tanko · Product, AI & software engineer",
     description:
-      "Ricky Fingoue Tanko, software engineer in Rouen. Glauco AI, Altozia, Project X, three years on securities lending at BNP Paribas CIB, and ongoing work in topological deep learning.",
+      "Ricky Fingoue Tanko, product, AI and software engineer in Rouen. CTO of Glauco AI (MLOps), founder of Altozia, Project X, three years in markets at BNP Paribas CIB.",
     nav: [
       { href: "/#projets", label: "Products" },
       { href: "/#travaux", label: "Research" },
@@ -198,11 +198,11 @@ export const ui: Record<
       { href: "/#parcours", label: "Path" },
       { href: "/#contact", label: "Contact" },
     ],
-    heroKicker: "Software engineer · Rouen",
+    heroKicker: "Product, AI & software engineer · Rouen · remote",
     heroTitle: "I build products, and I like to explore how things work.",
     heroDeck:
-      "ESIGELEC Master's in engineering. Three years on a securities-lending application at BNP Paribas CIB. Co-founder of Glauco AI, founder of Altozia. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
-    stack: "Java · Spring · Python · React · TypeScript · SQL · MLOps",
+      "ESIGELEC Master's in engineering. Co-founder and CTO of Glauco AI, where I own product, engineering and MLOps. Founder of Altozia. Three years in markets at BNP Paribas CIB. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
+    stack: "Product · AI / ML · MLOps · DevOps · Python · SQL · Java / Spring · React",
     facts: [
       "ESIGELEC, Master's degree in engineering",
       "Medicine, University of Rouen, year two",
@@ -258,13 +258,16 @@ export const projects: Project[] = [
       en: "Fishing decisions for a fleet, with models in production: data pipelines, training, deployment.",
     },
     signal: { fr: "Live · MLOps", en: "Live · MLOps" },
-    role: { fr: "Co-fondateur et CTO", en: "Co-founder and CTO" },
+    role: {
+      fr: "Co-fondateur et CTO (produit, technique, MLOps)",
+      en: "Co-founder and CTO (product, engineering, MLOps)",
+    },
     period: { fr: "Depuis janvier 2026", en: "Since January 2026" },
     urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
     privacy: { fr: "Le code et les modèles restent dans la société.", en: "The code and the models stay in the company." },
     lede: {
-      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI lit des données satellitaires et des modèles, puis propose des zones possibles avec ce coût en face. Derrière le produit, je fais tourner le MLOps : pipelines de données, entraînement, calibration, et mise en production.",
-      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI reads satellite data and models, then proposes possible grounds with that cost next to them. Behind the product I run the MLOps: data pipelines, training, calibration, and putting models into production.",
+      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI est une plateforme d’IA et de données satellitaires, incubée à Neoma Venture Lab. Je gère seul le produit et toute la technique, y compris le MLOps.",
+      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI is an AI and satellite-data platform, incubated at Neoma Venture Lab. I own product and all of the engineering alone, including MLOps.",
     },
     blocks: [
       {
@@ -291,18 +294,16 @@ export const projects: Project[] = [
     ],
     did: {
       fr: [
-        "Je porte le produit et la technique : code, infra, bases, et le MLOps de bout en bout.",
-        "J’ai mis en place les pipelines de données, l’entraînement, la calibration et la mise en production des modèles.",
-        "J’ai cadré le premier produit qu’une flotte peut utiliser tout de suite, pas une démo.",
-        "Je le fais avancer avec deux associés : l’un sur les modèles de données, l’autre sur le business.",
-        "Le projet est incubé à Neoma Venture Lab. Je le présente à des investisseurs et à des mentors.",
+        "Je gère seul tout le produit et la technique : vision produit, développement, infrastructure, bases de données, déploiement des modèles d’IA.",
+        "J’ai mis en production des modèles qui prédisent l’activité maritime, avec pipelines, entraînement et calibration.",
+        "J’ai défini le MVP et je le fais évoluer rapidement ; je fais le lien entre mes deux associés, l’un sur les modèles de données, l’autre sur le business.",
+        "Je présente le projet à des investisseurs et à des mentors (Neoma Venture Lab).",
       ],
       en: [
-        "I own the product and the engineering: code, infra, databases, and end-to-end MLOps.",
-        "I set up the data pipelines, training, calibration and putting models into production.",
-        "I framed the first product a fleet can use right away, not a demo.",
-        "I keep it moving with two partners: one on the data models, one on the business.",
-        "The project is incubated at Neoma Venture Lab. I present it to investors and mentors.",
+        "I own product and engineering alone: product vision, development, infrastructure, databases, deploying AI models.",
+        "I put into production models that predict maritime activity, with pipelines, training and calibration.",
+        "I defined the MVP and iterate on it quickly; I bridge my two partners, one on data models, one on the business.",
+        "I present the project to investors and mentors (Neoma Venture Lab).",
       ],
     },
     context: {
@@ -457,43 +458,43 @@ export const missions: Mission[] = [
     },
     points: {
       fr: [
-        "Développement de fonctionnalités en Java et Spring sur l’application de prêt-emprunt.",
-        "Accélération de traitements de flux financiers.",
-        "Revues de code, tests unitaires et intégration continue, au quotidien avec le front-office, les quantitatifs et les testeurs.",
+        "Développement de fonctionnalités pour des systèmes de trading critiques, et accélération d’algorithmes de traitement de flux financiers.",
+        "Travail quotidien avec le front-office, les quantitatifs et les testeurs, dans un cadre réglementé : revues de code, tests unitaires, CI.",
+        "De ma propre initiative, création d’un outil centralisé de tests automatisés pour l’application, du choix des technologies jusqu’au développement.",
       ],
       en: [
-        "Feature work in Java and Spring on the securities-lending application.",
-        "Faster processing of financial flows.",
-        "Code review, unit tests and continuous integration, day to day with the front office, the quants and the testers.",
+        "Feature work on critical trading systems, and faster algorithms for financial flow processing.",
+        "Day-to-day work with the front office, quants and testers, in a regulated setting: code review, unit tests, CI.",
+        "On my own initiative, a centralised automated testing tool for the application, from technology choice through to full build.",
       ],
     },
     aside: {
       title: { fr: "Interface de test", en: "Test interface" },
       text: {
-        fr: "Une interface de test pour toute l’application de prêt-emprunt. Les scénarios se lancent sur l’ensemble du système. Elle reste dans le cadre de la banque.",
-        en: "A test interface for the whole securities-lending application. Scenarios run across the entire system. It stays inside the bank.",
+        fr: "Outil centralisé de tests automatisés pour toute l’application de prêt-emprunt. Les scénarios se lancent sur l’ensemble du système. Il reste dans le cadre de la banque.",
+        en: "A centralised automated testing tool for the whole securities-lending application. Scenarios run across the entire system. It stays inside the bank.",
       },
     },
   },
   {
     id: "vinci",
     org: "Vinci Energies · Axians",
-    title: { fr: "Ingénieur avant-vente, IA industrielle", en: "Presales engineer, industrial AI" },
+    title: { fr: "Ingénieur avant-vente en IA industrielle", en: "Presales engineer, industrial AI" },
     meta: { fr: "Marrakech · avril – juin 2026", en: "Marrakech · April – June 2026" },
     lede: {
-      fr: "J’ai monté la faisabilité technique et financière de projets industriels, puis présenté les dossiers à des décideurs.",
-      en: "I built the technical and financial feasibility of industrial projects, then presented the files to decision makers.",
+      fr: "J’ai conçu de A à Z un projet d’IA industrielle, puis présenté le dossier à des décideurs.",
+      en: "I designed an industrial AI project end to end, then presented the file to decision makers.",
     },
     points: {
       fr: [
-        "Conception d’un projet d’IA pour une imprimerie de 18 machines : vision par ordinateur, IA embarquée, capteurs, du diagnostic jusqu’à un pilote de 90 jours.",
-        "Chiffrage à partir des pertes évitables, du matériel et d’une comparaison d’offres, du plus petit cadre jusqu’au grand compte.",
-        "Rédaction des documents remis au client, plan d’action, et coordination à distance de prestataires IA.",
+        "Projet d’IA pour une imprimerie de 18 machines (vision par ordinateur, IA embarquée, capteurs) : diagnostic, architecture, déploiement et pilote de 90 jours.",
+        "Chiffrage à partir de pertes évitables estimées sur 25 sources, matériel, comparaison de cartes GPU, et trois offres (PME, standard, grand compte).",
+        "Documents client (rapport technique, plan d’action en 7 phases, présentation), coordination à distance de prestataires IA.",
       ],
       en: [
-        "Design of an AI project for a print plant of 18 machines: computer vision, embedded AI, sensors, from diagnosis to a 90-day pilot.",
-        "Pricing from avoidable losses, hardware and a comparison of offers, from the smallest frame to a large account.",
-        "Client documents, an action plan, and remote coordination of AI vendors.",
+        "AI project for a print plant of 18 machines (computer vision, embedded AI, sensors): diagnosis, architecture, deployment and a 90-day pilot.",
+        "Pricing from avoidable losses estimated across 25 sources, hardware, GPU board comparison, and three offers (SME, standard, large account).",
+        "Client documents (technical report, 7-phase action plan, presentation), remote coordination of AI vendors.",
       ],
     },
   },
