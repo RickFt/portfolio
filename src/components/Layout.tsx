@@ -33,6 +33,11 @@ export function Layout() {
   }, [open])
 
   useEffect(() => {
+    document.body.classList.toggle("nav-open", open)
+    return () => document.body.classList.remove("nav-open")
+  }, [open])
+
+  useEffect(() => {
     const meta = document.querySelector('meta[name="description"]')
     if (meta) meta.setAttribute("content", copy.description)
   }, [copy.description])

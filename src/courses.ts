@@ -9,8 +9,8 @@ export const fluxCourse: CourseSection[] = [
     heading: { fr: "Loi 1. Primauté topologique", en: "Law 1. Topological primacy" },
     bits: [
       p(
-        "Le temps étant un flux moteur irréversible que le système subit, l’optimisation de la circulation de l’information repose en premier lieu sur la structuration topologique de l’espace — orifices, ponts et connexité — avant toute optimisation métrique ou paramétrique.",
-        "Time is an irreversible driving flux the system undergoes, so optimising how information circulates rests first on the topological structure of space — orifices, bridges and connectedness — before any metric or parametric optimisation.",
+        "Le temps étant un flux moteur irréversible que le système subit, l’optimisation de la circulation de l’information repose en premier lieu sur la structuration topologique de l’espace (orifices, ponts et connexité) avant toute optimisation métrique ou paramétrique.",
+        "Time is an irreversible driving flux the system undergoes, so optimising how information circulates rests first on the topological structure of space (orifices, bridges and connectedness) before any metric or parametric optimisation.",
       ),
       p(
         "L’espace est une coupe instantanée du flux. Si le temps est le flux orienté qui pousse et génère le réel, alors en coupant ce flux à un instant t donné, on obtient un ensemble figé de tout ce qui existe à ce moment précis. Cet ensemble est l’espace. L’espace n’a pas besoin d’être défini par des coordonnées ou une géométrie : c’est la classe d’équivalence de la simultanéité, tout ce qui partage le même t dans le flux.",
@@ -214,8 +214,8 @@ export const fluxCourse: CourseSection[] = [
     heading: { fr: "Extension multidimensionnelle", en: "Multidimensional extension" },
     bits: [
       p(
-        "L’ensemble de cette théorie — familles 1, 2, 3 et le lemme des flux — est invariant par changement de dimension, pour D ≥ 2.",
-        "The whole of this theory — families 1, 2, 3 and the flux lemma — is invariant under a change of dimension, for D ≥ 2.",
+        "L’ensemble de cette théorie (familles 1, 2, 3 et le lemme des flux) est invariant par changement de dimension, pour D ≥ 2.",
+        "The whole of this theory (families 1, 2, 3 and the flux lemma) is invariant under a change of dimension, for D ≥ 2.",
       ),
       p(
         "Définition d’un orifice en dimension D. Pour un objet géométrique de dimension D, un orifice Oᵢ est une ouverture de dimension D−1 permettant l’entrée ou la sortie du flux : un segment en 2D, un disque en 3D, une sphère en 4D.",

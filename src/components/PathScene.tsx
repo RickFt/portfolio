@@ -381,7 +381,7 @@ function Flight({
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05)
-    // Always look forward on the path. Reverse scroll only slides back — no camera flip.
+    // Always look forward on the path. Reverse scroll only slides back, no camera flip.
     const target = reduce.current || !ride ? 0.12 : THREE.MathUtils.clamp(progress.current, 0, 0.92)
     smooth.current = THREE.MathUtils.damp(smooth.current, target, reduce.current ? 4 : 1.35, dt)
 
@@ -395,7 +395,7 @@ function Flight({
     const cruise = THREE.MathUtils.smoothstep(t, 0, 0.75)
     const lift = THREE.MathUtils.lerp(10.5, 8.2, cruise)
     const back = THREE.MathUtils.lerp(6.8, 5.8, cruise)
-    // Terrain only nudges altitude — no hard tracking of every hill.
+    // Terrain only nudges altitude, no hard tracking of every hill.
     const ground = flightHeight(point.x - tangent.x * back, point.z - tangent.z * back)
     const wantedY = THREE.MathUtils.lerp(lift + 1.2, ground * 0.22 + lift, 0.35)
     height.current = THREE.MathUtils.damp(height.current, wantedY, 1.1, dt)
@@ -410,7 +410,7 @@ function Flight({
       lookCurrent.copy(look)
       ready.current = true
     } else {
-      // Pure damp — no spring, no overshoot.
+      // Pure damp, no spring, no overshoot.
       posCurrent.x = THREE.MathUtils.damp(posCurrent.x, desired.x, 1.6, dt)
       posCurrent.y = THREE.MathUtils.damp(posCurrent.y, desired.y, 1.6, dt)
       posCurrent.z = THREE.MathUtils.damp(posCurrent.z, desired.z, 1.6, dt)

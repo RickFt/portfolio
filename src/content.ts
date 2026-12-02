@@ -148,15 +148,15 @@ export const ui: Record<
     plateKicker: "En cours",
     plateCaption: "n orifices, P ponts internes. La circulation avant la métrique.",
     plateLink: "Lire la loi",
-    productsKicker: "01 — Produits",
+    productsKicker: "01 · Produits",
     productsTitle: "Deux produits en ligne, et un moteur publié.",
-    worksKicker: "02 — Travaux",
+    worksKicker: "02 · Travaux",
     worksTitle: "Le cours, Chronos, et les calculs.",
     worksIntro:
       "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos dit quand un résumé peut remplacer les lignes, et refuse quand il ne peut pas.",
-    missionsKicker: "03 — Missions",
+    missionsKicker: "03 · Missions",
     missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
-    pathKicker: "04 — Parcours",
+    pathKicker: "04 · Parcours",
     pathTitle: "Prototyper vite, puis construire plus lourd.",
     pathIntro:
       "Avant Glauco, Altozia et Projet X, j’ai sorti des prototypes entiers avec Lovable. Une idée, une interface, un parcours, assez vite pour voir si le produit tenait.",
@@ -210,15 +210,15 @@ export const ui: Record<
     plateKicker: "In progress",
     plateCaption: "n orifices, P internal bridges. Circulation before any metric.",
     plateLink: "Read the law",
-    productsKicker: "01 — Products",
+    productsKicker: "01 · Products",
     productsTitle: "Two live products, and one published engine.",
-    worksKicker: "02 — Research",
+    worksKicker: "02 · Research",
     worksTitle: "The course, Chronos, and the calculations.",
     worksIntro:
       "The topology course is written out in full. The sums are named, then calculated line by line. Chronos says when a summary may stand in for the rows, and refuses when it may not.",
-    missionsKicker: "03 — Missions",
+    missionsKicker: "03 · Missions",
     missionsTitle: "Securities lending, presales, a test bench.",
-    pathKicker: "04 — Path",
+    pathKicker: "04 · Path",
     pathTitle: "Prototype fast, then build something heavier.",
     pathIntro:
       "Before Glauco, Altozia and Project X, I shipped whole prototypes with Lovable. An idea, an interface, a path, fast enough to see whether the product held.",
@@ -286,13 +286,13 @@ export const projects: Project[] = [
       fr: [
         "Je porte le produit et la technique : ce qu’on construit, le code, l’infrastructure, les bases, et la mise en production des modèles.",
         "J’ai cadré le premier produit qu’une flotte peut utiliser tout de suite, pas une démo.",
-        "Je le fais avancer avec deux associés — l’un sur les modèles de données, l’autre sur le business.",
+        "Je le fais avancer avec deux associés : l’un sur les modèles de données, l’autre sur le business.",
         "Le projet est incubé à Neoma Venture Lab. Je le présente à des investisseurs et à des mentors.",
       ],
       en: [
         "I own the product and the engineering: what we build, the code, the infrastructure, the databases, and putting models into production.",
         "I framed the first product a fleet can use right away, not a demo.",
-        "I keep it moving with two partners — one on the data models, one on the business.",
+        "I keep it moving with two partners: one on the data models, one on the business.",
         "The project is incubated at Neoma Venture Lab. I present it to investors and mentors.",
       ],
     },
@@ -321,8 +321,8 @@ export const projects: Project[] = [
       en: "The code is an Altozia asset. It stays private.",
     },
     lede: {
-      fr: "Après le bac, ou en réorientation, le choix est large : prépas, écoles d’ingénieurs, écoles de commerce, passerelles, doubles diplômes. Les sites officiels sont denses et dispersés. Altozia pose un parcours guidé, des fiches qui citent leurs sources, et un coach IA branché sur un catalogue que j’ai scrapé, nettoyé et structuré — avec des connaissances perso en plus.",
-      en: "After the baccalauréat, or when changing track, the choice is wide: preparatory classes, engineering schools, business schools, bridges, dual degrees. Official sites are dense and scattered. Altozia lays out a guided path, sheets that cite their sources, and an AI coach wired to a catalogue I scraped, cleaned and structured — with personal knowledge on top.",
+      fr: "Après le bac, ou en réorientation, le choix est large : prépas, écoles d’ingénieurs, écoles de commerce, passerelles, doubles diplômes. Les sites officiels sont denses et dispersés. Altozia pose un parcours guidé, des fiches qui citent leurs sources, et un coach IA branché sur un catalogue que j’ai scrapé, nettoyé et structuré, avec des connaissances perso en plus.",
+      en: "After the baccalauréat, or when changing track, the choice is wide: preparatory classes, engineering schools, business schools, bridges, dual degrees. Official sites are dense and scattered. Altozia lays out a guided path, sheets that cite their sources, and an AI coach wired to a catalogue I scraped, cleaned and structured, with personal knowledge on top.",
     },
     blocks: [
       {
@@ -335,8 +335,8 @@ export const projects: Project[] = [
       {
         heading: { fr: "Les données", en: "The data" },
         body: {
-          fr: "J’ai scrapé, nettoyé et structuré un gros volume de sources officielles : 476 écoles et 5 633 lycées, avec concours, doubles diplômes et passerelles. Par-dessus, j’ai ajouté des connaissances perso — ce qui ne figure pas proprement sur les sites publics. La forme du catalogue et l’architecture autour, c’était un vrai travail, pas un dump.",
-          en: "I scraped, cleaned and structured a large volume of official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges. On top of that I added personal knowledge — what does not sit cleanly on public sites. Shaping the catalogue and the architecture around it was real work, not a dump.",
+          fr: "J’ai scrapé, nettoyé et structuré un gros volume de sources officielles : 476 écoles et 5 633 lycées, avec concours, doubles diplômes et passerelles. Par-dessus, j’ai ajouté des connaissances perso, ce qui ne figure pas proprement sur les sites publics. La forme du catalogue et l’architecture autour, c’était un vrai travail, pas un dump.",
+          en: "I scraped, cleaned and structured a large volume of official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges. On top of that I added personal knowledge, what does not sit cleanly on public sites. Shaping the catalogue and the architecture around it was real work, not a dump.",
         },
       },
       {
@@ -386,15 +386,15 @@ export const projects: Project[] = [
       en: "The code is public (MIT). Training data, checkpoints and keys stay out of the repository.",
     },
     lede: {
-      fr: "Un oral se juge sur le fond et sur la forme. Projet X — publié sous le nom pitch-coach — prend une présentation parlée, la passe dans des grilles de jury, extrait des signaux de parole, et renvoie des notes bornées avec un suivi. Le premier vertical, c’est le pitch investisseur. Le même noyau est prévu pour un entretien, un oral étudiant, du recrutement ou du sales.",
-      en: "A spoken pitch is judged on substance and delivery. Project X — published as pitch-coach — takes a spoken presentation, runs it through jury rubrics, extracts speech signals, and returns bounded scores with follow-up. The first vertical is the investor pitch. The same core is meant for an interview, a student oral, recruitment or sales.",
+      fr: "Un oral se juge sur le fond et sur la forme. Projet X, publié sous le nom pitch-coach, prend une présentation parlée, la passe dans des grilles de jury, extrait des signaux de parole, et renvoie des notes bornées avec un suivi. Le premier vertical, c’est le pitch investisseur. Le même noyau est prévu pour un entretien, un oral étudiant, du recrutement ou du sales.",
+      en: "A spoken pitch is judged on substance and delivery. Project X, published as pitch-coach, takes a spoken presentation, runs it through jury rubrics, extracts speech signals, and returns bounded scores with follow-up. The first vertical is the investor pitch. The same core is meant for an interview, a student oral, recruitment or sales.",
     },
     blocks: [
       {
         heading: { fr: "Le domaine", en: "The domain" },
         body: {
-          fr: "Huit dimensions de fond — problème, solution, marché, traction, modèle, équipe, ask, insight — avec des poids qui somment à 1 et des seuils minimum. Chaque jury (investisseur seed, grandes écoles…) a sa propre grille et sa persona. À côté, des signaux live : débit, mots de remplissage, hésitations. Les notes restent entre 0 et 100.",
-          en: "Eight substance dimensions — problem, solution, market, traction, business model, team, ask, insight — with weights that sum to 1 and minimum thresholds. Each jury (seed investor, grandes écoles…) has its own rubric and persona. Next to that, live signals: pace, filler words, hesitations. Scores stay between 0 and 100.",
+          fr: "Huit dimensions de fond (problème, solution, marché, traction, modèle, équipe, ask, insight) avec des poids qui somment à 1 et des seuils minimum. Chaque jury (investisseur seed, grandes écoles…) a sa propre grille et sa persona. À côté, des signaux live : débit, mots de remplissage, hésitations. Les notes restent entre 0 et 100.",
+          en: "Eight substance dimensions (problem, solution, market, traction, business model, team, ask, insight) with weights that sum to 1 and minimum thresholds. Each jury (seed investor, grandes écoles…) has its own rubric and persona. Next to that, live signals: pace, filler words, hesitations. Scores stay between 0 and 100.",
         },
       },
       {
@@ -407,8 +407,8 @@ export const projects: Project[] = [
       {
         heading: { fr: "Pourquoi c’est un moteur", en: "Why it is an engine" },
         body: {
-          fr: "Trois couches séparées : le domaine (Python pur), l’évaluation par vertical, et le modèle audio-vidéo (PyTorch). Le paquet `pitch_coach` s’importe sans Flask, sans base et sans modèle — un autre produit peut scorer un oral sans monter le site. Les tests CI tournent sans clé ni GPU. Les poids et les corpora restent hors repo.",
-          en: "Three separate layers: the domain (pure Python), evaluation per vertical, and the audio-video model (PyTorch). The `pitch_coach` package imports without Flask, database or model — another product can score a spoken pitch without running the site. CI tests run with no key and no GPU. Weights and corpora stay out of the repo.",
+          fr: "Trois couches séparées : le domaine (Python pur), l’évaluation par vertical, et le modèle audio-vidéo (PyTorch). Le paquet `pitch_coach` s’importe sans Flask, sans base et sans modèle : un autre produit peut scorer un oral sans monter le site. Les tests CI tournent sans clé ni GPU. Les poids et les corpora restent hors repo.",
+          en: "Three separate layers: the domain (pure Python), evaluation per vertical, and the audio-video model (PyTorch). The `pitch_coach` package imports without Flask, database or model: another product can score a spoken pitch without running the site. CI tests run with no key and no GPU. Weights and corpora stay out of the repo.",
         },
       },
     ],
@@ -553,8 +553,8 @@ export const works: Work[] = [
     },
     course: fluxCourse,
     lede: {
-      fr: "Loi 1. Le temps est un flux moteur irréversible que le système subit. Optimiser la circulation de l’information commence par la structure de l’espace — orifices, ponts, connexité — avant tout réglage métrique ou paramétrique.",
-      en: "Law 1. Time is an irreversible driving flux the system undergoes. Optimising how information circulates starts with the structure of space — orifices, bridges, connectedness — before any metric or parameter is tuned.",
+      fr: "Loi 1. Le temps est un flux moteur irréversible que le système subit. Optimiser la circulation de l’information commence par la structure de l’espace (orifices, ponts, connexité) avant tout réglage métrique ou paramétrique.",
+      en: "Law 1. Time is an irreversible driving flux the system undergoes. Optimising how information circulates starts with the structure of space (orifices, bridges, connectedness) before any metric or parameter is tuned.",
     },
     blocks: [
       {
@@ -610,8 +610,8 @@ export const works: Work[] = [
       en: "Move a population forward without rereading each person, only when the summary gives the same result. Otherwise, refusal.",
     },
     lede: {
-      fr: "Chronos est un prototype de recherche. La question est simple : pour savoir comment une population évolue — un marché du travail, un choc, une politique — faut-il recalculer chaque personne à chaque pas ? La base de départ reste entière. On garde aussi le journal de ce qu’on lui applique, et une graine, pour que le hasard se rejoue à l’identique. N’importe quelle ligne se reconstruit à partir de ça. Le gain n’est pas une compression. C’est le droit, parfois, de ne pas toucher les lignes.",
-      en: "Chronos is a research prototype. The question is simple: to know how a population evolves — a labour market, a shock, a policy — do you have to recompute every person at every step? The starting database stays whole. What is also kept is the journal of what was applied to it, and a seed, so chance can be replayed identically. Any row can be rebuilt from that. The gain is not compression. It is the right, sometimes, not to touch the rows.",
+      fr: "Chronos est un prototype de recherche. La question est simple : pour savoir comment une population évolue (un marché du travail, un choc, une politique), faut-il recalculer chaque personne à chaque pas ? La base de départ reste entière. On garde aussi le journal de ce qu’on lui applique, et une graine, pour que le hasard se rejoue à l’identique. N’importe quelle ligne se reconstruit à partir de ça. Le gain n’est pas une compression. C’est le droit, parfois, de ne pas toucher les lignes.",
+      en: "Chronos is a research prototype. The question is simple: to know how a population evolves (a labour market, a shock, a policy), do you have to recompute every person at every step? The starting database stays whole. What is also kept is the journal of what was applied to it, and a seed, so chance can be replayed identically. Any row can be rebuilt from that. The gain is not compression. It is the right, sometimes, not to touch the rows.",
     },
     blocks: [
       {
@@ -631,8 +631,8 @@ export const works: Work[] = [
       {
         heading: { fr: "Ce que j’ai mesuré", en: "What I measured" },
         body: {
-          fr: "Le banc d’essai est un marché de l’emploi qui subit un choc. Quand le résumé a le droit d’avancer seul, un pas prend 1,5 ms, que la population soit petite ou de dix millions de personnes. Le même pas, personne par personne en NumPy, prend 14,9 s à dix millions. La mémoire en plus est de 0,0089 %, et elle ne bouge pas quand on avance. Sur un million de personnes, dix mille futurs — cinq politiques, un choc dont on ne connaît pas la force — tiennent en 16,5 s. L’ordre des cinq politiques est le même que celui du calcul complet. Sur une RTX 4070, cent millions de personnes tiennent en 2,7 s.",
-          en: "The bench is a labour market under a shock. When the summary is allowed to move on its own, one step takes 1.5 ms, whether the population is small or ten million people. The same step, person by person in NumPy, takes 14.9 s at ten million. The extra memory is 0.0089%, and it does not move when the value advances. On one million people, ten thousand futures — five policies, a shock whose strength is unknown — fit in 16.5 s. The order of the five policies is the same as in the full computation. On an RTX 4070, one hundred million people fit in 2.7 s.",
+          fr: "Le banc d’essai est un marché de l’emploi qui subit un choc. Quand le résumé a le droit d’avancer seul, un pas prend 1,5 ms, que la population soit petite ou de dix millions de personnes. Le même pas, personne par personne en NumPy, prend 14,9 s à dix millions. La mémoire en plus est de 0,0089 %, et elle ne bouge pas quand on avance. Sur un million de personnes, dix mille futurs (cinq politiques, un choc dont on ne connaît pas la force) tiennent en 16,5 s. L’ordre des cinq politiques est le même que celui du calcul complet. Sur une RTX 4070, cent millions de personnes tiennent en 2,7 s.",
+          en: "The bench is a labour market under a shock. When the summary is allowed to move on its own, one step takes 1.5 ms, whether the population is small or ten million people. The same step, person by person in NumPy, takes 14.9 s at ten million. The extra memory is 0.0089%, and it does not move when the value advances. On one million people, ten thousand futures (five policies, a shock whose strength is unknown) fit in 16.5 s. The order of the five policies is the same as in the full computation. On an RTX 4070, one hundred million people fit in 2.7 s.",
         },
       },
       {
