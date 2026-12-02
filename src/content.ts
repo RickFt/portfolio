@@ -140,7 +140,7 @@ export const ui: Record<
     heroTitle: "Je construis des produits, et j'aime explorer comment les choses fonctionnent.",
     heroDeck:
       "Diplômé de l’ESIGELEC. Trois ans sur une application de prêt-emprunt de titres chez BNP Paribas CIB. Co-fondateur de Glauco AI, fondateur d’Altozia. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
-    stack: "Java · Spring · Python · React · TypeScript · SQL",
+    stack: "Java · Spring · Python · React · TypeScript · SQL · MLOps",
     facts: [
       "ESIGELEC, diplôme d’ingénieur",
       "Médecine, Université de Rouen, 2e année",
@@ -202,7 +202,7 @@ export const ui: Record<
     heroTitle: "I build products, and I like to explore how things work.",
     heroDeck:
       "ESIGELEC Master's in engineering. Three years on a securities-lending application at BNP Paribas CIB. Co-founder of Glauco AI, founder of Altozia. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
-    stack: "Java · Spring · Python · React · TypeScript · SQL",
+    stack: "Java · Spring · Python · React · TypeScript · SQL · MLOps",
     facts: [
       "ESIGELEC, Master's degree in engineering",
       "Medicine, University of Rouen, year two",
@@ -252,19 +252,19 @@ export const projects: Project[] = [
     name: { fr: "Glauco AI", en: "Glauco AI" },
     motif: "sea",
     url: "https://www.glaucoai.com",
-    kicker: { fr: "IA maritime", en: "Maritime AI" },
+    kicker: { fr: "IA maritime · MLOps", en: "Maritime AI · MLOps" },
     summary: {
-      fr: "Avant de partir, une flotte voit où pêcher, ce que ça coûte en carburant, et ce qu’il faut éviter.",
-      en: "Before leaving, a fleet sees where to fish, what that costs in fuel, and what to avoid.",
+      fr: "Décision de pêche pour une flotte, avec modèles en production : data pipelines, entraînement, déploiement.",
+      en: "Fishing decisions for a fleet, with models in production: data pipelines, training, deployment.",
     },
-    signal: { fr: "Site en ligne", en: "Live site" },
+    signal: { fr: "Live · MLOps", en: "Live · MLOps" },
     role: { fr: "Co-fondateur et CTO", en: "Co-founder and CTO" },
     period: { fr: "Depuis janvier 2026", en: "Since January 2026" },
     urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
     privacy: { fr: "Le code et les modèles restent dans la société.", en: "The code and the models stay in the company." },
     lede: {
-      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI lit des données satellitaires et des modèles, puis propose des zones possibles avec ce coût en face.",
-      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI reads satellite data and models, then proposes possible grounds with that cost next to them.",
+      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI lit des données satellitaires et des modèles, puis propose des zones possibles avec ce coût en face. Derrière le produit, je fais tourner le MLOps : pipelines de données, entraînement, calibration, et mise en production.",
+      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI reads satellite data and models, then proposes possible grounds with that cost next to them. Behind the product I run the MLOps: data pipelines, training, calibration, and putting models into production.",
     },
     blocks: [
       {
@@ -281,24 +281,33 @@ export const projects: Project[] = [
           en: "Candidate grounds for the coming days. For each one: estimated fuel, the quotas involved, and the unwanted catch to avoid. The public site presents the service. The models and the architecture stay behind it.",
         },
       },
+      {
+        heading: { fr: "Le MLOps", en: "The MLOps" },
+        body: {
+          fr: "Ce n’est pas un modèle dans un notebook. Côté technique je porte les pipelines de données, le traitement par lots, l’entraînement et la calibration des modèles, puis leur mise en service. Datasets, workers, artefacts et contrôles qualité restent dans la boîte. Le produit ne tient que si cette chaîne tourne.",
+          en: "This is not a model in a notebook. On the engineering side I own the data pipelines, batch processing, model training and calibration, then bringing them into service. Datasets, workers, artifacts and quality checks stay inside the company. The product only holds if that chain runs.",
+        },
+      },
     ],
     did: {
       fr: [
-        "Je porte le produit et la technique : ce qu’on construit, le code, l’infrastructure, les bases, et la mise en production des modèles.",
+        "Je porte le produit et la technique : code, infra, bases, et le MLOps de bout en bout.",
+        "J’ai mis en place les pipelines de données, l’entraînement, la calibration et la mise en production des modèles.",
         "J’ai cadré le premier produit qu’une flotte peut utiliser tout de suite, pas une démo.",
         "Je le fais avancer avec deux associés : l’un sur les modèles de données, l’autre sur le business.",
         "Le projet est incubé à Neoma Venture Lab. Je le présente à des investisseurs et à des mentors.",
       ],
       en: [
-        "I own the product and the engineering: what we build, the code, the infrastructure, the databases, and putting models into production.",
+        "I own the product and the engineering: code, infra, databases, and end-to-end MLOps.",
+        "I set up the data pipelines, training, calibration and putting models into production.",
         "I framed the first product a fleet can use right away, not a demo.",
         "I keep it moving with two partners: one on the data models, one on the business.",
         "The project is incubated at Neoma Venture Lab. I present it to investors and mentors.",
       ],
     },
     context: {
-      fr: "glaucoai.com est la face publique. Architecture, modèles et données ne sortent pas.",
-      en: "glaucoai.com is the public face. Architecture, models and data stay inside.",
+      fr: "glaucoai.com est la face publique. Architecture, modèles, pipelines et données ne sortent pas.",
+      en: "glaucoai.com is the public face. Architecture, models, pipelines and data stay inside.",
     },
   },
   {
