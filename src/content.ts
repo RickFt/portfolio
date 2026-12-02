@@ -128,7 +128,7 @@ export const ui: Record<
     newTab: "nouvel onglet",
     title: "Ricky Fingoue Tanko · Ingénieur produit, IA & logiciel",
     description:
-      "Ricky Fingoue Tanko, ingénieur produit, IA et logiciel à Rouen. CTO produit de Glauco AI, fondateur d’Altozia, Projet X, trois ans en finance de marché chez BNP Paribas CIB.",
+      "Ricky Fingoue Tanko, ingénieur produit, IA et logiciel à Rouen. CTO de Glauco AI, fondateur d’Altozia, Projet X, trois ans en finance de marché chez BNP Paribas CIB.",
     nav: [
       { href: "/#projets", label: "Produits" },
       { href: "/#travaux", label: "Travaux" },
@@ -139,8 +139,8 @@ export const ui: Record<
     heroKicker: "Ingénieur produit, IA & logiciel · Rouen · remote",
     heroTitle: "Je construis des produits, et j'aime explorer comment les choses fonctionnent.",
     heroDeck:
-      "Diplômé de l’ESIGELEC. Co-fondateur et CTO produit de Glauco AI (produit et data produit). Fondateur d’Altozia. Trois ans en finance de marché chez BNP Paribas CIB. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
-    stack: "Produit · IA appliquée · Python · SQL · Java / Spring · React · DevOps",
+      "Diplômé de l’ESIGELEC. Co-fondateur et CTO de Glauco AI. Fondateur d’Altozia. Trois ans en finance de marché chez BNP Paribas CIB. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
+    stack: "Produit · IA appliquée · MLOps · DevOps · Python · SQL · Java / Spring · React",
     facts: [
       "ESIGELEC, diplôme d’ingénieur",
       "Médecine, Université de Rouen, 2e année",
@@ -190,7 +190,7 @@ export const ui: Record<
     newTab: "new tab",
     title: "Ricky Fingoue Tanko · Product, AI & software engineer",
     description:
-      "Ricky Fingoue Tanko, product, AI and software engineer in Rouen. Product CTO of Glauco AI, founder of Altozia, Project X, three years in markets at BNP Paribas CIB.",
+      "Ricky Fingoue Tanko, product, AI and software engineer in Rouen. CTO of Glauco AI, founder of Altozia, Project X, three years in markets at BNP Paribas CIB.",
     nav: [
       { href: "/#projets", label: "Products" },
       { href: "/#travaux", label: "Research" },
@@ -201,8 +201,8 @@ export const ui: Record<
     heroKicker: "Product, AI & software engineer · Rouen · remote",
     heroTitle: "I build products, and I like to explore how things work.",
     heroDeck:
-      "ESIGELEC Master's in engineering. Co-founder and product CTO of Glauco AI (product and product data). Founder of Altozia. Three years in markets at BNP Paribas CIB. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
-    stack: "Product · Applied AI · Python · SQL · Java / Spring · React · DevOps",
+      "ESIGELEC Master's in engineering. Co-founder and CTO of Glauco AI. Founder of Altozia. Three years in markets at BNP Paribas CIB. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
+    stack: "Product · Applied AI · MLOps · DevOps · Python · SQL · Java / Spring · React",
     facts: [
       "ESIGELEC, Master's degree in engineering",
       "Medicine, University of Rouen, year two",
@@ -252,22 +252,22 @@ export const projects: Project[] = [
     name: { fr: "Glauco AI", en: "Glauco AI" },
     motif: "sea",
     url: "https://www.glaucoai.com",
-    kicker: { fr: "IA maritime · Produit", en: "Maritime AI · Product" },
+    kicker: { fr: "IA maritime", en: "Maritime AI" },
     summary: {
       fr: "Avant de partir, une flotte voit où pêcher, ce que ça coûte en carburant, et ce qu’il faut éviter.",
       en: "Before leaving, a fleet sees where to fish, what that costs in fuel, and what to avoid.",
     },
     signal: { fr: "Site en ligne", en: "Live site" },
     role: {
-      fr: "Co-fondateur et CTO produit",
-      en: "Co-founder and product CTO",
+      fr: "Co-fondateur et CTO",
+      en: "Co-founder and CTO",
     },
     period: { fr: "Depuis janvier 2026", en: "Since January 2026" },
     urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
     privacy: { fr: "Le code et les modèles restent dans la société.", en: "The code and the models stay in the company." },
     lede: {
-      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI est une plateforme d’IA et de données satellitaires, incubée à Neoma Venture Lab. Sur Glauco, je porte le produit et les données du produit. La conception des modèles en notebook, ce n’est pas mon périmètre.",
-      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI is an AI and satellite-data platform, incubated at Neoma Venture Lab. On Glauco I own the product and the product data. Model design in notebooks sits outside my scope.",
+      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI est une plateforme d’IA et de données satellitaires, incubée à Neoma Venture Lab. En tant que CTO, je gère à peu près tout sauf la R&D pure : produit, data produit, technique, infra, et mise en production. La conception des modèles en notebook reste du côté recherche.",
+      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI is an AI and satellite-data platform, incubated at Neoma Venture Lab. As CTO I own almost everything except pure R&D: product, product data, engineering, infra, and production. Model design in notebooks stays on the research side.",
     },
     blocks: [
       {
@@ -285,28 +285,28 @@ export const projects: Project[] = [
         },
       },
       {
-        heading: { fr: "Mon rôle", en: "My role" },
+        heading: { fr: "Mon périmètre", en: "My scope" },
         body: {
-          fr: "Je définis le MVP, je priorise, je fais avancer le produit, et je gère les données du produit. Je relie les deux associés : l’un sur les modèles de données, l’autre sur le business. Je présente aussi le projet à des investisseurs et à des mentors. Je ne conçois pas les modèles en notebook.",
-          en: "I define the MVP, set priorities, move the product forward, and own the product data. I bridge the two partners: one on data models, one on the business. I also present the project to investors and mentors. I do not design the models in notebooks.",
+          fr: "Produit, données du produit, développement, infrastructure, bases, déploiement des modèles en production, lien avec les associés, et pitch investisseurs. La R&D pure (conception des modèles en notebook) n’est pas mon scope. Je fais le lien avec l’associé qui porte les modèles de données, et avec celui qui porte le business.",
+          en: "Product, product data, development, infrastructure, databases, putting models into production, bridging the partners, and pitching investors. Pure R&D (model design in notebooks) is not my scope. I work with the partner who owns the data models, and the one who owns the business.",
         },
       },
     ],
     did: {
       fr: [
-        "Je porte le produit sur Glauco : vision, MVP, priorités, et les données du produit.",
+        "Je porte le produit et la technique hors R&D pure : MVP, priorités, data produit, infra, bases, mise en production.",
         "Je fais le lien entre mes deux associés, l’un sur les modèles de données, l’autre sur le business.",
         "Je présente le projet à des investisseurs et à des mentors (Neoma Venture Lab).",
       ],
       en: [
-        "I own the product on Glauco: vision, MVP, priorities, and the product data.",
+        "I own product and engineering outside pure R&D: MVP, priorities, product data, infra, databases, production.",
         "I bridge my two partners, one on data models, one on the business.",
         "I present the project to investors and mentors (Neoma Venture Lab).",
       ],
     },
     context: {
-      fr: "glaucoai.com est la face publique. Modèles et architecture restent dans la société.",
-      en: "glaucoai.com is the public face. Models and architecture stay inside the company.",
+      fr: "glaucoai.com est la face publique. Modèles, R&D et architecture restent dans la société.",
+      en: "glaucoai.com is the public face. Models, R&D and architecture stay inside the company.",
     },
   },
   {
