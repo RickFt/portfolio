@@ -136,7 +136,7 @@ export const ui: Record<
       { href: "/#contact", label: "Contact" },
     ],
     heroKicker: "Ingénieur logiciel · Rouen",
-    heroTitle: "Je construis des produits. Je travaille aussi la théorie.",
+    heroTitle: "Je construis des produits, et j'aime explorer comment les choses fonctionnent.",
     heroDeck:
       "Diplômé de l’ESIGELEC. Trois ans sur une application de prêt-emprunt de titres chez BNP Paribas CIB. Co-fondateur de Glauco AI, fondateur d’Altozia. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
     stack: "Java · Spring · Python · React · TypeScript · SQL",
@@ -198,7 +198,7 @@ export const ui: Record<
       { href: "/#contact", label: "Contact" },
     ],
     heroKicker: "Software engineer · Rouen",
-    heroTitle: "I build products. I also work on the theory.",
+    heroTitle: "I build products, and I like to explore how things work.",
     heroDeck:
       "ESIGELEC engineer. Three years on a securities-lending application at BNP Paribas CIB. Co-founder of Glauco AI, founder of Altozia. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
     stack: "Java · Spring · Python · React · TypeScript · SQL",
