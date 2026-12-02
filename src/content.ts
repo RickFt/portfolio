@@ -303,12 +303,12 @@ export const projects: Project[] = [
       fr: [
         "J’ai reconstruit une chaîne d’inférence fiable à partir d’un notebook Colab fragile, jusqu’à une carte capitaine en démo.",
         "J’ai imposé la parité train / infer, les artefacts versionnés, et le passage dataset figé → océan live sous contraintes Fly.",
-        "J’ai porté le produit de bout en bout : UX carte, APIs, Supabase, MLOps appliqué, ops, et pitch Neoma / investisseurs.",
+        "J’ai porté le produit de bout en bout : UX carte, APIs, Supabase, MLOps appliqué, ops.",
       ],
       en: [
         "I rebuilt a reliable inference chain from a fragile Colab notebook through to a captain map in demo.",
         "I enforced train / infer parity, versioned artifacts, and frozen dataset → live ocean under Fly constraints.",
-        "I owned the product end to end: map UX, APIs, Supabase, applied MLOps, ops, and Neoma / investor pitch.",
+        "I owned the product end to end: map UX, APIs, Supabase, applied MLOps, ops.",
       ],
     },
     context: {
