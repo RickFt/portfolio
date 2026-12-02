@@ -309,8 +309,8 @@ export const projects: Project[] = [
     url: "https://altozia.com",
     kicker: { fr: "Orientation", en: "Guidance" },
     summary: {
-      fr: "Un parcours clair après le bac, pour l’élève et les parents, avec des fiches sourcées et un coach IA.",
-      en: "A clear path after the baccalauréat, for the student and the parents, with sourced sheets and an AI coach.",
+      fr: "Orientation après le bac : données scrapées et structurées, parcours guidé, et un vrai RAG pour le coach.",
+      en: "Guidance after the baccalauréat: scraped and structured data, a guided path, and a real RAG behind the coach.",
     },
     signal: { fr: "Site en ligne", en: "Live site" },
     role: { fr: "Fondateur, produit et technique", en: "Founder, product and engineering" },
@@ -321,8 +321,8 @@ export const projects: Project[] = [
       en: "The code is an Altozia asset. It stays private.",
     },
     lede: {
-      fr: "Après le bac, ou en réorientation, le choix est large : prépas, écoles d’ingénieurs, écoles de commerce, passerelles, doubles diplômes. Les sites officiels sont denses. Altozia pose un parcours guidé, avec des fiches qui citent leurs sources, et un coach IA qui répond sans inventer hors catalogue.",
-      en: "After the baccalauréat, or when changing track, the choice is wide: preparatory classes, engineering schools, business schools, bridges, dual degrees. Official sites are dense. Altozia lays out a guided path, with sheets that cite their sources, and an AI coach that answers without inventing outside the catalogue.",
+      fr: "Après le bac, ou en réorientation, le choix est large : prépas, écoles d’ingénieurs, écoles de commerce, passerelles, doubles diplômes. Les sites officiels sont denses et dispersés. Altozia pose un parcours guidé, des fiches qui citent leurs sources, et un coach IA branché sur un catalogue que j’ai scrapé, nettoyé et structuré — avec des connaissances perso en plus.",
+      en: "After the baccalauréat, or when changing track, the choice is wide: preparatory classes, engineering schools, business schools, bridges, dual degrees. Official sites are dense and scattered. Altozia lays out a guided path, sheets that cite their sources, and an AI coach wired to a catalogue I scraped, cleaned and structured — with personal knowledge on top.",
     },
     blocks: [
       {
@@ -333,22 +333,31 @@ export const projects: Project[] = [
         },
       },
       {
-        heading: { fr: "Ce qu’il y a dedans", en: "What is inside" },
+        heading: { fr: "Les données", en: "The data" },
         body: {
-          fr: "Un catalogue sur sources officielles : 476 écoles et 5 633 lycées, avec concours, doubles diplômes et passerelles. L’accès de base est gratuit. Altozia+ et la prise de rendez-vous avec des experts sont à côté, sans bloquer le parcours principal.",
-          en: "A catalogue on official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges. Basic access is free. Altozia+ and booking time with experts sit next to it, without blocking the main path.",
+          fr: "J’ai scrapé, nettoyé et structuré un gros volume de sources officielles : 476 écoles et 5 633 lycées, avec concours, doubles diplômes et passerelles. Par-dessus, j’ai ajouté des connaissances perso — ce qui ne figure pas proprement sur les sites publics. La forme du catalogue et l’architecture autour, c’était un vrai travail, pas un dump.",
+          en: "I scraped, cleaned and structured a large volume of official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges. On top of that I added personal knowledge — what does not sit cleanly on public sites. Shaping the catalogue and the architecture around it was real work, not a dump.",
+        },
+      },
+      {
+        heading: { fr: "Le coach et le RAG", en: "The coach and the RAG" },
+        body: {
+          fr: "Le coach ne parle pas dans le vide. Derrière, il y a un vrai RAG : vectorisation du catalogue, recherche hybride, puis reranking. L’idée est simple : répondre à partir de ce qui est indexé, sans inventer hors base. Altozia+ et la prise de rendez-vous avec des experts restent à côté, sans bloquer le parcours gratuit.",
+          en: "The coach does not talk into the void. Behind it sits a real RAG: catalogue vectorization, hybrid search, then reranking. The point is simple: answer from what is indexed, without inventing outside the base. Altozia+ and booking time with experts sit next to it, without blocking the free path.",
         },
       },
     ],
     did: {
       fr: [
         "J’ai conçu et mis en ligne le produit seul, de l’idée jusqu’au site.",
-        "J’ai bâti le catalogue, les fiches sourcées, le coach, et le parcours utilisateur.",
+        "J’ai scrapé, nettoyé et structuré le catalogue, puis ajouté des connaissances perso.",
+        "J’ai posé l’architecture des données et bâti un RAG (vectorisation, recherche hybride, reranking).",
         "Je gère le produit et la technique au quotidien.",
       ],
       en: [
         "I designed and shipped the product alone, from the idea to the live site.",
-        "I built the catalogue, the sourced sheets, the coach, and the user path.",
+        "I scraped, cleaned and structured the catalogue, then added personal knowledge.",
+        "I shaped the data architecture and built a RAG (vectorization, hybrid search, reranking).",
         "I run product and engineering day to day.",
       ],
     },
