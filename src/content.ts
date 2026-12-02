@@ -153,7 +153,7 @@ export const ui: Record<
     worksKicker: "02 · Travaux",
     worksTitle: "Le cours, Chronos, et les calculs.",
     worksIntro:
-      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos traite une base comme une valeur typée : avancer au niveau vue seulement quand c’est exact, sinon refuser.",
+      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos : objectif d’origine (BDD comme type), puis ce qui a été mesuré (commutation, gate, futurs, hindcast).",
     missionsKicker: "03 · Missions",
     missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
     pathKicker: "04 · Parcours",
@@ -215,7 +215,7 @@ export const ui: Record<
     worksKicker: "02 · Research",
     worksTitle: "The course, Chronos, and the calculations.",
     worksIntro:
-      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos treats a database as a typed value: advance at view level only when it is exact, otherwise refuse.",
+      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos: original goal (DB as a type), then what was measured (commutation, gate, futures, hindcast).",
     missionsKicker: "03 · Missions",
     missionsTitle: "Securities lending, presales, a test bench.",
     pathKicker: "04 · Path",
@@ -635,47 +635,47 @@ export const works: Work[] = [
     title: { fr: "Chronos", en: "Chronos" },
     status: { fr: "Prototype mesuré", en: "Measured prototype" },
     summary: {
-      fr: "Traiter une base entière comme une valeur typée, et n’avancer au niveau vue que quand c’est exact. Sinon, refuser.",
-      en: "Treat a whole database as a typed value, and only advance at view level when it is exact. Otherwise, refuse.",
+      fr: "Objectif d’origine : la BDD comme type. Ce qui a été fait : moteur mesuré, gate qui refuse, 10 000 futurs, hindcast réel.",
+      en: "Original goal: the DB as a type. What was built: measured engine, a gate that refuses, 10,000 futures, real hindcast.",
     },
     lede: {
-      fr: "But : faire d’une base de données relationnelle une valeur de première classe, comme NumPy l’a fait pour le tableau, avec en plus des opérateurs d’évolution dans le temps. Objectif : explorer des chocs, des politiques, des milliers de futurs sur une population massive, sans payer O(N) à chaque pas quand ce n’est pas nécessaire, et sans mentir quand ça l’est. Chronos (Macro-Type) n’est pas un compresseur. La mémoire ne change pas. Rien n’est jeté. Le gain vient du chemin d’évaluation.",
-      en: "Goal: make a relational database a first-class value, the way NumPy did for the array, plus operators that evolve it through time. Objective: explore shocks, policies, thousands of futures on a massive population, without paying O(N) every step when it is not needed, and without lying when it is. Chronos (Macro-Type) is not a compressor. Memory does not change. Nothing is thrown away. The gain comes from the evaluation path.",
+      fr: "Chronos est le nom produit d’un programme de recherche, Macro-Type. L’intuition de départ : pour des projets IA sur données massives, traiter la base entière comme un type primitif bidirectionnel micro↔macro, afin d’optimiser puissance et coût sans détruire l’information. Ce n’est pas « compresser puis approximer ». La valeur du type, c’est la BDD entière.",
+      en: "Chronos is the product name of a research programme, Macro-Type. Starting intuition: for AI projects on massive data, treat the whole database as a primitive bidirectional micro↔macro type, to optimise power and cost without destroying information. This is not “compress then approximate”. The value of the type is the entire database.",
     },
     blocks: [
       {
-        heading: { fr: "Ce que c’est", en: "What it is" },
+        heading: { fr: "Objectif d’origine", en: "Original objective" },
         body: {
-          fr: "La valeur au temps t, c’est la base entière sous forme intensionnelle : DB₀ intacte, le journal des opérateurs, une graine σ pour rejouer le hasard à l’identique. Toute ligne de DBₜ se matérialise bit-à-bit. Les vues macro (taux, tenseur Ψ…) sont des lenses sur cette valeur, pas un remplacement des données. Comme un RDD paresseux : la valeur est exacte et complète ; on change comment le moteur exécute.",
-          en: "The value at time t is the whole database in intensional form: intact DB₀, the operator journal, a seed σ so chance replays identically. Any row of DBₜ materialises bit-for-bit. Macro views (rate, tensor Ψ…) are lenses on that value, not a replacement for the data. Like a lazy RDD: the value is exact and complete; what changes is how the engine executes.",
+          fr: "Faire le même saut que NumPy (d’une boucle de scalaires à une valeur avec algèbre), mais pour une base relationnelle, avec des opérateurs d’évolution temporelle. Explorer chocs, politiques, milliers de futurs sur N grand, sans payer O(N) à chaque pas quand ce n’est pas nécessaire. Première formalisation erronée : « résumé compressé + contrat d’erreur ». Correction : l’empreinte mémoire ne doit pas changer ; rien n’est jeté ; le gain vient de l’évaluation (quand avancer une vue est exact), pas de la représentation.",
+          en: "Make the same jump NumPy made (from a loop of scalars to a value with an algebra), but for a relational database, with temporal evolution operators. Explore shocks, policies, thousands of futures at large N, without paying O(N) every step when it is not needed. First formalisation was wrong: “compressed summary + error contract”. Correction: memory footprint must not change; nothing is thrown away; the gain comes from evaluation (when advancing a view is exact), not from representation.",
         },
       },
       {
-        heading: { fr: "Le jugement de commutation", en: "The commutation judgment" },
+        heading: { fr: "Sémantique retenue", en: "Settled semantics" },
         body: {
-          fr: "Question centrale : quand a-t-on le droit de faire évoluer une vue sans toucher aux lignes ? Quand le diagramme commute : résumer puis avancer = avancer puis résumer. Si ça tient, le résultat via la vue est exact (réécriture, pas approximation), coût O(dim V) au lieu de O(N). Si ça ne tient pas, un détecteur (petit échantillon, sans vérité terrain) interdit le chemin macro. Pas de chiffre soft à la place : refus, puis redescente au micro.",
-          en: "Central question: when may a view evolve without touching the rows? When the diagram commutes: summarise then advance = advance then summarise. If it holds, the view path is exact (a rewrite, not an approximation), cost O(dim V) instead of O(N). If it does not, a detector (small sample, no ground truth) forbids the macro path. No soft number in its place: refuse, then drop back to micro.",
+          fr: "DBₜ ≡ (DB₀, journal d’opérateurs, graine σ). Source intacte, lignage, replay bit-à-bit. Les vues macro sont des lenses, pas un substitut. Droit d’avancer au niveau vue seulement si le diagramme commute (résumer puis avancer = avancer puis résumer) : alors le résultat est exact, coût O(dim V). Sinon le détecteur interdit le chemin macro, sans chiffre soft. Chaque réponse porte un certificat (chemin, borne, verdict, coût, parfois dollars).",
+          en: "DBₜ ≡ (DB₀, operator journal, seed σ). Intact source, lineage, bit-for-bit replay. Macro views are lenses, not a substitute. Right to advance at view level only if the diagram commutes (summarise then advance = advance then summarise): then the result is exact, cost O(dim V). Otherwise the detector forbids the macro path, with no soft number. Every answer carries a certificate (path, bound, verdict, cost, sometimes dollars).",
         },
       },
       {
-        heading: { fr: "Pourquoi ça existe", en: "Why it exists" },
+        heading: { fr: "Ce qui a été fait (PoC)", en: "What was built (PoC)" },
         body: {
-          fr: "Use case cible : décider sous incertitude. Sur 1 M d’agents, choc dont on ne connaît pas la force, 5 politiques : 10 000 futurs en 16,5 s (vs des heures en micro), avec le même classement des choix que la vérité micro. Chaque réponse porte un certificat (chemin, borne, verdict du détecteur, coût). Sur données réelles (chômage, RelBench), le gate a refusé une prévision qui ne battait pas la baseline, et le contrôle a montré que le refus était juste.",
-          en: "Target use case: decide under uncertainty. On 1 M agents, a shock of unknown strength, 5 policies: 10,000 futures in 16.5 s (vs hours in micro), with the same ranking of choices as micro truth. Every answer carries a certificate (path, bound, detector verdict, cost). On real data (unemployment, RelBench), the gate refused a forecast that did not beat the baseline, and the check showed the refusal was right.",
+          fr: "Phase A : marché de l’emploi sous choc, type MacroType, vue commutante 1,5 ms constant vs 14,9 s micro à 10 M, surcoût mémoire 0,0089 %, matérialisation exacte. Phase B : frontière de commutation = intensité du couplage × topologie ; résultats négatifs conservés ; vue enrichie qui répare l’anneau fort ; détecteur sans vérité terrain. Phase C : moteur générique (mtengine), GPU 10⁸ agents en 2,7 s (RTX 4070), données RelBench avec gate qui refuse à juste titre. Phase D : moteur de futurs, 10 000 futurs / 1 M agents en 16,5 s, même classement des 5 politiques que le micro. Phase E : hindcast chômage réel FR/US (couverture, PIT, CRPS), détection de rupture COVID, refus anticipé sur série instable. Hypothèses H1–H14 pré-enregistrées, suite pytest verte.",
+          en: "Phase A: labour market under shock, MacroType, commuting view 1.5 ms constant vs 14.9 s micro at 10 M, 0.0089% memory overhead, exact materialisation. Phase B: commutation frontier = coupling strength × topology; negative results kept; enriched view that repairs a strong ring; detector without ground truth. Phase C: generic engine (mtengine), GPU 10⁸ agents in 2.7 s (RTX 4070), RelBench data with a gate that rightly refuses. Phase D: futures engine, 10,000 futures / 1 M agents in 16.5 s, same ranking of 5 policies as micro. Phase E: real FR/US unemployment hindcast (coverage, PIT, CRPS), COVID break detection, early refusal on an unstable series. Pre-registered hypotheses H1–H14, green pytest suite.",
         },
       },
       {
-        heading: { fr: "Ce que j’ai mesuré", en: "What I measured" },
+        heading: { fr: "Ce qui a été fait (produit lab)", en: "What was built (lab product)" },
         body: {
-          fr: "Marché de l’emploi sous choc : vue commutante à 1,5 ms constant quel que soit N ; micro NumPy 14,9 s à 10 M. Surcoût mémoire du type 0,0089 % ; evolve ne copie pas. Exactitude de la vue sous le bruit Monte-Carlo. Phase B : la frontière de commutation dépend de l’intensité du couplage × topologie (anneau fort casse le champ moyen ; vue enrichie la répare). GPU : 10⁸ agents en 2,7 s sur RTX 4070. Hypothèses pré-enregistrées, tests verts, résultats négatifs conservés.",
-          en: "Labour market under shock: commuting view at 1.5 ms constant for any N; NumPy micro 14.9 s at 10 M. Type memory overhead 0.0089%; evolve does not copy. View accuracy under Monte-Carlo noise. Phase B: the commutation frontier depends on coupling strength × topology (a strong ring breaks mean field; an enriched view repairs it). GPU: 10⁸ agents in 2.7 s on an RTX 4070. Pre-registered hypotheses, green tests, negative results kept.",
+          fr: "Front React/TS + API FastAPI : landing, atlas (indicateurs Banque mondiale / fondamentaux SEC), arbre des futurs (branching décision × révision), hindcast pays à la demande, frontière de commutation interactive, exécution de la suite de tests, espace Recherche avec la thèse en double lecture. API v1 documentée (register / evolve / query certifiée / materialize), préparée pour des BDD tierces, verrouillée hors programme partenaires. Le code n’est pas publié.",
+          en: "React/TS front + FastAPI: landing, atlas (World Bank indicators / SEC fundamentals), futures tree (decision × mid-course revision branching), on-demand country hindcast, interactive commutation frontier, test-suite runner, Research space with the thesis in dual reading. Documented API v1 (register / evolve / certified query / materialize), ready for third-party DBs, locked outside a partner programme. The code is not published.",
         },
       },
       {
         heading: { fr: "Lien avec la topologie", en: "Link to topology" },
         body: {
-          fr: "Le droit d’avancer au niveau vue n’est pas un seuil unique. Il dépend de comment les entités sont reliées. Même réflexe que le cours de topologie : la structure de l’espace (orifices, ponts, connexité) décide de ce que la circulation a le droit de faire, avant de régler un paramètre.",
-          en: "The right to advance at view level is not a single threshold. It depends on how entities are linked. Same reflex as the topology course: the structure of space (orifices, bridges, connectedness) decides what circulation is allowed to do, before any parameter is tuned.",
+          fr: "Le droit d’avancer au niveau vue dépend de comment les entités sont reliées, pas d’un seuil unique. Même réflexe que le cours de topologie : la structure décide de ce que la circulation a le droit de faire, avant de régler un paramètre.",
+          en: "The right to advance at view level depends on how entities are linked, not on a single threshold. Same reflex as the topology course: structure decides what circulation is allowed to do, before any parameter is tuned.",
         },
       },
     ],
@@ -694,8 +694,8 @@ export const works: Work[] = [
       },
     ],
     close: {
-      fr: "Recherche personnelle, sur ma machine. Le code n’est pas publié. Les essais qui échouent restent : un raccourci qui ne se justifie pas ne sort pas.",
-      en: "Personal research, on my own machine. The code is not published. The trials that fail stay: a shortcut that cannot justify itself does not ship.",
+      fr: "Recherche personnelle, sur ma machine. Les essais qui échouent restent dans le journal : un raccourci qui ne se justifie pas ne sort pas. Prochaines étapes côté lab : durcir le moteur, cas ≥10⁷ entités, benchmark public vs baselines agent / streaming.",
+      en: "Personal research, on my own machine. Failed trials stay in the journal: a shortcut that cannot justify itself does not ship. Next lab steps: harden the engine, ≥10⁷-entity case, public benchmark vs agent / streaming baselines.",
     },
   },
   {
