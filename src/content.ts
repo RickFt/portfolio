@@ -153,7 +153,7 @@ export const ui: Record<
     worksKicker: "02 · Travaux",
     worksTitle: "Le cours, Chronos, et les calculs.",
     worksIntro:
-      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos dit quand un résumé peut remplacer les lignes, et refuse quand il ne peut pas.",
+      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos traite une base comme une valeur typée : avancer au niveau vue seulement quand c’est exact, sinon refuser.",
     missionsKicker: "03 · Missions",
     missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
     pathKicker: "04 · Parcours",
@@ -215,7 +215,7 @@ export const ui: Record<
     worksKicker: "02 · Research",
     worksTitle: "The course, Chronos, and the calculations.",
     worksIntro:
-      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos says when a summary may stand in for the rows, and refuses when it may not.",
+      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos treats a database as a typed value: advance at view level only when it is exact, otherwise refuse.",
     missionsKicker: "03 · Missions",
     missionsTitle: "Securities lending, presales, a test bench.",
     pathKicker: "04 · Path",
@@ -635,54 +635,54 @@ export const works: Work[] = [
     title: { fr: "Chronos", en: "Chronos" },
     status: { fr: "Prototype mesuré", en: "Measured prototype" },
     summary: {
-      fr: "Faire avancer une population sans relire chaque personne, seulement quand le résumé donne le même résultat. Sinon, refus.",
-      en: "Move a population forward without rereading each person, only when the summary gives the same result. Otherwise, refusal.",
+      fr: "Traiter une base entière comme une valeur typée, et n’avancer au niveau vue que quand c’est exact. Sinon, refuser.",
+      en: "Treat a whole database as a typed value, and only advance at view level when it is exact. Otherwise, refuse.",
     },
     lede: {
-      fr: "Chronos est un prototype de recherche. La question est simple : pour savoir comment une population évolue (un marché du travail, un choc, une politique), faut-il recalculer chaque personne à chaque pas ? La base de départ reste entière. On garde aussi le journal de ce qu’on lui applique, et une graine, pour que le hasard se rejoue à l’identique. N’importe quelle ligne se reconstruit à partir de ça. Le gain n’est pas une compression. C’est le droit, parfois, de ne pas toucher les lignes.",
-      en: "Chronos is a research prototype. The question is simple: to know how a population evolves (a labour market, a shock, a policy), do you have to recompute every person at every step? The starting database stays whole. What is also kept is the journal of what was applied to it, and a seed, so chance can be replayed identically. Any row can be rebuilt from that. The gain is not compression. It is the right, sometimes, not to touch the rows.",
+      fr: "But : faire d’une base de données relationnelle une valeur de première classe, comme NumPy l’a fait pour le tableau, avec en plus des opérateurs d’évolution dans le temps. Objectif : explorer des chocs, des politiques, des milliers de futurs sur une population massive, sans payer O(N) à chaque pas quand ce n’est pas nécessaire, et sans mentir quand ça l’est. Chronos (Macro-Type) n’est pas un compresseur. La mémoire ne change pas. Rien n’est jeté. Le gain vient du chemin d’évaluation.",
+      en: "Goal: make a relational database a first-class value, the way NumPy did for the array, plus operators that evolve it through time. Objective: explore shocks, policies, thousands of futures on a massive population, without paying O(N) every step when it is not needed, and without lying when it is. Chronos (Macro-Type) is not a compressor. Memory does not change. Nothing is thrown away. The gain comes from the evaluation path.",
     },
     blocks: [
       {
-        heading: { fr: "Deux chemins pour le même nombre", en: "Two paths to the same number" },
+        heading: { fr: "Ce que c’est", en: "What it is" },
         body: {
-          fr: "Le taux de chômage de demain se calcule de deux façons. On fait avancer chaque personne, puis on lit le taux. Ou on lit le taux d’aujourd’hui, puis on fait avancer ce taux. La seconde est bien moins chère. Elle n’est exacte que si les deux donnent le même résultat : résumer puis avancer, c’est avancer puis résumer. Quand cette égalité tient, le coût suit la taille du résumé, pas le nombre de personnes. Quand elle ne tient pas, un petit échantillon suffit à l’interdire, sans connaître la vraie réponse à l’avance. Le calcul redescend alors aux lignes.",
-          en: "Tomorrow’s unemployment rate can be computed two ways. Move every person forward, then read the rate. Or read today’s rate, then move that rate forward. The second way is far cheaper. It is exact only when both give the same result: summarise then advance is the same as advance then summarise. When that equality holds, the cost follows the size of the summary, not the number of people. When it does not, a small sample is enough to forbid it, without knowing the true answer in advance. The computation then goes back down to the rows.",
+          fr: "La valeur au temps t, c’est la base entière sous forme intensionnelle : DB₀ intacte, le journal des opérateurs, une graine σ pour rejouer le hasard à l’identique. Toute ligne de DBₜ se matérialise bit-à-bit. Les vues macro (taux, tenseur Ψ…) sont des lenses sur cette valeur, pas un remplacement des données. Comme un RDD paresseux : la valeur est exacte et complète ; on change comment le moteur exécute.",
+          en: "The value at time t is the whole database in intensional form: intact DB₀, the operator journal, a seed σ so chance replays identically. Any row of DBₜ materialises bit-for-bit. Macro views (rate, tensor Ψ…) are lenses on that value, not a replacement for the data. Like a lazy RDD: the value is exact and complete; what changes is how the engine executes.",
         },
       },
       {
-        heading: { fr: "Rien n’est jeté", en: "Nothing is thrown away" },
+        heading: { fr: "Le jugement de commutation", en: "The commutation judgment" },
         body: {
-          fr: "La formule au-dessus est cette mémoire : la base de départ, le journal, la graine. Ce n’est pas un résumé mis à la place des données. Faire avancer cette valeur ne la copie pas. Le nom de recherche, Macro-Type, veut dire ça : la base entière est une seule valeur, comme un tableau NumPy est une seule valeur plutôt qu’une boucle de nombres. Le micro n’est jamais parti. On peut le relire quand le résumé n’a plus le droit de parler seul.",
-          en: "The formula above is that memory: the starting database, the journal, the seed. It is not a summary put in place of the data. Moving this value forward does not copy it. The research name, Macro-Type, means that: the whole database is one value, the way a NumPy array is one value rather than a loop of numbers. The micro never left. It can be read again when the summary no longer has the right to speak alone.",
+          fr: "Question centrale : quand a-t-on le droit de faire évoluer une vue sans toucher aux lignes ? Quand le diagramme commute : résumer puis avancer = avancer puis résumer. Si ça tient, le résultat via la vue est exact (réécriture, pas approximation), coût O(dim V) au lieu de O(N). Si ça ne tient pas, un détecteur (petit échantillon, sans vérité terrain) interdit le chemin macro. Pas de chiffre soft à la place : refus, puis redescente au micro.",
+          en: "Central question: when may a view evolve without touching the rows? When the diagram commutes: summarise then advance = advance then summarise. If it holds, the view path is exact (a rewrite, not an approximation), cost O(dim V) instead of O(N). If it does not, a detector (small sample, no ground truth) forbids the macro path. No soft number in its place: refuse, then drop back to micro.",
+        },
+      },
+      {
+        heading: { fr: "Pourquoi ça existe", en: "Why it exists" },
+        body: {
+          fr: "Use case cible : décider sous incertitude. Sur 1 M d’agents, choc dont on ne connaît pas la force, 5 politiques : 10 000 futurs en 16,5 s (vs des heures en micro), avec le même classement des choix que la vérité micro. Chaque réponse porte un certificat (chemin, borne, verdict du détecteur, coût). Sur données réelles (chômage, RelBench), le gate a refusé une prévision qui ne battait pas la baseline, et le contrôle a montré que le refus était juste.",
+          en: "Target use case: decide under uncertainty. On 1 M agents, a shock of unknown strength, 5 policies: 10,000 futures in 16.5 s (vs hours in micro), with the same ranking of choices as micro truth. Every answer carries a certificate (path, bound, detector verdict, cost). On real data (unemployment, RelBench), the gate refused a forecast that did not beat the baseline, and the check showed the refusal was right.",
         },
       },
       {
         heading: { fr: "Ce que j’ai mesuré", en: "What I measured" },
         body: {
-          fr: "Le banc d’essai est un marché de l’emploi qui subit un choc. Quand le résumé a le droit d’avancer seul, un pas prend 1,5 ms, que la population soit petite ou de dix millions de personnes. Le même pas, personne par personne en NumPy, prend 14,9 s à dix millions. La mémoire en plus est de 0,0089 %, et elle ne bouge pas quand on avance. Sur un million de personnes, dix mille futurs (cinq politiques, un choc dont on ne connaît pas la force) tiennent en 16,5 s. L’ordre des cinq politiques est le même que celui du calcul complet. Sur une RTX 4070, cent millions de personnes tiennent en 2,7 s.",
-          en: "The bench is a labour market under a shock. When the summary is allowed to move on its own, one step takes 1.5 ms, whether the population is small or ten million people. The same step, person by person in NumPy, takes 14.9 s at ten million. The extra memory is 0.0089%, and it does not move when the value advances. On one million people, ten thousand futures (five policies, a shock whose strength is unknown) fit in 16.5 s. The order of the five policies is the same as in the full computation. On an RTX 4070, one hundred million people fit in 2.7 s.",
+          fr: "Marché de l’emploi sous choc : vue commutante à 1,5 ms constant quel que soit N ; micro NumPy 14,9 s à 10 M. Surcoût mémoire du type 0,0089 % ; evolve ne copie pas. Exactitude de la vue sous le bruit Monte-Carlo. Phase B : la frontière de commutation dépend de l’intensité du couplage × topologie (anneau fort casse le champ moyen ; vue enrichie la répare). GPU : 10⁸ agents en 2,7 s sur RTX 4070. Hypothèses pré-enregistrées, tests verts, résultats négatifs conservés.",
+          en: "Labour market under shock: commuting view at 1.5 ms constant for any N; NumPy micro 14.9 s at 10 M. Type memory overhead 0.0089%; evolve does not copy. View accuracy under Monte-Carlo noise. Phase B: the commutation frontier depends on coupling strength × topology (a strong ring breaks mean field; an enriched view repairs it). GPU: 10⁸ agents in 2.7 s on an RTX 4070. Pre-registered hypotheses, green tests, negative results kept.",
         },
       },
       {
-        heading: { fr: "Il sait dire non", en: "It knows how to say no" },
+        heading: { fr: "Lien avec la topologie", en: "Link to topology" },
         body: {
-          fr: "Chaque réponse dit quel chemin a été pris, quelle borne elle respecte, et ce que ça a coûté. Si la borne ne tient pas, il n’y a pas de chiffre approché à la place : le moteur refuse. Sur une série réelle, il a refusé une prévision qui ne faisait pas mieux que de prolonger le passé. Le contrôle a montré que ce refus était le bon.",
-          en: "Every answer says which path was taken, which bound it respects, and what it cost. If the bound does not hold, there is no approximate figure in its place: the engine refuses. On a real series, it refused a forecast that did no better than extending the past. The check showed that this refusal was the right one.",
-        },
-      },
-      {
-        heading: { fr: "Ça dépend de comment les gens sont reliés", en: "It depends on how people are linked" },
-        body: {
-          fr: "Ce droit n’est pas un seuil unique. Il dépend de la force du lien entre les personnes, et de la forme du réseau. Un anneau où chacun est fortement lié à ses voisins casse la moyenne : le résumé n’a plus le droit d’avancer seul. Un graphe sans groupes la supporte encore. C’est le même réflexe que le cours de topologie. Les liaisons décident de ce que la circulation a le droit de faire, avant de régler un paramètre.",
-          en: "This right is not a single threshold. It depends on how strongly people are linked, and on the shape of the network. A ring where each person is strongly tied to their neighbours breaks the average: the summary no longer has the right to move alone. A graph without clusters still allows it. Same reflex as the topology course. The links decide what the circulation is allowed to do, before any parameter is tuned.",
+          fr: "Le droit d’avancer au niveau vue n’est pas un seuil unique. Il dépend de comment les entités sont reliées. Même réflexe que le cours de topologie : la structure de l’espace (orifices, ponts, connexité) décide de ce que la circulation a le droit de faire, avant de régler un paramètre.",
+          en: "The right to advance at view level is not a single threshold. It depends on how entities are linked. Same reflex as the topology course: the structure of space (orifices, bridges, connectedness) decides what circulation is allowed to do, before any parameter is tuned.",
         },
       },
     ],
     stats: [
       {
         value: "1,5 ms",
-        label: { fr: "Un pas, toute taille", en: "One step, any size" },
+        label: { fr: "Un pas vue, toute taille", en: "One view step, any size" },
       },
       {
         value: "0,0089 %",
@@ -690,7 +690,7 @@ export const works: Work[] = [
       },
       {
         value: "16,5 s",
-        label: { fr: "10 000 futurs", en: "10,000 futures" },
+        label: { fr: "10 000 futurs / 1 M", en: "10,000 futures / 1 M" },
       },
     ],
     close: {
