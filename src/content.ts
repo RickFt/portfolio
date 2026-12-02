@@ -322,10 +322,10 @@ export const projects: Project[] = [
     name: { fr: "Altozia", en: "Altozia" },
     motif: "index",
     url: "https://altozia.com",
-    kicker: { fr: "Orientation", en: "Guidance" },
+    kicker: { fr: "Orientation · full-stack", en: "Guidance · full-stack" },
     summary: {
-      fr: "Orientation après le bac : données scrapées et structurées, parcours guidé, et un vrai RAG pour le coach.",
-      en: "Guidance after the baccalauréat: scraped and structured data, a guided path, and a real RAG behind the coach.",
+      fr: "Plateforme d’orientation post-bac : catalogue SEO, simulateur de parcours, et coach IA sourcé (RAG hybride).",
+      en: "Post-bac guidance platform: SEO catalogue, path simulator, and a sourced AI coach (hybrid RAG).",
     },
     signal: { fr: "Site en ligne", en: "Live site" },
     role: { fr: "Fondateur, produit et technique", en: "Founder, product and engineering" },
@@ -336,49 +336,56 @@ export const projects: Project[] = [
       en: "The code is an Altozia asset. It stays private.",
     },
     lede: {
-      fr: "Après le bac, ou en réorientation, le choix est large : prépas, écoles d’ingénieurs, écoles de commerce, passerelles, doubles diplômes. Les sites officiels sont denses et dispersés. Altozia pose un parcours guidé, des fiches qui citent leurs sources, et un coach IA branché sur un catalogue que j’ai scrapé, nettoyé et structuré, avec des connaissances perso en plus.",
-      en: "After the baccalauréat, or when changing track, the choice is wide: preparatory classes, engineering schools, business schools, bridges, dual degrees. Official sites are dense and scattered. Altozia lays out a guided path, sheets that cite their sources, and an AI coach wired to a catalogue I scraped, cleaned and structured, with personal knowledge on top.",
+      fr: "Lycéens, étudiants et parents jonglent entre Parcoursup, prépas, écoles d’ingénieurs / commerce, passerelles (AST, ATS, GEI-UNIV) et classements peu actionnables. Altozia centralise l’info, explique les voies, et aide à se projeter sans promettre d’admission. Produit live, orienté SEO et usage mobile. Construit seul : Next.js, Supabase, pipelines data, et un coach IA ancré sur un corpus propriétaire.",
+      en: "High-school students, students and parents juggle Parcoursup, preparatory classes, engineering / business schools, bridges (AST, ATS, GEI-UNIV) and rankings that are hard to act on. Altozia centralises the info, explains the paths, and helps people project without promising admission. Live product, built for SEO and mobile. Built alone: Next.js, Supabase, data pipelines, and an AI coach grounded on a proprietary corpus.",
     },
     blocks: [
       {
-        heading: { fr: "Pour qui", en: "Who it is for" },
+        heading: { fr: "Ce qu’il y a dedans", en: "What is inside" },
         body: {
-          fr: "Un lycéen, un étudiant qui se réoriente, ou un parent qui veut comprendre les options. Le parcours pose les questions dans l’ordre. Chaque recommandation peut se lire seule, avec la source à côté.",
-          en: "A high-school student, a student changing track, or a parent who wants to understand the options. The path asks the questions in order. Each recommendation can be read on its own, with the source next to it.",
+          fr: "Catalogue et pages SEO (écoles, lycées, concours, passerelles, doubles diplômes, métiers, classements, guides) : métadonnées, FAQ JSON-LD, sitemap, contenu crawlable. Outils d’aide à la décision : explorer, simulateur de poursuite d’études (AST / ATS / suites post-bac), comparateur de coût ingénieurs, shortlist. Coach IA sourcé. Compte, quotas coach, offre premium optionnelle (Stripe) ; l’essentiel reste gratuit.",
+          en: "SEO catalogue and pages (schools, high schools, exams, bridges, dual degrees, careers, rankings, guides): metadata, FAQ JSON-LD, sitemap, crawlable content. Decision tools: explore, further-study simulator (AST / ATS / post-bac paths), engineering cost comparator, shortlist. Sourced AI coach. Account, coach quotas, optional premium (Stripe); the core stays free.",
         },
       },
       {
-        heading: { fr: "Les données", en: "The data" },
+        heading: { fr: "Data & corpus", en: "Data & corpus" },
         body: {
-          fr: "J’ai scrapé, nettoyé et structuré un gros volume de sources officielles : 476 écoles et 5 633 lycées, avec concours, doubles diplômes et passerelles. Par-dessus, j’ai ajouté des connaissances perso, ce qui ne figure pas proprement sur les sites publics. La forme du catalogue et l’architecture autour, c’était un vrai travail, pas un dump.",
-          en: "I scraped, cleaned and structured a large volume of official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges. On top of that I added personal knowledge, what does not sit cleanly on public sites. Shaping the catalogue and the architecture around it was real work, not a dump.",
+          fr: "Ingestion et normalisation (écoles, programmes, lycées, liens officiels, bridges) : 476 écoles et 5 633 lycées côté catalogue public. Corpus LLM versionné (chunks typés : school, program, métier, guide, ranking…), embeddings, stockage pgvector sur Supabase, sync des guides runtime avant re-embed. Health checks et batteries de tests (RAG, simulateur, chat).",
+          en: "Ingestion and normalisation (schools, programmes, high schools, official links, bridges): 476 schools and 5,633 high schools on the public catalogue. Versioned LLM corpus (typed chunks: school, program, career, guide, ranking…), embeddings, pgvector on Supabase, runtime guide sync before re-embed. Health checks and test batteries (RAG, simulator, chat).",
         },
       },
       {
-        heading: { fr: "Le coach et le RAG", en: "The coach and the RAG" },
+        heading: { fr: "Coach IA : retrieve hybride", en: "AI coach: hybrid retrieve" },
         body: {
-          fr: "Le coach ne parle pas dans le vide. Derrière, il y a un vrai RAG : vectorisation du catalogue, recherche hybride, puis reranking. L’idée est simple : répondre à partir de ce qui est indexé, sans inventer hors base. Altozia+ et la prise de rendez-vous avec des experts restent à côté, sans bloquer le parcours gratuit.",
-          en: "The coach does not talk into the void. Behind it sits a real RAG: catalogue vectorization, hybrid search, then reranking. The point is simple: answer from what is indexed, without inventing outside the base. Altozia+ and booking time with experts sit next to it, without blocking the free path.",
+          fr: "Lexical, puis vectoriel (pgvector), fusion type RRF, reranking, boosts éditoriaux selon l’intention (Parcoursup, AST/ATS, finance, actus…), puis génération avec contexte sourcé et liens vers les pages Altozia. Objectif : réponses orientées produit, avec disclaimer (pas de garantie d’admission ; les notices officielles font foi).",
+          en: "Lexical, then vector (pgvector), RRF-style fusion, reranking, editorial boosts by intent (Parcoursup, AST/ATS, finance, school news…), then generation with sourced context and links to Altozia pages. Goal: product-oriented answers, with a disclaimer (no admission guarantee; official notices prevail).",
+        },
+      },
+      {
+        heading: { fr: "Stack", en: "Stack" },
+        body: {
+          fr: "Next.js (App Router), React 19, TypeScript, Tailwind, Framer Motion. APIs en Route Handlers. Supabase (Auth, Postgres, pgvector). Stripe, Resend, Vercel Analytics. Pipelines Python + scripts Node/TS. Embeddings type Gemini pour le retrieve. Déploiement continu Git → Vercel.",
+          en: "Next.js (App Router), React 19, TypeScript, Tailwind, Framer Motion. APIs as Route Handlers. Supabase (Auth, Postgres, pgvector). Stripe, Resend, Vercel Analytics. Python pipelines + Node/TS scripts. Gemini-style embeddings for retrieve. Continuous deploy Git → Vercel.",
         },
       },
     ],
     did: {
       fr: [
-        "J’ai conçu et mis en ligne le produit seul, de l’idée jusqu’au site.",
-        "J’ai scrapé, nettoyé et structuré le catalogue, puis ajouté des connaissances perso.",
-        "J’ai posé l’architecture des données et bâti un RAG (vectorisation, recherche hybride, reranking).",
-        "Je gère le produit et la technique au quotidien.",
+        "J’ai conçu et mis en ligne le produit seul : catalogue SEO, outils (simulateur, shortlist, coûts), compte et monétisation légère.",
+        "J’ai bâti les pipelines data et un corpus LLM versionné (ingestion, chunks typés, embeddings, pgvector).",
+        "J’ai branché un RAG hybride (lexical + vecteurs + RRF + rerank + boosts) pour un coach sourcé.",
+        "Je gère le produit et la technique au quotidien (qualité, tests ciblés, déploiement Vercel).",
       ],
       en: [
-        "I designed and shipped the product alone, from the idea to the live site.",
-        "I scraped, cleaned and structured the catalogue, then added personal knowledge.",
-        "I shaped the data architecture and built a RAG (vectorization, hybrid search, reranking).",
-        "I run product and engineering day to day.",
+        "I designed and shipped the product alone: SEO catalogue, tools (simulator, shortlist, costs), account and light monetisation.",
+        "I built the data pipelines and a versioned LLM corpus (ingestion, typed chunks, embeddings, pgvector).",
+        "I wired a hybrid RAG (lexical + vectors + RRF + rerank + boosts) for a sourced coach.",
+        "I run product and engineering day to day (quality, targeted tests, Vercel deploy).",
       ],
     },
     context: {
-      fr: "altozia.com montre le parcours, les fiches et le coach. Le dépôt reste un actif de la société.",
-      en: "altozia.com shows the path, the sheets and the coach. The repository stays a company asset.",
+      fr: "altozia.com est la face publique. Le dépôt et le corpus restent des actifs de la société.",
+      en: "altozia.com is the public face. The repository and the corpus stay company assets.",
     },
   },
   {
