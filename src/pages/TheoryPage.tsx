@@ -51,6 +51,15 @@ export function TheoryPage() {
           </div>
         ) : null}
 
+        {work.course
+          ? null
+          : work.blocks?.map((block) => (
+              <section key={block.heading.fr} className="theory-block">
+                <h2>{block.heading[lang]}</h2>
+                <p>{block.body[lang]}</p>
+              </section>
+            ))}
+
         {work.course ? null : work.stats ? (
           <ul className="stat-row">
             {work.stats.map((stat) => (
@@ -61,15 +70,6 @@ export function TheoryPage() {
             ))}
           </ul>
         ) : null}
-
-        {work.course
-          ? null
-          : work.blocks?.map((block) => (
-              <section key={block.heading.fr} className="theory-block">
-                <h2>{block.heading[lang]}</h2>
-                <p>{block.body[lang]}</p>
-              </section>
-            ))}
 
         {work.course || !work.proof ? null : (
           <ol className="proof">

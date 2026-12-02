@@ -152,7 +152,7 @@ export const ui: Record<
     worksKicker: "02 — Travaux",
     worksTitle: "Le cours, Chronos, et les calculs.",
     worksIntro:
-      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos est le prototype mesuré.",
+      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos dit quand un résumé peut remplacer les lignes, et refuse quand il ne peut pas.",
     missionsKicker: "03 — Missions",
     missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
     pathKicker: "04 — Parcours",
@@ -214,7 +214,7 @@ export const ui: Record<
     worksKicker: "02 — Research",
     worksTitle: "The course, Chronos, and the calculations.",
     worksIntro:
-      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos is the measured prototype.",
+      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos says when a summary may stand in for the rows, and refuses when it may not.",
     missionsKicker: "03 — Missions",
     missionsTitle: "Securities lending, presales, a test bench.",
     pathKicker: "04 — Path",
@@ -537,53 +537,67 @@ export const works: Work[] = [
     title: { fr: "Chronos", en: "Chronos" },
     status: { fr: "Prototype mesuré", en: "Measured prototype" },
     summary: {
-      fr: "La base entière devient une valeur. Quand un jugement de commutation tient, la vue avance sans toucher les lignes. Sinon le moteur refuse.",
-      en: "The whole database becomes one value. When a commutation judgment holds, the view moves without touching the rows. Otherwise the engine refuses.",
+      fr: "Faire avancer une population sans relire chaque personne, seulement quand le résumé donne le même résultat. Sinon, refus.",
+      en: "Move a population forward without rereading each person, only when the summary gives the same result. Otherwise, refusal.",
     },
     lede: {
-      fr: "Chronos traite une base comme une seule valeur, pas comme une collection de lignes à relire. La mémoire ne change pas : on garde la base de départ, le journal des opérateurs et une graine. Toute ligne reste reconstructible. Les vues macro ne sont légitimes que lorsque le diagramme commute.",
-      en: "Chronos treats a database as one value, not as a collection of rows to reread. Memory does not change: keep the starting database, the operator journal and a seed. Every row stays reconstructible. Macro views are legitimate only when the diagram commutes.",
+      fr: "Chronos est un prototype de recherche. La question est simple : pour savoir comment une population évolue — un marché du travail, un choc, une politique — faut-il recalculer chaque personne à chaque pas ? La base de départ reste entière. On garde aussi le journal de ce qu’on lui applique, et une graine, pour que le hasard se rejoue à l’identique. N’importe quelle ligne se reconstruit à partir de ça. Le gain n’est pas une compression. C’est le droit, parfois, de ne pas toucher les lignes.",
+      en: "Chronos is a research prototype. The question is simple: to know how a population evolves — a labour market, a shock, a policy — do you have to recompute every person at every step? The starting database stays whole. What is also kept is the journal of what was applied to it, and a seed, so chance can be replayed identically. Any row can be rebuilt from that. The gain is not compression. It is the right, sometimes, not to touch the rows.",
     },
     blocks: [
       {
-        heading: { fr: "Le jugement", en: "The judgment" },
+        heading: { fr: "Deux chemins pour le même nombre", en: "Two paths to the same number" },
         body: {
-          fr: "Le raccourci est autorisé quand get_V ∘ M_micro = M_macro ∘ get_V. La requête de niveau vue coûte alors selon la dimension de la vue, pas selon le nombre de lignes, et le résultat reste exact. Si le couplage ou la topologie du réseau cassent la commutation, un détecteur — un petit échantillon, sans vérité terrain — interdit le raccourci et le calcul redescend au micro.",
-          en: "The shortcut is allowed when get_V ∘ M_micro = M_macro ∘ get_V. A view-level query then costs according to the dimension of the view, not the number of rows, and the result stays exact. If coupling or the network topology breaks commutation, a detector — a small sample, with no ground truth — forbids the shortcut and the computation goes back down to the micro.",
+          fr: "Le taux de chômage de demain se calcule de deux façons. On fait avancer chaque personne, puis on lit le taux. Ou on lit le taux d’aujourd’hui, puis on fait avancer ce taux. La seconde est bien moins chère. Elle n’est exacte que si les deux donnent le même résultat : résumer puis avancer, c’est avancer puis résumer. Quand cette égalité tient, le coût suit la taille du résumé, pas le nombre de personnes. Quand elle ne tient pas, un petit échantillon suffit à l’interdire, sans connaître la vraie réponse à l’avance. Le calcul redescend alors aux lignes.",
+          en: "Tomorrow’s unemployment rate can be computed two ways. Move every person forward, then read the rate. Or read today’s rate, then move that rate forward. The second way is far cheaper. It is exact only when both give the same result: summarise then advance is the same as advance then summarise. When that equality holds, the cost follows the size of the summary, not the number of people. When it does not, a small sample is enough to forbid it, without knowing the true answer in advance. The computation then goes back down to the rows.",
         },
       },
       {
-        heading: { fr: "Ce qui est mesuré", en: "What was measured" },
+        heading: { fr: "Rien n’est jeté", en: "Nothing is thrown away" },
         body: {
-          fr: "Sur le marché de l’emploi sous choc, la vue commutante avance en 1,5 ms quel que soit N. Le micro NumPy met 14,9 s à dix millions d’agents. Le surcoût mémoire du type est de 0,0089 %, et faire évoluer la valeur ne copie rien. Sur un million d’agents, dix mille futurs tiennent en 16,5 s, avec le même classement des politiques que le calcul micro. Sur une RTX 4070, cent millions d’agents tiennent en 2,7 s. Chaque réponse porte un certificat : chemin, borne, coût. Si la borne ne tient pas, la réponse est refusée.",
-          en: "On a labour market under shock, the commuting view advances in 1.5 ms whatever N is. The NumPy micro takes 14.9 s at ten million agents. The type’s memory overhead is 0.0089%, and evolving the value copies nothing. On one million agents, ten thousand futures fit in 16.5 s, with the same policy ranking as the micro computation. On an RTX 4070, one hundred million agents fit in 2.7 s. Every answer carries a certificate: path, bound, cost. If the bound does not hold, the answer is refused.",
+          fr: "La formule au-dessus est cette mémoire : la base de départ, le journal, la graine. Ce n’est pas un résumé mis à la place des données. Faire avancer cette valeur ne la copie pas. Le nom de recherche, Macro-Type, veut dire ça : la base entière est une seule valeur, comme un tableau NumPy est une seule valeur plutôt qu’une boucle de nombres. Le micro n’est jamais parti. On peut le relire quand le résumé n’a plus le droit de parler seul.",
+          en: "The formula above is that memory: the starting database, the journal, the seed. It is not a summary put in place of the data. Moving this value forward does not copy it. The research name, Macro-Type, means that: the whole database is one value, the way a NumPy array is one value rather than a loop of numbers. The micro never left. It can be read again when the summary no longer has the right to speak alone.",
         },
       },
       {
-        heading: { fr: "Le lien avec la topologie", en: "The link with topology" },
+        heading: { fr: "Ce que j’ai mesuré", en: "What I measured" },
         body: {
-          fr: "La frontière n’est pas un seuil unique. Elle dépend de l’intensité du couplage et de la topologie du graphe. Un anneau fortement couplé casse le champ moyen ; un graphe sans clustering le tolère. C’est le même réflexe que la loi du flux : la structure des liaisons décide de ce que la circulation a le droit de faire, avant le réglage des paramètres.",
-          en: "The boundary is not a single threshold. It depends on coupling strength and on the topology of the graph. A strongly coupled ring breaks the mean field; a graph without clustering tolerates it. Same reflex as the flux law: the structure of the links decides what circulation is allowed to do, before any parameter is tuned.",
+          fr: "Le banc d’essai est un marché de l’emploi qui subit un choc. Quand le résumé a le droit d’avancer seul, un pas prend 1,5 ms, que la population soit petite ou de dix millions de personnes. Le même pas, personne par personne en NumPy, prend 14,9 s à dix millions. La mémoire en plus est de 0,0089 %, et elle ne bouge pas quand on avance. Sur un million de personnes, dix mille futurs — cinq politiques, un choc dont on ne connaît pas la force — tiennent en 16,5 s. L’ordre des cinq politiques est le même que celui du calcul complet. Sur une RTX 4070, cent millions de personnes tiennent en 2,7 s.",
+          en: "The bench is a labour market under a shock. When the summary is allowed to move on its own, one step takes 1.5 ms, whether the population is small or ten million people. The same step, person by person in NumPy, takes 14.9 s at ten million. The extra memory is 0.0089%, and it does not move when the value advances. On one million people, ten thousand futures — five policies, a shock whose strength is unknown — fit in 16.5 s. The order of the five policies is the same as in the full computation. On an RTX 4070, one hundred million people fit in 2.7 s.",
+        },
+      },
+      {
+        heading: { fr: "Il sait dire non", en: "It knows how to say no" },
+        body: {
+          fr: "Chaque réponse dit quel chemin a été pris, quelle borne elle respecte, et ce que ça a coûté. Si la borne ne tient pas, il n’y a pas de chiffre approché à la place : le moteur refuse. Sur une série réelle, il a refusé une prévision qui ne faisait pas mieux que de prolonger le passé. Le contrôle a montré que ce refus était le bon.",
+          en: "Every answer says which path was taken, which bound it respects, and what it cost. If the bound does not hold, there is no approximate figure in its place: the engine refuses. On a real series, it refused a forecast that did no better than extending the past. The check showed that this refusal was the right one.",
+        },
+      },
+      {
+        heading: { fr: "Ça dépend de comment les gens sont reliés", en: "It depends on how people are linked" },
+        body: {
+          fr: "Ce droit n’est pas un seuil unique. Il dépend de la force du lien entre les personnes, et de la forme du réseau. Un anneau où chacun est fortement lié à ses voisins casse la moyenne : le résumé n’a plus le droit d’avancer seul. Un graphe sans groupes la supporte encore. C’est le même réflexe que le cours de topologie. Les liaisons décident de ce que la circulation a le droit de faire, avant de régler un paramètre.",
+          en: "This right is not a single threshold. It depends on how strongly people are linked, and on the shape of the network. A ring where each person is strongly tied to their neighbours breaks the average: the summary no longer has the right to move alone. A graph without clusters still allows it. Same reflex as the topology course. The links decide what the circulation is allowed to do, before any parameter is tuned.",
         },
       },
     ],
     stats: [
       {
         value: "1,5 ms",
-        label: { fr: "Vue constante, tout N", en: "Constant view, any N" },
+        label: { fr: "Un pas, toute taille", en: "One step, any size" },
       },
       {
         value: "0,0089 %",
-        label: { fr: "Surcoût mémoire", en: "Memory overhead" },
+        label: { fr: "Mémoire en plus", en: "Extra memory" },
       },
       {
         value: "16,5 s",
-        label: { fr: "10 000 futurs, 1 M d’agents", en: "10,000 futures, 1M agents" },
+        label: { fr: "10 000 futurs", en: "10,000 futures" },
       },
     ],
     close: {
-      fr: "Recherche personnelle, prototype et mesures sur ma machine. Le code n’est pas publié. Les hypothèses, les résultats négatifs et les refus du certificat sont gardés : un raccourci qui ne se justifie pas ne sort pas.",
-      en: "Personal research, a prototype and measurements on my own machine. The code is not published. The hypotheses, the negative results and the certificate refusals are kept: a shortcut that cannot justify itself does not ship.",
+      fr: "Recherche personnelle, sur ma machine. Le code n’est pas publié. Les essais qui échouent restent : un raccourci qui ne se justifie pas ne sort pas.",
+      en: "Personal research, on my own machine. The code is not published. The trials that fail stay: a shortcut that cannot justify itself does not ship.",
     },
   },
   {
