@@ -16,7 +16,7 @@ export function ProjectPage() {
 
   return (
     <article className="case">
-      <div className="container">
+      <div className="container narrow">
         <Link className="back" to="/#projets">
           {copy.backProjects}
         </Link>
@@ -39,6 +39,14 @@ export function ProjectPage() {
           </div>
           <Motif name={project.motif} />
         </header>
+
+        {project.blocks?.map((block) => (
+          <section key={block.heading.fr} className="theory-block">
+            <h2>{block.heading[lang]}</h2>
+            <p>{block.body[lang]}</p>
+          </section>
+        ))}
+
         <h2>{copy.didTitle}</h2>
         <ul className="points">
           {project.did[lang].map((item) => (

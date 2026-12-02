@@ -1,6 +1,6 @@
 import { Bloom, EffectComposer, Noise, Vignette } from "@react-three/postprocessing"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { useEffect, useMemo, useRef } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import type { RefObject } from "react"
 import * as THREE from "three"
 
@@ -163,8 +163,8 @@ const SKY_FRAG = `
     vec3 horizon = vec3(0.05, 0.032, 0.026);
     vec3 color = mix(horizon, mid, smoothstep(0.0, 0.12, height));
     color = mix(color, top, smoothstep(0.08, 0.45, height));
-    float moon = pow(clamp(dot(dir, normalize(uMoon)), 0.0, 1.0), 48.0);
-    color += vec3(0.95, 0.75, 0.55) * moon * 0.8;
+    float moon = pow(clamp(dot(dir, normalize(uMoon)), 0.0, 1.0), 64.0);
+    color += vec3(0.95, 0.75, 0.55) * moon * 0.45;
     gl_FragColor = vec4(color, 1.0);
   }
 `
@@ -190,7 +190,7 @@ const WATER_FRAG = `
     float sheen = smoothstep(0.55, 1.0, wave);
     vec3 deep = vec3(0.02, 0.06, 0.065);
     vec3 light = vec3(0.45, 0.7, 0.62);
-    vec3 color = deep + light * sheen * 0.35;
+    vec3 color = deep + light * sheen * 0.18;
     float dist = distance(cameraPosition, vWorld);
     color = mix(color, vec3(0.22, 0.12, 0.08), smoothstep(18.0, 50.0, dist));
     gl_FragColor = vec4(color, 0.78);
@@ -226,9 +226,10 @@ function lightThread() {
   return new THREE.TubeGeometry(curve, 420, 0.11, 8, false)
 }
 
-function Terrain() {
+function Terrain({ lite }: { lite: boolean }) {
   const geometry = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(150, 150, 220, 220)
+    const segments = lite ? 96 : 180
+    const geo = new THREE.PlaneGeometry(150, 150, segments, segments)
     geo.rotateX(-Math.PI / 2)
     const position = geo.attributes.position
     const heights = new Float32Array(position.count)
@@ -245,7 +246,7 @@ function Terrain() {
     geo.setAttribute("aRegion", new THREE.BufferAttribute(regions, 1))
     geo.computeVertexNormals()
     return geo
-  }, [])
+  }, [lite])
 
   useEffect(() => () => geometry.dispose(), [geometry])
 
@@ -297,7 +298,7 @@ function Sky() {
 function Water() {
   const material = useRef<THREE.ShaderMaterial>(null)
   useFrame((_, delta) => {
-    if (material.current) material.current.uniforms.uTime.value += delta
+    if (material.current) material.current.uniforms.uTime.value += delta * 0.55
   })
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, WATER, 0]} renderOrder={1}>
@@ -348,9 +349,9 @@ function Moon() {
   )
 }
 
-function Stars() {
+function Stars({ lite }: { lite: boolean }) {
   const positions = useMemo(() => {
-    const count = 900
+    const count = lite ? 280 : 620
     const array = new Float32Array(count * 3)
     for (let index = 0; index < count; index += 1) {
       const radius = 120 + Math.random() * 40
@@ -361,13 +362,13 @@ function Stars() {
       array[index * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta)
     }
     return array
-  }, [])
+  }, [lite])
   return (
     <points>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial color="#f7f4ee" size={2.1} sizeAttenuation={false} transparent opacity={0.9} />
+      <pointsMaterial color="#f7f4ee" size={lite ? 1.7 : 2} sizeAttenuation={false} transparent opacity={0.78} />
     </points>
   )
 }
@@ -377,11 +378,13 @@ function Flight({ progress }: { progress: RefObject<number> }) {
   const smooth = useRef(0)
   const ready = useRef(false)
   const reduce = useRef(false)
+  const lastTarget = useRef(0)
+  const scrollDir = useRef(1)
   const point = useMemo(() => new THREE.Vector3(), [])
   const ahead = useMemo(() => new THREE.Vector3(), [])
   const tangent = useMemo(() => new THREE.Vector3(), [])
   const desired = useMemo(() => new THREE.Vector3(), [])
-  const gaze = useMemo(() => new THREE.Vector3(1.6, 0, 0), [])
+  const gaze = useMemo(() => new THREE.Vector3(0.9, 0, 0), [])
   const look = useMemo(() => new THREE.Vector3(), [])
   const lookCurrent = useMemo(() => new THREE.Vector3(), [])
   const velocity = useMemo(() => new THREE.Vector3(), [])
@@ -394,19 +397,50 @@ function Flight({ progress }: { progress: RefObject<number> }) {
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.033)
     const target = reduce.current ? 0.05 : THREE.MathUtils.clamp(progress.current, 0, 1)
-    smooth.current = THREE.MathUtils.damp(smooth.current, target, reduce.current ? 8 : 1.25, dt)
+    const targetDelta = target - lastTarget.current
+    if (Math.abs(targetDelta) > 0.22) {
+      velocity.set(0, 0, 0)
+      lookVelocity.set(0, 0, 0)
+      smooth.current = THREE.MathUtils.lerp(smooth.current, target, 0.35)
+    }
+    if (Math.abs(targetDelta) > 0.0008) {
+      const nextDir = Math.sign(targetDelta)
+      if (nextDir !== 0 && nextDir !== scrollDir.current) {
+        scrollDir.current = nextDir
+        velocity.multiplyScalar(0.08)
+        lookVelocity.multiplyScalar(0.08)
+      } else if (nextDir !== 0) {
+        scrollDir.current = nextDir
+      }
+    }
+    lastTarget.current = target
+
+    const next = THREE.MathUtils.damp(smooth.current, target, reduce.current ? 8 : 2.4, dt)
+    const maxStep = (Math.abs(target - smooth.current) > 0.18 ? 0.55 : 0.9) * dt
+    const step = THREE.MathUtils.clamp(next - smooth.current, -maxStep, maxStep)
+    if (Math.abs(step) >= maxStep - 1e-6) {
+      velocity.multiplyScalar(0.35)
+      lookVelocity.multiplyScalar(0.35)
+    }
+    smooth.current += step
+
     const t = smooth.current
-    const travel = Math.min(t, 0.985)
+    const travel = Math.min(Math.max(t, 0), 0.985)
+    const lookLead = scrollDir.current * 0.1
+    const lookT = THREE.MathUtils.clamp(travel + lookLead, 0, 1)
     ROUTE.getPointAt(travel, point)
-    ROUTE.getPointAt(Math.min(travel + 0.2, 1), ahead)
+    ROUTE.getPointAt(lookT, ahead)
     ROUTE.getTangentAt(travel, tangent)
-    const cruise = THREE.MathUtils.smoothstep(t, 0.0, 0.62)
-    const lift = THREE.MathUtils.lerp(13, 6.4, cruise)
-    const back = THREE.MathUtils.lerp(8, 5.4, cruise)
+    if (scrollDir.current < 0) tangent.multiplyScalar(-1)
+
+    const cruise = THREE.MathUtils.smoothstep(t, 0.0, 0.7)
+    const lift = THREE.MathUtils.lerp(11.2, 7.1, cruise)
+    const back = THREE.MathUtils.lerp(7.2, 5.6, cruise)
     desired.copy(point).addScaledVector(tangent, -back)
     desired.y = flightHeight(desired.x, desired.z) + lift
-    ahead.y = flightHeight(ahead.x, ahead.z) + THREE.MathUtils.lerp(10.5, 2.6, cruise)
+    ahead.y = flightHeight(ahead.x, ahead.z) + THREE.MathUtils.lerp(8.4, 3.4, cruise)
     look.copy(ahead).add(gaze)
+
     if (!ready.current || reduce.current) {
       camera.position.copy(desired)
       lookCurrent.copy(look)
@@ -414,8 +448,11 @@ function Flight({ progress }: { progress: RefObject<number> }) {
       lookVelocity.set(0, 0, 0)
       ready.current = true
     } else {
-      springToward(camera.position, velocity, desired, 1.45, dt)
-      springToward(lookCurrent, lookVelocity, look, 1.65, dt)
+      springToward(camera.position, velocity, desired, 2.05, dt)
+      springToward(lookCurrent, lookVelocity, look, 2.25, dt)
+      const maxSpeed = 18
+      if (velocity.length() > maxSpeed) velocity.setLength(maxSpeed)
+      if (lookVelocity.length() > maxSpeed) lookVelocity.setLength(maxSpeed)
     }
     camera.up.set(0, 1, 0)
     camera.lookAt(lookCurrent)
@@ -424,38 +461,69 @@ function Flight({ progress }: { progress: RefObject<number> }) {
   return null
 }
 
-function Scene({ progress }: { progress: RefObject<number> }) {
+function PostFX({ lite }: { lite: boolean }) {
+  if (lite) {
+    return (
+      <EffectComposer multisampling={0} enableNormalPass={false}>
+        <Vignette eskil={false} offset={0.18} darkness={0.48} />
+      </EffectComposer>
+    )
+  }
+  return (
+    <EffectComposer multisampling={0} enableNormalPass={false}>
+      <Bloom intensity={0.22} luminanceThreshold={0.72} luminanceSmoothing={0.28} mipmapBlur />
+      <Noise opacity={0.018} />
+      <Vignette eskil={false} offset={0.16} darkness={0.5} />
+    </EffectComposer>
+  )
+}
+
+function Scene({ progress, lite }: { progress: RefObject<number>; lite: boolean }) {
   return (
     <>
       <Sky />
-      <Stars />
+      <Stars lite={lite} />
       <Moon />
-      <Terrain />
+      <Terrain lite={lite} />
       <Water />
       <River />
       <Flight progress={progress} />
-      <EffectComposer multisampling={0}>
-        <Bloom intensity={0.42} luminanceThreshold={0.62} luminanceSmoothing={0.18} mipmapBlur />
-        <Noise opacity={0.045} />
-        <Vignette eskil={false} offset={0.12} darkness={0.62} />
-      </EffectComposer>
+      <PostFX lite={lite} />
     </>
   )
 }
 
 export function PathScene() {
   const progress = useRef(0)
+  const lite = useRef(false)
+  const [, bump] = useState(0)
 
   useEffect(() => {
+    const mq = window.matchMedia("(max-width: 900px), (prefers-reduced-motion: reduce)")
+    const sync = () => {
+      lite.current = mq.matches
+      bump((value) => value + 1)
+    }
+    sync()
+    mq.addEventListener("change", sync)
+
+    let ticking = false
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
       progress.current = max > 0 ? window.scrollY / max : 0
+      ticking = false
+    }
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      window.requestAnimationFrame(update)
     }
     update()
-    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", update)
     return () => {
-      window.removeEventListener("scroll", update)
+      mq.removeEventListener("change", sync)
+      window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", update)
     }
   }, [])
@@ -463,19 +531,19 @@ export function PathScene() {
   return (
     <div className="path-scene" aria-hidden="true">
       <Canvas
-        camera={{ position: [-10, 14, 36], fov: 50, near: 0.1, far: 400 }}
-        dpr={[1, 1.5]}
+        camera={{ position: [-10, 14, 36], fov: 48, near: 0.1, far: 400 }}
+        dpr={lite.current ? [1, 1] : [1, 1.35]}
         gl={{
-          antialias: true,
+          antialias: !lite.current,
           alpha: false,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
         }}
         onCreated={({ gl }) => {
-          gl.toneMappingExposure = 1.08
+          gl.toneMappingExposure = 0.94
         }}
       >
-        <Scene progress={progress} />
+        <Scene progress={progress} lite={lite.current} />
       </Canvas>
     </div>
   )

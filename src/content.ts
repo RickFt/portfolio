@@ -19,6 +19,7 @@ export type Project = {
   urlLabel: Bi
   privacy: Bi
   lede: Bi
+  blocks?: WorkBlock[]
   did: { fr: string[]; en: string[] }
   context: Bi
 }
@@ -253,33 +254,51 @@ export const projects: Project[] = [
     url: "https://www.glaucoai.com",
     kicker: { fr: "IA maritime", en: "Maritime AI" },
     summary: {
-      fr: "Prévisions pour les flottes de pêche : zones, carburant, quotas, captures non souhaitées.",
-      en: "Forecasts for fishing fleets: grounds, fuel, quotas, unwanted catch.",
+      fr: "Avant de partir, une flotte voit où pêcher, ce que ça coûte en carburant, et ce qu’il faut éviter.",
+      en: "Before leaving, a fleet sees where to fish, what that costs in fuel, and what to avoid.",
     },
     signal: { fr: "Site en ligne", en: "Live site" },
     role: { fr: "Co-fondateur et CTO", en: "Co-founder and CTO" },
     period: { fr: "Depuis janvier 2026", en: "Since January 2026" },
     urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
-    privacy: { fr: "Le code reste dans la société.", en: "The code stays in the company." },
+    privacy: { fr: "Le code et les modèles restent dans la société.", en: "The code and the models stay in the company." },
     lede: {
-      fr: "Glauco AI aide les flottes de pêche à décider où aller. La plateforme croise l’intelligence artificielle et des données satellitaires pour estimer les zones de pêche plusieurs jours à l’avance, et pour suivre le carburant, les quotas et les captures non souhaitées.",
-      en: "Glauco AI helps fishing fleets decide where to go. The platform combines artificial intelligence with satellite data to estimate fishing grounds several days ahead, and to track fuel, quotas and unwanted catch.",
+      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI lit des données satellitaires et des modèles, puis propose des zones possibles avec ce coût en face.",
+      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI reads satellite data and models, then proposes possible grounds with that cost next to them.",
     },
+    blocks: [
+      {
+        heading: { fr: "Le problème", en: "The problem" },
+        body: {
+          fr: "Les skippers décident avant de partir. Ils croisent météo, historique, réglementations et intuition. Les données existent, mais elles sont éparpillées. Glauco les rassemble pour une décision concrète : où aller, pour combien de jours, avec quel risque.",
+          en: "Skippers decide before they leave. They cross weather, history, rules and instinct. The data exists, but it is scattered. Glauco brings it together into a concrete decision: where to go, for how many days, at what risk.",
+        },
+      },
+      {
+        heading: { fr: "Ce que le produit montre", en: "What the product shows" },
+        body: {
+          fr: "Des zones candidates pour les prochains jours. Pour chacune : le carburant estimé, les quotas concernés, et les captures non souhaitées à éviter. Le site public présente le service. Les modèles et l’architecture restent derrière.",
+          en: "Candidate grounds for the coming days. For each one: estimated fuel, the quotas involved, and the unwanted catch to avoid. The public site presents the service. The models and the architecture stay behind it.",
+        },
+      },
+    ],
     did: {
       fr: [
-        "Je porte le produit et la technique : vision, développement, infrastructure, bases de données, mise en production des modèles.",
-        "J’ai cadré le premier produit utilisable. Je le fais évoluer avec deux associés, l’un sur les modèles de données, l’autre sur le business.",
+        "Je porte le produit et la technique : ce qu’on construit, le code, l’infrastructure, les bases, et la mise en production des modèles.",
+        "J’ai cadré le premier produit qu’une flotte peut utiliser tout de suite, pas une démo.",
+        "Je le fais avancer avec deux associés — l’un sur les modèles de données, l’autre sur le business.",
         "Le projet est incubé à Neoma Venture Lab. Je le présente à des investisseurs et à des mentors.",
       ],
       en: [
-        "I own the product and the engineering: vision, development, infrastructure, databases, and putting models into production.",
-        "I framed the first usable product. I keep moving it with two partners, one on the data models, one on the business.",
+        "I own the product and the engineering: what we build, the code, the infrastructure, the databases, and putting models into production.",
+        "I framed the first product a fleet can use right away, not a demo.",
+        "I keep it moving with two partners — one on the data models, one on the business.",
         "The project is incubated at Neoma Venture Lab. I present it to investors and mentors.",
       ],
     },
     context: {
-      fr: "Le site public montre le service tel qu’une flotte peut le comprendre. L’architecture et les modèles restent dans la société.",
-      en: "The public site shows the service as a fleet can understand it. The architecture and the models stay in the company.",
+      fr: "glaucoai.com est la face publique. Architecture, modèles et données ne sortent pas.",
+      en: "glaucoai.com is the public face. Architecture, models and data stay inside.",
     },
   },
   {
@@ -290,8 +309,8 @@ export const projects: Project[] = [
     url: "https://altozia.com",
     kicker: { fr: "Orientation", en: "Guidance" },
     summary: {
-      fr: "Un parcours clair après le bac, pour les élèves et les parents, avec un coach IA sourcé.",
-      en: "A clear path after the baccalauréat, for students and parents, with a sourced AI coach.",
+      fr: "Un parcours clair après le bac, pour l’élève et les parents, avec des fiches sourcées et un coach IA.",
+      en: "A clear path after the baccalauréat, for the student and the parents, with sourced sheets and an AI coach.",
     },
     signal: { fr: "Site en ligne", en: "Live site" },
     role: { fr: "Fondateur, produit et technique", en: "Founder, product and engineering" },
@@ -302,19 +321,35 @@ export const projects: Project[] = [
       en: "The code is an Altozia asset. It stays private.",
     },
     lede: {
-      fr: "Altozia aide lycéens, étudiants et parents à choisir une suite après le bac ou en réorientation : prépas, écoles d’ingénieurs et de commerce, passerelles, doubles diplômes. Le site propose un parcours guidé, des fiches sourcées et un coach IA.",
-      en: "Altozia helps high-school students, university students and parents choose what comes after the baccalauréat, or a change of track: preparatory classes, engineering and business schools, bridges, dual degrees. The site offers a guided path, sourced sheets and an AI coach.",
+      fr: "Après le bac, ou en réorientation, le choix est large : prépas, écoles d’ingénieurs, écoles de commerce, passerelles, doubles diplômes. Les sites officiels sont denses. Altozia pose un parcours guidé, avec des fiches qui citent leurs sources, et un coach IA qui répond sans inventer hors catalogue.",
+      en: "After the baccalauréat, or when changing track, the choice is wide: preparatory classes, engineering schools, business schools, bridges, dual degrees. Official sites are dense. Altozia lays out a guided path, with sheets that cite their sources, and an AI coach that answers without inventing outside the catalogue.",
     },
+    blocks: [
+      {
+        heading: { fr: "Pour qui", en: "Who it is for" },
+        body: {
+          fr: "Un lycéen, un étudiant qui se réoriente, ou un parent qui veut comprendre les options. Le parcours pose les questions dans l’ordre. Chaque recommandation peut se lire seule, avec la source à côté.",
+          en: "A high-school student, a student changing track, or a parent who wants to understand the options. The path asks the questions in order. Each recommendation can be read on its own, with the source next to it.",
+        },
+      },
+      {
+        heading: { fr: "Ce qu’il y a dedans", en: "What is inside" },
+        body: {
+          fr: "Un catalogue sur sources officielles : 476 écoles et 5 633 lycées, avec concours, doubles diplômes et passerelles. L’accès de base est gratuit. Altozia+ et la prise de rendez-vous avec des experts sont à côté, sans bloquer le parcours principal.",
+          en: "A catalogue on official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges. Basic access is free. Altozia+ and booking time with experts sit next to it, without blocking the main path.",
+        },
+      },
+    ],
     did: {
       fr: [
         "J’ai conçu et mis en ligne le produit seul, de l’idée jusqu’au site.",
-        "Le catalogue s’appuie sur des sources officielles : 476 écoles et 5 633 lycées, avec les concours, les doubles diplômes et les passerelles.",
-        "L’accès gratuit côtoie une offre Altozia+ et la prise de rendez-vous avec des experts.",
+        "J’ai bâti le catalogue, les fiches sourcées, le coach, et le parcours utilisateur.",
+        "Je gère le produit et la technique au quotidien.",
       ],
       en: [
         "I designed and shipped the product alone, from the idea to the live site.",
-        "The catalogue rests on official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges.",
-        "Free access sits next to an Altozia+ offer and booking time with experts.",
+        "I built the catalogue, the sourced sheets, the coach, and the user path.",
+        "I run product and engineering day to day.",
       ],
     },
     context: {
@@ -330,36 +365,52 @@ export const projects: Project[] = [
     url: "https://github.com/RickFt/pitch-coach",
     kicker: { fr: "Moteur open source", en: "Open-source engine" },
     summary: {
-      fr: "Un moteur qui relit un oral : le fond, le ton, le débit, la structure. Je le publie, puis je le réutilise.",
-      en: "An engine that reviews a spoken pitch: substance, tone, pace, structure. I publish it, then reuse it.",
+      fr: "Un oral relu sur le fond et sur la forme — ton, débit, structure — puis le même moteur réutilisable ailleurs.",
+      en: "A spoken pitch reviewed on substance and delivery — tone, pace, structure — then the same engine reused elsewhere.",
     },
     signal: { fr: "Open source", en: "Open source" },
     role: { fr: "Conception et développement", en: "Design and development" },
     period: { fr: "2026", en: "2026" },
     urlLabel: { fr: "Voir le code", en: "View the code" },
     privacy: {
-      fr: "Le code est public.",
-      en: "The code is public.",
+      fr: "Le code est public. Les données d’entraînement et les clés restent hors du dépôt.",
+      en: "The code is public. Training data and keys stay out of the repository.",
     },
     lede: {
-      fr: "Projet X relit une présentation orale sur le fond et sur la forme : ton, débit, structure. La première verticale est le pitch investisseur. Le paquet pitch_coach s’importe sans le site.",
-      en: "Project X reviews a spoken presentation on substance and on delivery: tone, pace, structure. The first vertical is the investor pitch. The pitch_coach package imports without the site.",
+      fr: "Un oral se juge sur ce qui est dit et sur la façon de le dire. Projet X analyse une présentation — audio et vidéo — et renvoie le fond, le ton, le débit et la structure. Le premier usage est le pitch investisseur. Le paquet `pitch_coach` s’importe sans le site, pour d’autres oraux plus tard.",
+      en: "A spoken pitch is judged on what is said and on how it is said. Project X analyses a presentation — audio and video — and returns substance, tone, pace and structure. The first use is the investor pitch. The `pitch_coach` package imports without the site, for other spoken work later.",
     },
+    blocks: [
+      {
+        heading: { fr: "Ce que le moteur regarde", en: "What the engine looks at" },
+        body: {
+          fr: "Le contenu : est-ce que le message tient, dans quel ordre, avec quelles preuves. La forme : ton, débit, pauses, structure orale. Les deux sortent ensemble, avec des notes bornées et des grilles de jury, pas une note floue.",
+          en: "Substance: whether the message holds, in what order, with what proof. Delivery: tone, pace, pauses, spoken structure. Both come out together, with bounded scores and jury rubrics, not a vague grade.",
+        },
+      },
+      {
+        heading: { fr: "Pourquoi c’est un moteur", en: "Why it is an engine" },
+        body: {
+          fr: "Le site montre un usage. Le paquet Python s’installe seul et s’importe ailleurs. Même base pour un pitch, un entretien, un oral. Tests sur Python 3.11 et 3.12.",
+          en: "The site shows one use. The Python package installs on its own and imports elsewhere. Same base for a pitch, an interview, an oral exam. Tests on Python 3.11 and 3.12.",
+        },
+      },
+    ],
     did: {
       fr: [
-        "Modèle audio et vidéo, parcours d’analyse, et tableau de bord pour voir si une présentation tient.",
-        "Le pitch investisseur est le premier usage, avec une piste vers les entretiens et les oraux.",
-        "Le domaine s’installe seul : notes bornées, grilles de jury, signaux de parole, tests sur Python 3.11 et 3.12.",
+        "J’ai conçu le domaine : notes bornées, grilles, signaux de parole, parcours d’analyse et tableau de bord.",
+        "J’ai séparé le moteur du site pour qu’on puisse le réutiliser sans l’interface.",
+        "J’ai publié le code sur GitHub pour qu’il serve de base à d’autres produits.",
       ],
       en: [
-        "Audio and video model, an analysis path, and a dashboard to see whether a presentation holds.",
-        "The investor pitch is the first use, with a path toward interviews and oral exams.",
-        "The domain installs on its own: bounded scores, jury rubrics, speech signals, tests on Python 3.11 and 3.12.",
+        "I designed the domain: bounded scores, rubrics, speech signals, analysis path and dashboard.",
+        "I split the engine from the site so it can be reused without the interface.",
+        "I published the code on GitHub so it can be a base for other products.",
       ],
     },
     context: {
-      fr: "Le code public est sur github.com/RickFt/pitch-coach. Les données d’entraînement et les clés restent en dehors du dépôt.",
-      en: "The public code is at github.com/RickFt/pitch-coach. Training data and keys stay out of the repository.",
+      fr: "Le code public est sur github.com/RickFt/pitch-coach.",
+      en: "The public code is at github.com/RickFt/pitch-coach.",
     },
   },
 ]
