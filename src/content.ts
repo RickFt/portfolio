@@ -266,8 +266,8 @@ export const projects: Project[] = [
     urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
     privacy: { fr: "Le code et les modèles restent dans la société.", en: "The code and the models stay in the company." },
     lede: {
-      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI est une plateforme d’IA et de données satellitaires, incubée à Neoma Venture Lab. En tant que CTO, je gère à peu près tout sauf la R&D pure : produit, data produit, technique, infra, et mise en production. La conception des modèles en notebook reste du côté recherche.",
-      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI is an AI and satellite-data platform, incubated at Neoma Venture Lab. As CTO I own almost everything except pure R&D: product, product data, engineering, infra, and production. Model design in notebooks stays on the research side.",
+      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI est une plateforme d’IA et de données satellitaires, incubée à Neoma Venture Lab. Les modèles arrivent côté R&D : des entrées, des sorties en valeurs non continues. Ce n’est pas du prémâché. Mon job, c’est d’en faire un produit : data produit, forme, parcours, infra, et mise en service.",
+      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI is an AI and satellite-data platform, incubated at Neoma Venture Lab. Models come from the R&D side: inputs, and non-continuous values out. Nothing is pre-packaged. My job is to turn that into a product: product data, shape, path, infra, and shipping it.",
     },
     blocks: [
       {
@@ -287,20 +287,20 @@ export const projects: Project[] = [
       {
         heading: { fr: "Mon périmètre", en: "My scope" },
         body: {
-          fr: "Produit, données du produit, développement, infrastructure, bases, déploiement des modèles en production, lien avec les associés, et pitch investisseurs. La R&D pure (conception des modèles en notebook) n’est pas mon scope. Je fais le lien avec l’associé qui porte les modèles de données, et avec celui qui porte le business.",
-          en: "Product, product data, development, infrastructure, databases, putting models into production, bridging the partners, and pitching investors. Pure R&D (model design in notebooks) is not my scope. I work with the partner who owns the data models, and the one who owns the business.",
+          fr: "Je ne conçois pas les modèles en notebook. Je reçois des sorties brutes (valeurs non continues) et je dois m’en débrouiller : donner une forme, bâtir le parcours, gérer les data produit, l’infra, les bases, et mettre ça en production. Je relie aussi les associés (modèles de données / business) et je pitch le projet.",
+          en: "I do not design the models in notebooks. I get raw outputs (non-continuous values) and have to make something of them: give them shape, build the path, own the product data, the infra, the databases, and put it into production. I also bridge the partners (data models / business) and pitch the project.",
         },
       },
     ],
     did: {
       fr: [
-        "Je porte le produit et la technique hors R&D pure : MVP, priorités, data produit, infra, bases, mise en production.",
-        "Je fais le lien entre mes deux associés, l’un sur les modèles de données, l’autre sur le business.",
+        "J’ai transformé des sorties de modèles non continues en produit utilisable : forme, parcours, data produit, infra.",
+        "Je porte la mise en production et le lien avec les associés (modèles de données / business).",
         "Je présente le projet à des investisseurs et à des mentors (Neoma Venture Lab).",
       ],
       en: [
-        "I own product and engineering outside pure R&D: MVP, priorities, product data, infra, databases, production.",
-        "I bridge my two partners, one on data models, one on the business.",
+        "I turned non-continuous model outputs into a usable product: shape, path, product data, infra.",
+        "I own production and the link with the partners (data models / business).",
         "I present the project to investors and mentors (Neoma Venture Lab).",
       ],
     },
