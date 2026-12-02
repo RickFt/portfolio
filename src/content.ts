@@ -374,47 +374,56 @@ export const projects: Project[] = [
     url: "https://github.com/RickFt/pitch-coach",
     kicker: { fr: "Moteur open source", en: "Open-source engine" },
     summary: {
-      fr: "Un oral relu sur le fond et sur la forme — ton, débit, structure — puis le même moteur réutilisable ailleurs.",
-      en: "A spoken pitch reviewed on substance and delivery — tone, pace, structure — then the same engine reused elsewhere.",
+      fr: "Un moteur d’évaluation d’oral : grilles de jury, signaux de parole, session live, et un paquet Python réutilisable sans le site.",
+      en: "A spoken-presentation engine: jury rubrics, speech signals, live session, and a reusable Python package without the site.",
     },
-    signal: { fr: "Open source", en: "Open source" },
+    signal: { fr: "Open source · MIT", en: "Open source · MIT" },
     role: { fr: "Conception et développement", en: "Design and development" },
     period: { fr: "2026", en: "2026" },
     urlLabel: { fr: "Voir le code", en: "View the code" },
     privacy: {
-      fr: "Le code est public. Les données d’entraînement et les clés restent hors du dépôt.",
-      en: "The code is public. Training data and keys stay out of the repository.",
+      fr: "Le code est public (MIT). Données d’entraînement, checkpoints et clés restent hors du dépôt.",
+      en: "The code is public (MIT). Training data, checkpoints and keys stay out of the repository.",
     },
     lede: {
-      fr: "Un oral se juge sur ce qui est dit et sur la façon de le dire. Projet X analyse une présentation — audio et vidéo — et renvoie le fond, le ton, le débit et la structure. Le premier usage est le pitch investisseur. Le paquet `pitch_coach` s’importe sans le site, pour d’autres oraux plus tard.",
-      en: "A spoken pitch is judged on what is said and on how it is said. Project X analyses a presentation — audio and video — and returns substance, tone, pace and structure. The first use is the investor pitch. The `pitch_coach` package imports without the site, for other spoken work later.",
+      fr: "Un oral se juge sur le fond et sur la forme. Projet X — publié sous le nom pitch-coach — prend une présentation parlée, la passe dans des grilles de jury, extrait des signaux de parole, et renvoie des notes bornées avec un suivi. Le premier vertical, c’est le pitch investisseur. Le même noyau est prévu pour un entretien, un oral étudiant, du recrutement ou du sales.",
+      en: "A spoken pitch is judged on substance and delivery. Project X — published as pitch-coach — takes a spoken presentation, runs it through jury rubrics, extracts speech signals, and returns bounded scores with follow-up. The first vertical is the investor pitch. The same core is meant for an interview, a student oral, recruitment or sales.",
     },
     blocks: [
       {
-        heading: { fr: "Ce que le moteur regarde", en: "What the engine looks at" },
+        heading: { fr: "Le domaine", en: "The domain" },
         body: {
-          fr: "Le contenu : est-ce que le message tient, dans quel ordre, avec quelles preuves. La forme : ton, débit, pauses, structure orale. Les deux sortent ensemble, avec des notes bornées et des grilles de jury, pas une note floue.",
-          en: "Substance: whether the message holds, in what order, with what proof. Delivery: tone, pace, pauses, spoken structure. Both come out together, with bounded scores and jury rubrics, not a vague grade.",
+          fr: "Huit dimensions de fond — problème, solution, marché, traction, modèle, équipe, ask, insight — avec des poids qui somment à 1 et des seuils minimum. Chaque jury (investisseur seed, grandes écoles…) a sa propre grille et sa persona. À côté, des signaux live : débit, mots de remplissage, hésitations. Les notes restent entre 0 et 100.",
+          en: "Eight substance dimensions — problem, solution, market, traction, business model, team, ask, insight — with weights that sum to 1 and minimum thresholds. Each jury (seed investor, grandes écoles…) has its own rubric and persona. Next to that, live signals: pace, filler words, hesitations. Scores stay between 0 and 100.",
+        },
+      },
+      {
+        heading: { fr: "La session live", en: "The live session" },
+        body: {
+          fr: "Le dashboard Flask ouvre une session, envoie des tours de parole, lit un résumé, puis finalise. Derrière : Socket.IO, signalisation WebRTC, cadres pour la posture, et un état de jury. Le coach répond avec un accusé, une question suivante, et ce qui manque encore. SQLite en local par défaut ; Supabase en option.",
+          en: "The Flask dashboard opens a session, sends speaking turns, reads a summary, then finalizes. Behind it: Socket.IO, WebRTC signaling, posture frames, and a jury state. The coach answers with an acknowledgement, a next question, and what is still missing. Local SQLite by default; Supabase optional.",
         },
       },
       {
         heading: { fr: "Pourquoi c’est un moteur", en: "Why it is an engine" },
         body: {
-          fr: "Le site montre un usage. Le paquet Python s’installe seul et s’importe ailleurs. Même base pour un pitch, un entretien, un oral. Tests sur Python 3.11 et 3.12.",
-          en: "The site shows one use. The Python package installs on its own and imports elsewhere. Same base for a pitch, an interview, an oral exam. Tests on Python 3.11 and 3.12.",
+          fr: "Trois couches séparées : le domaine (Python pur), l’évaluation par vertical, et le modèle audio-vidéo (PyTorch). Le paquet `pitch_coach` s’importe sans Flask, sans base et sans modèle — un autre produit peut scorer un oral sans monter le site. Les tests CI tournent sans clé ni GPU. Les poids et les corpora restent hors repo.",
+          en: "Three separate layers: the domain (pure Python), evaluation per vertical, and the audio-video model (PyTorch). The `pitch_coach` package imports without Flask, database or model — another product can score a spoken pitch without running the site. CI tests run with no key and no GPU. Weights and corpora stay out of the repo.",
         },
       },
     ],
     did: {
       fr: [
-        "J’ai conçu le domaine : notes bornées, grilles, signaux de parole, parcours d’analyse et tableau de bord.",
-        "J’ai séparé le moteur du site pour qu’on puisse le réutiliser sans l’interface.",
-        "J’ai publié le code sur GitHub pour qu’il serve de base à d’autres produits.",
+        "J’ai conçu le domaine : grilles de jury, dimensions pondérées, signaux de parole, rebond du coach.",
+        "J’ai bâti la session live (API, Socket.IO, WebRTC) et séparé le moteur du site dans `pitch_coach`.",
+        "J’ai posé le chemin d’évaluation multi-vertical et le modèle audio-vidéo à part.",
+        "J’ai publié le code sous MIT, avec une suite de tests CI sans clé ni GPU.",
       ],
       en: [
-        "I designed the domain: bounded scores, rubrics, speech signals, analysis path and dashboard.",
-        "I split the engine from the site so it can be reused without the interface.",
-        "I published the code on GitHub so it can be a base for other products.",
+        "I designed the domain: jury rubrics, weighted dimensions, speech signals, coach rebound.",
+        "I built the live session (API, Socket.IO, WebRTC) and split the engine from the site in `pitch_coach`.",
+        "I laid out the multi-vertical evaluation path and the separate audio-video model.",
+        "I published the code under MIT, with a CI test suite that needs no key and no GPU.",
       ],
     },
     context: {
