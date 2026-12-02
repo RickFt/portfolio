@@ -28,15 +28,32 @@ const sup: Record<string, string> = {
   "ⁿ": "n",
 }
 
+/** Accept either real LaTeX or the notebook unicode style used in drafts. */
 export function toTex(input: string): string {
   let s = input.trim()
-  if (s.includes("\\")) return s
-  s = s.replace(/Σ_\{([^}]+)\}\^\{([^}]+)\}/g, "\\sum_{$1}^{$2}")
+  if (!s) return s
+
+  // Already LaTeX (macros present, not just a lone backslash escape).
+  if (/\\[a-zA-Z]+/.test(s)) {
+    return s
+      .replaceAll("−", "-")
+      .replaceAll("×", "\\times")
+      .replaceAll("·", "\\cdot")
+      .replaceAll("…", "\\ldots")
+  }
+
+  s = s.replaceAll("−", "-").replaceAll("–", "-")
+
+  s = s.replace(/Σ_\{\s*([^}]+)\s*\}\^\{\s*([^}]+)\s*\}/g, (_m, a, b) => `\\sum_{${a}}^{${b}}`)
+  s = s.replace(/Σ_([A-Za-z0-9]+)\^([A-Za-z0-9]+)/g, "\\sum_{$1}^{$2}")
   s = s.replace(/Σ/g, "\\sum")
+
   s = s.replace(/[₀₁₂₃₄₅₆₇₈₉₊₋ₖₙₘₜᵢ]+/g, (run) => `_{${[...run].map((c) => sub[c] ?? c).join("")}}`)
-  s = s.replace(/[²³⁴ⁿ]+/g, (run) => `^{${[...run].map((c) => sup[c] ?? c).join("")}}`)
+  s = s.replace(/([A-Za-z0-9)\]])([²³⁴ⁿ]+)/g, (_m, base: string, marks: string) => {
+    return `${base}^{${[...marks].map((c) => sup[c] ?? c).join("")}}`
+  })
+
   s = s
-    .replaceAll("−", "-")
     .replaceAll("×", "\\times")
     .replaceAll("·", "\\cdot")
     .replaceAll("…", "\\ldots")
@@ -47,11 +64,18 @@ export function toTex(input: string): string {
     .replaceAll("∘", "\\circ")
     .replaceAll("≥", "\\ge")
     .replaceAll("≤", "\\le")
-  s = s.replace(/Card/g, "\\operatorname{Card}")
-  s = s.replace(/\(\s*(\d+)\s*([+-])\s*(\d+)\s*\)\s*\/\s*(\d+)/g, "\\frac{$1 $2 $3}{$4}")
-  s = s.replace(/\(\s*(\d+)\s*\/\s*(\d+)\s*\)/g, "\\frac{$1}{$2}")
-  s = s.replace(/(\d+)\s*\/\s*(\d+)/g, "\\frac{$1}{$2}")
-  s = s.replace(/\[([^[\]]+)\]\s*\/\s*(\d+)/g, "\\frac{$1}{$2}")
+
+  s = s.replace(/\bCard\b/g, "\\operatorname{Card}")
+
+  // a / b with grouping on the left
+  s = s.replace(/\(([^()]+)\)\s*\/\s*(\d+)\b/g, "\\dfrac{$1}{$2}")
+  s = s.replace(/\[([^[\]]+)\]\s*\/\s*(\d+)\b/g, "\\dfrac{$1}{$2}")
+  s = s.replace(/(\d+)\s*\/\s*(\d+)\b/g, "\\dfrac{$1}{$2}")
+
+  // Thin space before function-like calls: 8 S(n) → 8\,S(n)
+  s = s.replace(/(\d)\s+([A-Za-z]\\?\(|\\operatorname)/g, "$1\\,$2")
+  s = s.replace(/(\d)\s+(S\()/g, "$1\\,$2")
+
   return s
 }
 
@@ -70,6 +94,7 @@ export function Formula({
     fleqn: display,
     output: "html",
     strict: "ignore",
+    trust: false,
   })
   const Tag = display ? "div" : "span"
   return <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />

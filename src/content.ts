@@ -525,7 +525,7 @@ export const works: Work[] = [
   {
     slug: "flux",
     index: "01",
-    formula: "Card(T) = n − 1 + P",
+    formula: "\\operatorname{Card}(T)=n-1+P",
     kicker: { fr: "Topological deep learning", en: "Topological deep learning" },
     title: { fr: "Cours de topologie", en: "Topology course" },
     status: { fr: "En cours", en: "In progress" },
@@ -654,7 +654,7 @@ export const works: Work[] = [
   {
     slug: "carres",
     index: "03",
-    formula: "1² + … + n²",
+    formula: "1^{2}+\\ldots+n^{2}",
     kicker: { fr: "Calculs", en: "Calculations" },
     title: { fr: "Somme des carrés", en: "Sum of squares" },
     status: { fr: "Calcul", en: "Calculation" },
@@ -679,27 +679,27 @@ export const works: Work[] = [
     proof: [
       {
         label: { fr: "Définition", en: "Definition" },
-        math: "S(n) = 1² + 2² + … + n²,    S(n) = S(n−1) + n²",
+        math: "S(n)=1^{2}+2^{2}+\\ldots+n^{2},\\quad S(n)=S(n-1)+n^{2}",
       },
       {
         label: { fr: "Blocs", en: "Blocks" },
-        math: "S(mn) = n·S(m) + m²(m+1)·n(n−1)/2 + m³·S(n−1)",
+        math: "S(mn)=n\\,S(m)+m^{2}(m+1)\\dfrac{n(n-1)}{2}+m^{3}\\,S(n-1)",
       },
       {
         label: { fr: "Première écriture, n = 2", en: "First writing, n = 2" },
-        math: "S(2m) = 2·S(m) + 2m³ + m²",
+        math: "S(2m)=2S(m)+2m^{3}+m^{2}",
       },
       {
         label: { fr: "Seconde écriture, S(2) = 5", en: "Second writing, S(2) = 5" },
-        math: "S(2m) = 8·S(m) − 2m² − m",
+        math: "S(2m)=8S(m)-2m^{2}-m",
       },
       {
         label: { fr: "Égalité", en: "Equality" },
-        math: "6·S(m) = 2m³ + 3m² + m",
+        math: "6S(m)=2m^{3}+3m^{2}+m",
       },
       {
         label: { fr: "Forme", en: "Form" },
-        math: "S(m) = m(m+1)(2m+1) / 6",
+        math: "S(m)=\\dfrac{m(m+1)(2m+1)}{6}",
       },
     ],
     note: {
@@ -714,7 +714,7 @@ export const works: Work[] = [
   {
     slug: "cubes",
     index: "04",
-    formula: "1³ + … + n³",
+    formula: "1^{3}+\\ldots+n^{3}",
     kicker: { fr: "Calculs", en: "Calculations" },
     title: { fr: "Somme des cubes", en: "Sum of cubes" },
     status: { fr: "Calcul", en: "Calculation" },
@@ -725,7 +725,7 @@ export const works: Work[] = [
   {
     slug: "impairs",
     index: "05",
-    formula: "1² + 3² + 5² + …",
+    formula: "1^{2}+3^{2}+5^{2}+\\ldots",
     kicker: { fr: "Calculs", en: "Calculations" },
     title: { fr: "Somme des carrés impairs", en: "Sum of odd squares" },
     status: { fr: "Calcul", en: "Calculation" },

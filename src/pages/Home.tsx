@@ -31,7 +31,7 @@ export function Home() {
           </div>
           <aside className="plate">
             <p className="kicker">{copy.plateKicker}</p>
-            <Formula className="plate-formula" source="Card(T) = n − 1 + P" />
+            <Formula className="plate-formula" source="\operatorname{Card}(T)=n-1+P" />
             <p className="plate-caption">{copy.plateCaption}</p>
             <Link className="text-link" to="/travaux/flux">
               {copy.plateLink}
