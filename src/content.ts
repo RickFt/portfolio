@@ -394,10 +394,10 @@ export const projects: Project[] = [
     name: { fr: "Projet X", en: "Project X" },
     motif: "voice",
     url: "https://github.com/RickFt/pitch-coach",
-    kicker: { fr: "Moteur open source", en: "Open-source engine" },
+    kicker: { fr: "Moteur open source · oral", en: "Open-source engine · spoken pitch" },
     summary: {
-      fr: "Un moteur d’évaluation d’oral : grilles de jury, signaux de parole, session live, et un paquet Python réutilisable sans le site.",
-      en: "A spoken-presentation engine: jury rubrics, speech signals, live session, and a reusable Python package without the site.",
+      fr: "Évaluer un oral sur le fond et la forme, en live, avec un moteur réutilisable hors du site.",
+      en: "Score a spoken pitch on substance and delivery, live, with an engine reusable outside the site.",
     },
     signal: { fr: "Open source · MIT", en: "Open source · MIT" },
     role: { fr: "Conception et développement", en: "Design and development" },
@@ -408,44 +408,51 @@ export const projects: Project[] = [
       en: "The code is public (MIT). Training data, checkpoints and keys stay out of the repository.",
     },
     lede: {
-      fr: "Un oral se juge sur le fond et sur la forme. Projet X, publié sous le nom pitch-coach, prend une présentation parlée, la passe dans des grilles de jury, extrait des signaux de parole, et renvoie des notes bornées avec un suivi. Le premier vertical, c’est le pitch investisseur. Le même noyau est prévu pour un entretien, un oral étudiant, du recrutement ou du sales.",
-      en: "A spoken pitch is judged on substance and delivery. Project X, published as pitch-coach, takes a spoken presentation, runs it through jury rubrics, extracts speech signals, and returns bounded scores with follow-up. The first vertical is the investor pitch. The same core is meant for an interview, a student oral, recruitment or sales.",
+      fr: "Un oral se juge sur ce qui est dit et sur la façon de le dire. Projet X, publié sous le nom pitch-coach, n’est pas une note floue : c’est un moteur de jugement (grilles de jury, signaux de parole, rebond coach) branché sur une session live, puis séparé pour qu’un autre produit puisse l’importer sans le dashboard. Premier vertical : pitch investisseur. Même noyau prévu pour entretien, oral étudiant, recrutement, sales.",
+      en: "A spoken pitch is judged on what is said and how it is said. Project X, published as pitch-coach, is not a vague grade: it is a judgment engine (jury rubrics, speech signals, coach rebound) wired to a live session, then split so another product can import it without the dashboard. First vertical: investor pitch. Same core meant for interview, student oral, recruitment, sales.",
     },
     blocks: [
       {
+        heading: { fr: "Le problème technique", en: "The technical problem" },
+        body: {
+          fr: "Scorer un oral, ce n’est pas coller un LLM sur une transcription. Il faut un contrat de notes bornées (0–100), des poids qui somment à 1, des seuils minimum par dimension, des personas de jury différentes, et des signaux de forme (débit, fillers, hésitations) qui ne contredisent pas le fond. Sans ça, le feedback est inutilisable d’un tour à l’autre.",
+          en: "Scoring a spoken pitch is not pasting an LLM on a transcript. You need a bounded score contract (0–100), weights that sum to 1, per-dimension minimums, different jury personas, and delivery signals (pace, fillers, hesitations) that do not fight the substance. Without that, feedback is useless from one turn to the next.",
+        },
+      },
+      {
         heading: { fr: "Le domaine", en: "The domain" },
         body: {
-          fr: "Huit dimensions de fond (problème, solution, marché, traction, modèle, équipe, ask, insight) avec des poids qui somment à 1 et des seuils minimum. Chaque jury (investisseur seed, grandes écoles…) a sa propre grille et sa persona. À côté, des signaux live : débit, mots de remplissage, hésitations. Les notes restent entre 0 et 100.",
-          en: "Eight substance dimensions (problem, solution, market, traction, business model, team, ask, insight) with weights that sum to 1 and minimum thresholds. Each jury (seed investor, grandes écoles…) has its own rubric and persona. Next to that, live signals: pace, filler words, hesitations. Scores stay between 0 and 100.",
+          fr: "Python pur, sans Flask ni base ni modèle. Huit dimensions (problème, solution, marché, traction, modèle, équipe, ask, insight). Grilles par jury (investisseur seed, grandes écoles…). Contexte de session : audience, objectif, stage, secteur, langue, durée. Le scoring tire les signaux live du transcript et construit le rebond : accusé, question suivante, points manquants. Verticals prévus : investor_pitch, job_interview, student_oral, recrutement, sales_training, presentation.",
+          en: "Pure Python, no Flask, database or model. Eight dimensions (problem, solution, market, traction, business model, team, ask, insight). Per-jury rubrics (seed investor, grandes écoles…). Session context: audience, goal, stage, sector, language, duration. Scoring pulls live signals from the transcript and builds the rebound: acknowledgement, next question, missing points. Planned verticals: investor_pitch, job_interview, student_oral, recruitment, sales_training, presentation.",
         },
       },
       {
         heading: { fr: "La session live", en: "The live session" },
         body: {
-          fr: "Le dashboard Flask ouvre une session, envoie des tours de parole, lit un résumé, puis finalise. Derrière : Socket.IO, signalisation WebRTC, cadres pour la posture, et un état de jury. Le coach répond avec un accusé, une question suivante, et ce qui manque encore. SQLite en local par défaut ; Supabase en option.",
-          en: "The Flask dashboard opens a session, sends speaking turns, reads a summary, then finalizes. Behind it: Socket.IO, WebRTC signaling, posture frames, and a jury state. The coach answers with an acknowledgement, a next question, and what is still missing. Local SQLite by default; Supabase optional.",
+          fr: "Dashboard Flask + Socket.IO. API de session : ouvrir, envoyer un tour, lire le résumé, finaliser, suivre la progression. Chemin live : signalisation WebRTC, cadres posture, état de jury. Blueprints auth, admin, institution, instructor. SQLite local par défaut (comptes, historique) ; Supabase optionnel. Transcription / feedback LLM si clé OpenAI ; sinon le score local tourne déjà sur du texte collé.",
+          en: "Flask dashboard + Socket.IO. Session API: open, send a turn, read the summary, finalize, track progress. Live path: WebRTC signaling, posture frames, jury state. Auth, admin, institution, instructor blueprints. Local SQLite by default (accounts, history); Supabase optional. LLM transcription / feedback if an OpenAI key is set; otherwise local scoring already runs on pasted text.",
         },
       },
       {
         heading: { fr: "Pourquoi c’est un moteur", en: "Why it is an engine" },
         body: {
-          fr: "Trois couches séparées : le domaine (Python pur), l’évaluation par vertical, et le modèle audio-vidéo (PyTorch). Le paquet `pitch_coach` s’importe sans Flask, sans base et sans modèle : un autre produit peut scorer un oral sans monter le site. Les tests CI tournent sans clé ni GPU. Les poids et les corpora restent hors repo.",
-          en: "Three separate layers: the domain (pure Python), evaluation per vertical, and the audio-video model (PyTorch). The `pitch_coach` package imports without Flask, database or model: another product can score a spoken pitch without running the site. CI tests run with no key and no GPU. Weights and corpora stay out of the repo.",
+          fr: "Trois couches séparées : domaine, évaluation par vertical (clarté, structure, rythme, confiance, timing), modèle audio-vidéo PyTorch à part. Le paquet `pitch_coach` s’importe sans Flask, sans DB, sans modèle. CI publique sans clé ni GPU. Hors repo : poids, checkpoints, corpora, outils vidéo type Wav2Lip / SadTalker. Le site montre un usage ; le moteur est fait pour en servir d’autres.",
+          en: "Three separate layers: domain, per-vertical evaluation (clarity, structure, pace, confidence, timing), and a separate PyTorch audio-video model. The `pitch_coach` package imports without Flask, DB or model. Public CI with no key and no GPU. Out of repo: weights, checkpoints, corpora, video tools like Wav2Lip / SadTalker. The site shows one use; the engine is built to serve others.",
         },
       },
     ],
     did: {
       fr: [
-        "J’ai conçu le domaine : grilles de jury, dimensions pondérées, signaux de parole, rebond du coach.",
-        "J’ai bâti la session live (API, Socket.IO, WebRTC) et séparé le moteur du site dans `pitch_coach`.",
-        "J’ai posé le chemin d’évaluation multi-vertical et le modèle audio-vidéo à part.",
-        "J’ai publié le code sous MIT, avec une suite de tests CI sans clé ni GPU.",
+        "J’ai conçu le contrat de jugement : grilles, poids, seuils, personas, signaux de parole, rebond coach.",
+        "J’ai bâti la session live (API, Socket.IO, WebRTC, jury) et le dashboard multi-rôles.",
+        "J’ai séparé le moteur du site (`pitch_coach`) et posé l’évaluation multi-vertical + chemin modèle AV.",
+        "J’ai publié sous MIT avec une suite CI sans clé ni GPU, pour qu’un autre produit puisse brancher le noyau.",
       ],
       en: [
-        "I designed the domain: jury rubrics, weighted dimensions, speech signals, coach rebound.",
-        "I built the live session (API, Socket.IO, WebRTC) and split the engine from the site in `pitch_coach`.",
-        "I laid out the multi-vertical evaluation path and the separate audio-video model.",
-        "I published the code under MIT, with a CI test suite that needs no key and no GPU.",
+        "I designed the judgment contract: rubrics, weights, minimums, personas, speech signals, coach rebound.",
+        "I built the live session (API, Socket.IO, WebRTC, jury) and the multi-role dashboard.",
+        "I split the engine from the site (`pitch_coach`) and laid out multi-vertical evaluation + the AV model path.",
+        "I published under MIT with a CI suite that needs no key and no GPU, so another product can plug in the core.",
       ],
     },
     context: {
