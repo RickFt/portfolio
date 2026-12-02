@@ -200,10 +200,10 @@ export const ui: Record<
     heroKicker: "Software engineer · Rouen",
     heroTitle: "I build products, and I like to explore how things work.",
     heroDeck:
-      "ESIGELEC engineer. Three years on a securities-lending application at BNP Paribas CIB. Co-founder of Glauco AI, founder of Altozia. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
+      "ESIGELEC Master's in engineering. Three years on a securities-lending application at BNP Paribas CIB. Co-founder of Glauco AI, founder of Altozia. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
     stack: "Java · Spring · Python · React · TypeScript · SQL",
     facts: [
-      "ESIGELEC, engineering degree",
+      "ESIGELEC, Master's degree in engineering",
       "Medicine, University of Rouen, year two",
     ],
     plateKicker: "In progress",
