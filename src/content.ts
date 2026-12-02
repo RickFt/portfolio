@@ -1,0 +1,682 @@
+import { cubesCourse, fluxCourse, oddSquaresCourse, squaresCourse } from "./courses"
+import type { Lang } from "./i18n"
+
+export type Bi = { fr: string; en: string }
+
+export type MotifName = "sea" | "index" | "voice"
+
+export type Project = {
+  slug: string
+  index: string
+  name: Bi
+  motif: MotifName
+  url?: string
+  kicker: Bi
+  summary: Bi
+  signal: Bi
+  role: Bi
+  period: Bi
+  urlLabel: Bi
+  privacy: Bi
+  lede: Bi
+  did: { fr: string[]; en: string[] }
+  context: Bi
+}
+
+export type Mission = {
+  id: string
+  org: string
+  title: Bi
+  meta: Bi
+  lede: Bi
+  points: { fr: string[]; en: string[] }
+  aside?: { title: Bi; text: Bi }
+  note?: Bi
+}
+
+export type WorkBlock = { heading: Bi; body: Bi }
+
+export type CourseBit =
+  | { t: "p"; fr: string; en: string }
+  | { t: "math"; fr: string; en: string }
+  | { t: "fig"; id: "pair" | "pants" | "star" | "bridges" | "letter" }
+
+export type CourseSection = { heading: Bi; bits: CourseBit[] }
+
+export type Work = {
+  slug: string
+  index: string
+  formula: string
+  kicker: Bi
+  title: Bi
+  status: Bi
+  summary: Bi
+  lede: Bi
+  blocks?: WorkBlock[]
+  stats?: { value: string; label: Bi }[]
+  proof?: { label: Bi; math: string }[]
+  note?: Bi
+  close?: Bi
+  course?: CourseSection[]
+}
+
+export const profile = {
+  name: "Ricky Fingoue Tanko",
+  email: "fingoue.rickywil@hotmail.com",
+  linkedin: "https://www.linkedin.com/in/ricky-fingoue-tanko-b437a61b6/",
+  location: "Rouen",
+  role: {
+    fr: "Ingénieur logiciel",
+    en: "Software engineer",
+  } satisfies Bi,
+}
+
+export const ui: Record<
+  Lang,
+  {
+    skip: string
+    menu: string
+    close: string
+    navLabel: string
+    langLabel: string
+    newTab: string
+    title: string
+    description: string
+    nav: { href: string; label: string }[]
+    heroKicker: string
+    heroTitle: string
+    heroDeck: string
+    stack: string
+    facts: string[]
+    plateKicker: string
+    plateCaption: string
+    plateLink: string
+    productsKicker: string
+    productsTitle: string
+    worksKicker: string
+    worksTitle: string
+    worksIntro: string
+    missionsKicker: string
+    missionsTitle: string
+    pathKicker: string
+    pathTitle: string
+    pathIntro: string
+    personalKicker: string
+    personalTitle: string
+    personalBody: string
+    earlierTitle: string
+    earlier: string[]
+    contactKicker: string
+    contactTitle: string
+    contactBody: string
+    footer: string
+    backProjects: string
+    backWorks: string
+    didTitle: string
+    notFoundTitle: string
+    notFound: string
+    backHome: string
+  }
+> = {
+  fr: {
+    skip: "Aller au contenu",
+    menu: "Menu",
+    close: "Fermer",
+    navLabel: "Sections",
+    langLabel: "Langue",
+    newTab: "nouvel onglet",
+    title: "Ricky Fingoue Tanko · Ingénieur logiciel",
+    description:
+      "Ricky Fingoue Tanko, ingénieur logiciel à Rouen. Glauco AI, Altozia, Projet X, trois ans de prêt-emprunt de titres chez BNP Paribas CIB, et une recherche en topological deep learning.",
+    nav: [
+      { href: "/#projets", label: "Produits" },
+      { href: "/#travaux", label: "Travaux" },
+      { href: "/#missions", label: "Missions" },
+      { href: "/#parcours", label: "Parcours" },
+      { href: "/#contact", label: "Contact" },
+    ],
+    heroKicker: "Ingénieur logiciel · Rouen",
+    heroTitle: "Je construis des produits. Je travaille aussi la théorie.",
+    heroDeck:
+      "Diplômé de l’ESIGELEC. Trois ans sur une application de prêt-emprunt de titres chez BNP Paribas CIB. Co-fondateur de Glauco AI, fondateur d’Altozia. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
+    stack: "Java · Spring · Python · React · TypeScript · SQL",
+    facts: [
+      "ESIGELEC, diplôme d’ingénieur",
+      "Médecine, Université de Rouen, 2e année",
+    ],
+    plateKicker: "En cours",
+    plateCaption: "n orifices, P ponts internes. La circulation avant la métrique.",
+    plateLink: "Lire la loi",
+    productsKicker: "01 — Produits",
+    productsTitle: "Deux produits en ligne, et un moteur publié.",
+    worksKicker: "02 — Travaux",
+    worksTitle: "Le cours, Chronos, et les calculs.",
+    worksIntro:
+      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos est le prototype mesuré.",
+    missionsKicker: "03 — Missions",
+    missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
+    pathKicker: "04 — Parcours",
+    pathTitle: "Prototyper vite, puis construire plus lourd.",
+    pathIntro:
+      "Avant Glauco, Altozia et Projet X, j’ai sorti des prototypes entiers avec Lovable. Une idée, une interface, un parcours, assez vite pour voir si le produit tenait.",
+    personalKicker: "Outil personnel",
+    personalTitle: "Maths Goat",
+    personalBody:
+      "Outil pour ma préparation aux oraux de maths. Le programme se suit semaine par semaine, les sessions se notent, et un cahier d’erreurs revient deux semaines plus tard. L’interface est faite pour le stylet.",
+    earlierTitle: "Plus tôt",
+    earlier: [
+      "À l’ESIGELEC, sur le projet spatial Perseus avec le CNES, j’ai travaillé sur une puce embarquée qui régule les valves d’une fusée. Le projet a été présenté devant Ariane Group.",
+      "Entre 2020 et 2022, j’ai géré seul une activité de revente de matériel électronique reconditionné : stocks, prix, relation client.",
+    ],
+    contactKicker: "Contact",
+    contactTitle: "Écrire, ou ouvrir ce qui est déjà en ligne.",
+    contactBody: "Ouvert à des missions freelance et à des CDD, à temps partiel.",
+    footer:
+      "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Chronos et les carnets de topologie restent de mon côté. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
+    backProjects: "Retour aux produits",
+    backWorks: "Retour aux travaux",
+    didTitle: "Ce que j’ai fait",
+    notFoundTitle: "Page introuvable",
+    notFound: "Cette page n’existe pas.",
+    backHome: "Retour au portfolio",
+  },
+  en: {
+    skip: "Skip to content",
+    menu: "Menu",
+    close: "Close",
+    navLabel: "Sections",
+    langLabel: "Language",
+    newTab: "new tab",
+    title: "Ricky Fingoue Tanko · Software engineer",
+    description:
+      "Ricky Fingoue Tanko, software engineer in Rouen. Glauco AI, Altozia, Project X, three years on securities lending at BNP Paribas CIB, and ongoing work in topological deep learning.",
+    nav: [
+      { href: "/#projets", label: "Products" },
+      { href: "/#travaux", label: "Research" },
+      { href: "/#missions", label: "Missions" },
+      { href: "/#parcours", label: "Path" },
+      { href: "/#contact", label: "Contact" },
+    ],
+    heroKicker: "Software engineer · Rouen",
+    heroTitle: "I build products. I also work on the theory.",
+    heroDeck:
+      "ESIGELEC engineer. Three years on a securities-lending application at BNP Paribas CIB. Co-founder of Glauco AI, founder of Altozia. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
+    stack: "Java · Spring · Python · React · TypeScript · SQL",
+    facts: [
+      "ESIGELEC, engineering degree",
+      "Medicine, University of Rouen, year two",
+    ],
+    plateKicker: "In progress",
+    plateCaption: "n orifices, P internal bridges. Circulation before any metric.",
+    plateLink: "Read the law",
+    productsKicker: "01 — Products",
+    productsTitle: "Two live products, and one published engine.",
+    worksKicker: "02 — Research",
+    worksTitle: "The course, Chronos, and the calculations.",
+    worksIntro:
+      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos is the measured prototype.",
+    missionsKicker: "03 — Missions",
+    missionsTitle: "Securities lending, presales, a test bench.",
+    pathKicker: "04 — Path",
+    pathTitle: "Prototype fast, then build something heavier.",
+    pathIntro:
+      "Before Glauco, Altozia and Project X, I shipped whole prototypes with Lovable. An idea, an interface, a path, fast enough to see whether the product held.",
+    personalKicker: "Personal tool",
+    personalTitle: "Maths Goat",
+    personalBody:
+      "A tool for my own maths oral exams. The plan runs week by week, sessions are scored, and an error notebook comes back two weeks later. The interface is meant for a stylus.",
+    earlierTitle: "Earlier",
+    earlier: [
+      "At ESIGELEC, on the Perseus space project with CNES, I worked on an onboard chip that regulates a rocket’s valves. The project was presented to Ariane Group.",
+      "From 2020 to 2022 I ran a one-person business reselling refurbished electronics: stock, pricing, customers.",
+    ],
+    contactKicker: "Contact",
+    contactTitle: "Write, or open what is already live.",
+    contactBody: "Open to freelance work and fixed-term contracts, part time.",
+    footer:
+      "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Chronos and the topology notebooks stay with me. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
+    backProjects: "Back to products",
+    backWorks: "Back to research",
+    didTitle: "What I did",
+    notFoundTitle: "Page not found",
+    notFound: "This page does not exist.",
+    backHome: "Back to the portfolio",
+  },
+}
+
+export const projects: Project[] = [
+  {
+    slug: "glauco-ai",
+    index: "01",
+    name: { fr: "Glauco AI", en: "Glauco AI" },
+    motif: "sea",
+    url: "https://www.glaucoai.com",
+    kicker: { fr: "IA maritime", en: "Maritime AI" },
+    summary: {
+      fr: "Prévisions pour les flottes de pêche : zones, carburant, quotas, captures non souhaitées.",
+      en: "Forecasts for fishing fleets: grounds, fuel, quotas, unwanted catch.",
+    },
+    signal: { fr: "Site en ligne", en: "Live site" },
+    role: { fr: "Co-fondateur et CTO", en: "Co-founder and CTO" },
+    period: { fr: "Depuis janvier 2026", en: "Since January 2026" },
+    urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
+    privacy: { fr: "Le code reste dans la société.", en: "The code stays in the company." },
+    lede: {
+      fr: "Glauco AI aide les flottes de pêche à décider où aller. La plateforme croise l’intelligence artificielle et des données satellitaires pour estimer les zones de pêche plusieurs jours à l’avance, et pour suivre le carburant, les quotas et les captures non souhaitées.",
+      en: "Glauco AI helps fishing fleets decide where to go. The platform combines artificial intelligence with satellite data to estimate fishing grounds several days ahead, and to track fuel, quotas and unwanted catch.",
+    },
+    did: {
+      fr: [
+        "Je porte le produit et la technique : vision, développement, infrastructure, bases de données, mise en production des modèles.",
+        "J’ai cadré le premier produit utilisable. Je le fais évoluer avec deux associés, l’un sur les modèles de données, l’autre sur le business.",
+        "Le projet est incubé à Neoma Venture Lab. Je le présente à des investisseurs et à des mentors.",
+      ],
+      en: [
+        "I own the product and the engineering: vision, development, infrastructure, databases, and putting models into production.",
+        "I framed the first usable product. I keep moving it with two partners, one on the data models, one on the business.",
+        "The project is incubated at Neoma Venture Lab. I present it to investors and mentors.",
+      ],
+    },
+    context: {
+      fr: "Le site public montre le service tel qu’une flotte peut le comprendre. L’architecture et les modèles restent dans la société.",
+      en: "The public site shows the service as a fleet can understand it. The architecture and the models stay in the company.",
+    },
+  },
+  {
+    slug: "altozia",
+    index: "02",
+    name: { fr: "Altozia", en: "Altozia" },
+    motif: "index",
+    url: "https://altozia.com",
+    kicker: { fr: "Orientation", en: "Guidance" },
+    summary: {
+      fr: "Un parcours clair après le bac, pour les élèves et les parents, avec un coach IA sourcé.",
+      en: "A clear path after the baccalauréat, for students and parents, with a sourced AI coach.",
+    },
+    signal: { fr: "Site en ligne", en: "Live site" },
+    role: { fr: "Fondateur, produit et technique", en: "Founder, product and engineering" },
+    period: { fr: "Depuis novembre 2026", en: "Since November 2026" },
+    urlLabel: { fr: "Voir altozia.com", en: "Open altozia.com" },
+    privacy: {
+      fr: "Le code est un actif d’Altozia. Il reste privé.",
+      en: "The code is an Altozia asset. It stays private.",
+    },
+    lede: {
+      fr: "Altozia aide lycéens, étudiants et parents à choisir une suite après le bac ou en réorientation : prépas, écoles d’ingénieurs et de commerce, passerelles, doubles diplômes. Le site propose un parcours guidé, des fiches sourcées et un coach IA.",
+      en: "Altozia helps high-school students, university students and parents choose what comes after the baccalauréat, or a change of track: preparatory classes, engineering and business schools, bridges, dual degrees. The site offers a guided path, sourced sheets and an AI coach.",
+    },
+    did: {
+      fr: [
+        "J’ai conçu et mis en ligne le produit seul, de l’idée jusqu’au site.",
+        "Le catalogue s’appuie sur des sources officielles : 476 écoles et 5 633 lycées, avec les concours, les doubles diplômes et les passerelles.",
+        "L’accès gratuit côtoie une offre Altozia+ et la prise de rendez-vous avec des experts.",
+      ],
+      en: [
+        "I designed and shipped the product alone, from the idea to the live site.",
+        "The catalogue rests on official sources: 476 schools and 5,633 high schools, with entrance exams, dual degrees and bridges.",
+        "Free access sits next to an Altozia+ offer and booking time with experts.",
+      ],
+    },
+    context: {
+      fr: "altozia.com montre le parcours, les fiches et le coach. Le dépôt reste un actif de la société.",
+      en: "altozia.com shows the path, the sheets and the coach. The repository stays a company asset.",
+    },
+  },
+  {
+    slug: "projet-x",
+    index: "03",
+    name: { fr: "Projet X", en: "Project X" },
+    motif: "voice",
+    url: "https://github.com/RickFt/pitch-coach",
+    kicker: { fr: "Moteur open source", en: "Open-source engine" },
+    summary: {
+      fr: "Un moteur qui relit un oral : le fond, le ton, le débit, la structure. Je le publie, puis je le réutilise.",
+      en: "An engine that reviews a spoken pitch: substance, tone, pace, structure. I publish it, then reuse it.",
+    },
+    signal: { fr: "Open source", en: "Open source" },
+    role: { fr: "Conception et développement", en: "Design and development" },
+    period: { fr: "2026", en: "2026" },
+    urlLabel: { fr: "Voir le code", en: "View the code" },
+    privacy: {
+      fr: "Le code est public.",
+      en: "The code is public.",
+    },
+    lede: {
+      fr: "Projet X relit une présentation orale sur le fond et sur la forme : ton, débit, structure. La première verticale est le pitch investisseur. Le paquet pitch_coach s’importe sans le site.",
+      en: "Project X reviews a spoken presentation on substance and on delivery: tone, pace, structure. The first vertical is the investor pitch. The pitch_coach package imports without the site.",
+    },
+    did: {
+      fr: [
+        "Modèle audio et vidéo, parcours d’analyse, et tableau de bord pour voir si une présentation tient.",
+        "Le pitch investisseur est le premier usage, avec une piste vers les entretiens et les oraux.",
+        "Le domaine s’installe seul : notes bornées, grilles de jury, signaux de parole, tests sur Python 3.11 et 3.12.",
+      ],
+      en: [
+        "Audio and video model, an analysis path, and a dashboard to see whether a presentation holds.",
+        "The investor pitch is the first use, with a path toward interviews and oral exams.",
+        "The domain installs on its own: bounded scores, jury rubrics, speech signals, tests on Python 3.11 and 3.12.",
+      ],
+    },
+    context: {
+      fr: "Le code public est sur github.com/RickFt/pitch-coach. Les données d’entraînement et les clés restent en dehors du dépôt.",
+      en: "The public code is at github.com/RickFt/pitch-coach. Training data and keys stay out of the repository.",
+    },
+  },
+]
+
+export const missions: Mission[] = [
+  {
+    id: "bnp",
+    org: "BNP Paribas CIB",
+    title: { fr: "Développeur Java, finance de marché", en: "Java developer, markets" },
+    meta: {
+      fr: "Montreuil · septembre 2023 – septembre 2026",
+      en: "Montreuil · September 2023 – September 2026",
+    },
+    lede: {
+      fr: "J’ai passé trois ans sur une application de prêt-emprunt de titres financiers. C’est un système de marché critique, utilisé avec le front-office, les quantitatifs et les testeurs, dans un cadre réglementé.",
+      en: "I spent three years on a securities lending and borrowing application. It is a critical market system, used with the front office, the quants and the testers, inside a regulated setting.",
+    },
+    points: {
+      fr: [
+        "Développement de fonctionnalités en Java et Spring sur l’application de prêt-emprunt.",
+        "Accélération de traitements de flux financiers.",
+        "Revues de code, tests unitaires et intégration continue, au quotidien avec le front-office, les quantitatifs et les testeurs.",
+      ],
+      en: [
+        "Feature work in Java and Spring on the securities-lending application.",
+        "Faster processing of financial flows.",
+        "Code review, unit tests and continuous integration, day to day with the front office, the quants and the testers.",
+      ],
+    },
+    aside: {
+      title: { fr: "Interface de test", en: "Test interface" },
+      text: {
+        fr: "Une interface de test pour toute l’application de prêt-emprunt. Les scénarios se lancent sur l’ensemble du système. Elle reste dans le cadre de la banque.",
+        en: "A test interface for the whole securities-lending application. Scenarios run across the entire system. It stays inside the bank.",
+      },
+    },
+  },
+  {
+    id: "vinci",
+    org: "Vinci Energies · Axians",
+    title: { fr: "Ingénieur avant-vente, IA industrielle", en: "Presales engineer, industrial AI" },
+    meta: { fr: "Marrakech · avril – juin 2026", en: "Marrakech · April – June 2026" },
+    lede: {
+      fr: "J’ai monté la faisabilité technique et financière de projets industriels, puis présenté les dossiers à des décideurs.",
+      en: "I built the technical and financial feasibility of industrial projects, then presented the files to decision makers.",
+    },
+    points: {
+      fr: [
+        "Conception d’un projet d’IA pour une imprimerie de 18 machines : vision par ordinateur, IA embarquée, capteurs, du diagnostic jusqu’à un pilote de 90 jours.",
+        "Chiffrage à partir des pertes évitables, du matériel et d’une comparaison d’offres, du plus petit cadre jusqu’au grand compte.",
+        "Rédaction des documents remis au client, plan d’action, et coordination à distance de prestataires IA.",
+      ],
+      en: [
+        "Design of an AI project for a print plant of 18 machines: computer vision, embedded AI, sensors, from diagnosis to a 90-day pilot.",
+        "Pricing from avoidable losses, hardware and a comparison of offers, from the smallest frame to a large account.",
+        "Client documents, an action plan, and remote coordination of AI vendors.",
+      ],
+    },
+  },
+  {
+    id: "legrand",
+    org: "Legrand",
+    title: { fr: "PING27, banc de tests", en: "PING27, test bench" },
+    meta: { fr: "Borne de recharge", en: "EV charger" },
+    lede: {
+      fr: "PING27 est le banc de tests automatisés d’une borne de recharge Legrand. L’application sert à écrire des scénarios, à les lancer sur le matériel et à lire les résultats.",
+      en: "PING27 is the automated test bench of a Legrand EV charger. The application is there to write scenarios, run them on the hardware and read the results.",
+    },
+    points: {
+      fr: [
+        "Des scénarios en plusieurs étapes, écrits pour les équipes qualité.",
+        "L’exécution sur le matériel, puis la lecture des rapports.",
+        "L’historique des tests déjà passés, pour comparer les campagnes.",
+      ],
+      en: [
+        "Multi-step scenarios, written for the quality teams.",
+        "Execution on the hardware, then reading the reports.",
+        "History of tests already run, so campaigns can be compared.",
+      ],
+    },
+    note: { fr: "Le code appartient à Legrand.", en: "The code belongs to Legrand." },
+  },
+]
+
+export const prototypes: { name: string; line: Bi; url?: string; urlLabel?: Bi }[] = [
+  {
+    name: "KODYKODY",
+    line: {
+      fr: "Plugin IDE et SaaS d’analyse de code : prompts, architecture, dette technique. Le site est en ligne.",
+      en: "An IDE plugin and a code-analysis SaaS: prompts, architecture, technical debt. The site is live.",
+    },
+    url: "https://kodykody.com",
+    urlLabel: { fr: "kodykody.com", en: "kodykody.com" },
+  },
+  {
+    name: "RickDrive",
+    line: {
+      fr: "Une tour de contrôle pour voir les conteneurs entre Rouen et Le Havre.",
+      en: "A control tower for containers moving between Rouen and Le Havre.",
+    },
+  },
+  {
+    name: "ClipFlow",
+    line: {
+      fr: "Un prototype de montage pour les formats courts, YouTube et les podcasts.",
+      en: "A rough cut tool for short video, YouTube and podcasts.",
+    },
+  },
+]
+
+export const works: Work[] = [
+  {
+    slug: "flux",
+    index: "01",
+    formula: "Card(T) = n − 1 + P",
+    kicker: { fr: "Topological deep learning", en: "Topological deep learning" },
+    title: { fr: "Cours de topologie", en: "Topology course" },
+    status: { fr: "En cours", en: "In progress" },
+    summary: {
+      fr: "Orifices, trons, ponts. Familles 1, 2 et 3, récurrence, capacité du pont, extension en dimension D.",
+      en: "Orifices, trons, bridges. Families 1, 2 and 3, induction, bridge capacity, extension to dimension D.",
+    },
+    course: fluxCourse,
+    lede: {
+      fr: "Loi 1. Le temps est un flux moteur irréversible que le système subit. Optimiser la circulation de l’information commence par la structure de l’espace — orifices, ponts, connexité — avant tout réglage métrique ou paramétrique.",
+      en: "Law 1. Time is an irreversible driving flux the system undergoes. Optimising how information circulates starts with the structure of space — orifices, bridges, connectedness — before any metric or parameter is tuned.",
+    },
+    blocks: [
+      {
+        heading: { fr: "L’espace est une coupe", en: "Space is a cut" },
+        body: {
+          fr: "Si le temps est le flux orienté qui pousse le réel, le couper à un instant t donne tout ce qui existe à cet instant. Cet ensemble est l’espace. Il n’a pas besoin de coordonnées : c’est la classe d’équivalence de la simultanéité, tout ce qui partage le même t.",
+          en: "If time is the oriented flux that pushes what is real, cutting it at an instant t yields everything that exists at that instant. That set is space. It does not need coordinates: it is the equivalence class of simultaneity, everything that shares the same t.",
+        },
+      },
+      {
+        heading: { fr: "Appartenance", en: "Membership" },
+        body: {
+          fr: "Le flux n’agit pas hors de l’espace. Dès qu’un élément s’actualise, il appartient à l’espace. Un point, un orifice de dimension D−1 ou un objet de dimension D : la dimension est une propriété locale. L’appartenance vient uniquement du fait d’être porté par le même instant.",
+          en: "The flux does not act outside space. As soon as an element is actual, it belongs to space. A point, an orifice of dimension D−1, or an object of dimension D: dimension is a local property. Membership comes only from being carried by the same instant.",
+        },
+      },
+      {
+        heading: { fr: "Trois familles", en: "Three families" },
+        body: {
+          fr: "Un tron est une liaison entre deux orifices qui n’en croise pas une autre. Plusieurs trons peuvent partager un orifice. Famille 1 : tous les trons passent par un même orifice, c’est une étoile, et Card(T) = m − 1. Famille 2 : un pont unique relie deux objets de la famille 1. En additionnant les deux côtés et ce pont, Card(T) = (m₁ − 1) + (m₂ − 1) + 1 = m − 1. Famille 3 : on ajoute P ponts internes, chacun ferme une boucle et ajoute un tron. Card(T) = m − 1 + P.",
+          en: "A tron is a link between two orifices that does not cross another link. Several trons may share an orifice. Family 1: every tron passes through one common orifice, a star, and Card(T) = m − 1. Family 2: a single bridge joins two family-1 objects. Adding both sides and that bridge, Card(T) = (m₁ − 1) + (m₂ − 1) + 1 = m − 1. Family 3: add P internal bridges. Each one closes a loop and adds one tron. Card(T) = m − 1 + P.",
+        },
+      },
+      {
+        heading: { fr: "Récurrence et capacité du pont", en: "Induction and bridge capacity" },
+        body: {
+          fr: "Sans pont, un membre de la famille 1 vérifie Card(T) = m − 1. Si un assemblage de k membres a N orifices et N − 1 trons, et qu’on lui raccorde un nouveau membre de m orifices par un seul pont, le tout a N + m orifices et (N − 1) + (m − 1) + 1 = N + m − 1 trons. Un sens de circulation unique impose qu’un orifice ne soit qu’une entrée ou qu’une sortie. Un pont ne se traverse donc qu’une fois : un seul tron-pont, quel que soit le sens, et quel que soit le nombre de trons déjà présents de chaque côté.",
+          en: "With no bridge, a family-1 member satisfies Card(T) = m − 1. If an assembly of k members has N orifices and N − 1 trons, and a new member of m orifices is attached by a single bridge, the whole has N + m orifices and (N − 1) + (m − 1) + 1 = N + m − 1 trons. A single sense of circulation forces each orifice to be either an entry or an exit. A bridge is therefore crossed only once: one bridge-tron, whatever the direction, and whatever the number of trons already on each side.",
+        },
+      },
+      {
+        heading: { fr: "La dimension ne change pas le compte", en: "Dimension does not change the count" },
+        body: {
+          fr: "En dimension D, un orifice est une ouverture de dimension D−1 : le passage du flux. Un tron reste une liaison entre deux orifices. Un pont reste un conduit de capacité un. Pour un objet connexe de dimension D, avec n orifices et P ponts internes, le cardinal reste Card(T) = n − 1 + P.",
+          en: "In dimension D, an orifice is an opening of dimension D−1: where the flux passes. A tron is still a link between two orifices. A bridge is still a conduit of capacity one. For a connected object of dimension D, with n orifices and P internal bridges, the count stays Card(T) = n − 1 + P.",
+        },
+      },
+    ],
+    close: {
+      fr: "C’est le socle sur lequel j’avance le topological deep learning. Le temps fait passer de t à t+1. L’espace est ce qui existe en même temps. La formule dit comment ce qui existe est relié, et comment le flux peut circuler. Les carnets continuent. Rien de ceci n’est un article publié.",
+      en: "This is the base I am using to move topological deep learning forward. Time takes the system from t to t+1. Space is what exists at the same time. The formula says how that existence is linked, and how the flux can circulate. The notebooks continue. None of this is a published paper.",
+    },
+  },
+  {
+    slug: "chronos",
+    index: "02",
+    formula: "DB_{t} \\equiv (DB_{0}, \\text{journal}, \\sigma)",
+    kicker: { fr: "Macro-Type", en: "Macro-Type" },
+    title: { fr: "Chronos", en: "Chronos" },
+    status: { fr: "Prototype mesuré", en: "Measured prototype" },
+    summary: {
+      fr: "La base entière devient une valeur. Quand un jugement de commutation tient, la vue avance sans toucher les lignes. Sinon le moteur refuse.",
+      en: "The whole database becomes one value. When a commutation judgment holds, the view moves without touching the rows. Otherwise the engine refuses.",
+    },
+    lede: {
+      fr: "Chronos traite une base comme une seule valeur, pas comme une collection de lignes à relire. La mémoire ne change pas : on garde la base de départ, le journal des opérateurs et une graine. Toute ligne reste reconstructible. Les vues macro ne sont légitimes que lorsque le diagramme commute.",
+      en: "Chronos treats a database as one value, not as a collection of rows to reread. Memory does not change: keep the starting database, the operator journal and a seed. Every row stays reconstructible. Macro views are legitimate only when the diagram commutes.",
+    },
+    blocks: [
+      {
+        heading: { fr: "Le jugement", en: "The judgment" },
+        body: {
+          fr: "Le raccourci est autorisé quand get_V ∘ M_micro = M_macro ∘ get_V. La requête de niveau vue coûte alors selon la dimension de la vue, pas selon le nombre de lignes, et le résultat reste exact. Si le couplage ou la topologie du réseau cassent la commutation, un détecteur — un petit échantillon, sans vérité terrain — interdit le raccourci et le calcul redescend au micro.",
+          en: "The shortcut is allowed when get_V ∘ M_micro = M_macro ∘ get_V. A view-level query then costs according to the dimension of the view, not the number of rows, and the result stays exact. If coupling or the network topology breaks commutation, a detector — a small sample, with no ground truth — forbids the shortcut and the computation goes back down to the micro.",
+        },
+      },
+      {
+        heading: { fr: "Ce qui est mesuré", en: "What was measured" },
+        body: {
+          fr: "Sur le marché de l’emploi sous choc, la vue commutante avance en 1,5 ms quel que soit N. Le micro NumPy met 14,9 s à dix millions d’agents. Le surcoût mémoire du type est de 0,0089 %, et faire évoluer la valeur ne copie rien. Sur un million d’agents, dix mille futurs tiennent en 16,5 s, avec le même classement des politiques que le calcul micro. Sur une RTX 4070, cent millions d’agents tiennent en 2,7 s. Chaque réponse porte un certificat : chemin, borne, coût. Si la borne ne tient pas, la réponse est refusée.",
+          en: "On a labour market under shock, the commuting view advances in 1.5 ms whatever N is. The NumPy micro takes 14.9 s at ten million agents. The type’s memory overhead is 0.0089%, and evolving the value copies nothing. On one million agents, ten thousand futures fit in 16.5 s, with the same policy ranking as the micro computation. On an RTX 4070, one hundred million agents fit in 2.7 s. Every answer carries a certificate: path, bound, cost. If the bound does not hold, the answer is refused.",
+        },
+      },
+      {
+        heading: { fr: "Le lien avec la topologie", en: "The link with topology" },
+        body: {
+          fr: "La frontière n’est pas un seuil unique. Elle dépend de l’intensité du couplage et de la topologie du graphe. Un anneau fortement couplé casse le champ moyen ; un graphe sans clustering le tolère. C’est le même réflexe que la loi du flux : la structure des liaisons décide de ce que la circulation a le droit de faire, avant le réglage des paramètres.",
+          en: "The boundary is not a single threshold. It depends on coupling strength and on the topology of the graph. A strongly coupled ring breaks the mean field; a graph without clustering tolerates it. Same reflex as the flux law: the structure of the links decides what circulation is allowed to do, before any parameter is tuned.",
+        },
+      },
+    ],
+    stats: [
+      {
+        value: "1,5 ms",
+        label: { fr: "Vue constante, tout N", en: "Constant view, any N" },
+      },
+      {
+        value: "0,0089 %",
+        label: { fr: "Surcoût mémoire", en: "Memory overhead" },
+      },
+      {
+        value: "16,5 s",
+        label: { fr: "10 000 futurs, 1 M d’agents", en: "10,000 futures, 1M agents" },
+      },
+    ],
+    close: {
+      fr: "Recherche personnelle, prototype et mesures sur ma machine. Le code n’est pas publié. Les hypothèses, les résultats négatifs et les refus du certificat sont gardés : un raccourci qui ne se justifie pas ne sort pas.",
+      en: "Personal research, a prototype and measurements on my own machine. The code is not published. The hypotheses, the negative results and the certificate refusals are kept: a shortcut that cannot justify itself does not ship.",
+    },
+  },
+  {
+    slug: "carres",
+    index: "03",
+    formula: "1² + … + n²",
+    kicker: { fr: "Calculs", en: "Calculations" },
+    title: { fr: "Somme des carrés", en: "Sum of squares" },
+    status: { fr: "Calcul", en: "Calculation" },
+    summary: {
+      fr: "De 1² à n².",
+      en: "From 1² to n².",
+    },
+    course: squaresCourse,
+    lede: {
+      fr: "S(n) est la somme des carrés de 1 à n. La forme fermée est connue. Le chemin ici ne part pas d’elle. Il part d’une décomposition en blocs, se spécialise au double, et obtient la formule en égalant les deux écritures.",
+      en: "S(n) is the sum of squares from 1 to n. The closed form is known. The path here does not start from it. It starts from a block decomposition, specialises to the double, and gets the formula by equating the two writings.",
+    },
+    blocks: [
+      {
+        heading: { fr: "Le geste", en: "The move" },
+        body: {
+          fr: "Découper 1² + … + (mn)² en n blocs de longueur m. Dans le bloc q, le terme (qm + r)² se sépare en q²m², en terme croisé 2qmr, et en r². Sommer donne une relation exacte entre S(mn), S(m) et S(n−1). Poser n = 2 donne une écriture de S(2m). Repartir de la base S(2) = 5 en donne une autre. Les deux décrivent le même nombre.",
+          en: "Split 1² + … + (mn)² into n blocks of length m. In block q, the term (qm + r)² splits into q²m², the cross term 2qmr, and r². Summing gives an exact relation between S(mn), S(m) and S(n−1). Setting n = 2 writes S(2m) one way. Starting again from the base S(2) = 5 writes it another way. Both describe the same number.",
+        },
+      },
+    ],
+    proof: [
+      {
+        label: { fr: "Définition", en: "Definition" },
+        math: "S(n) = 1² + 2² + … + n²,    S(n) = S(n−1) + n²",
+      },
+      {
+        label: { fr: "Blocs", en: "Blocks" },
+        math: "S(mn) = n·S(m) + m²(m+1)·n(n−1)/2 + m³·S(n−1)",
+      },
+      {
+        label: { fr: "Première écriture, n = 2", en: "First writing, n = 2" },
+        math: "S(2m) = 2·S(m) + 2m³ + m²",
+      },
+      {
+        label: { fr: "Seconde écriture, S(2) = 5", en: "Second writing, S(2) = 5" },
+        math: "S(2m) = 8·S(m) − 2m² − m",
+      },
+      {
+        label: { fr: "Égalité", en: "Equality" },
+        math: "6·S(m) = 2m³ + 3m² + m",
+      },
+      {
+        label: { fr: "Forme", en: "Form" },
+        math: "S(m) = m(m+1)(2m+1) / 6",
+      },
+    ],
+    note: {
+      fr: "Contrôle : S(10) = 385, et 385 − 10² = 285 = S(9). Dans le décompte par dizaines, 1 + … + 10 vaut 55. Le coefficient 110 du terme croisé est 2 × 55, pas la somme elle-même.",
+      en: "Check: S(10) = 385, and 385 − 10² = 285 = S(9). In the count by tens, 1 + … + 10 is 55. The cross-term coefficient 110 is 2 × 55, not the sum itself.",
+    },
+    close: {
+      fr: "La formule est classique. Ce qui est à moi, c’est le chemin : deux décompositions, aucune forme fermée posée au départ, et l’égalité qui la force.",
+      en: "The formula is classical. What is mine is the path: two decompositions, no closed form assumed at the start, and the equality that forces it.",
+    },
+  },
+  {
+    slug: "cubes",
+    index: "04",
+    formula: "1³ + … + n³",
+    kicker: { fr: "Calculs", en: "Calculations" },
+    title: { fr: "Somme des cubes", en: "Sum of cubes" },
+    status: { fr: "Calcul", en: "Calculation" },
+    summary: { fr: "De 1³ à n³.", en: "From 1³ to n³." },
+    course: cubesCourse,
+    lede: { fr: "", en: "" },
+  },
+  {
+    slug: "impairs",
+    index: "05",
+    formula: "1² + 3² + 5² + …",
+    kicker: { fr: "Calculs", en: "Calculations" },
+    title: { fr: "Somme des carrés impairs", en: "Sum of odd squares" },
+    status: { fr: "Calcul", en: "Calculation" },
+    summary: {
+      fr: "1 + 3 + 5 + 7 + 9, puis le développement.",
+      en: "1 + 3 + 5 + 7 + 9, then the development.",
+    },
+    course: oddSquaresCourse,
+    lede: { fr: "", en: "" },
+  },
+]
+
+export function projectBySlug(slug: string | undefined) {
+  return projects.find((project) => project.slug === slug)
+}
+
+export function workBySlug(slug: string | undefined) {
+  return works.find((work) => work.slug === slug)
+}

@@ -1,0 +1,136 @@
+import { useEffect, useState } from "react"
+import { Link, Outlet, useLocation } from "react-router-dom"
+import { PathScene } from "./PathScene"
+import { profile, ui } from "../content"
+import { useI18n } from "../i18n"
+
+export function Layout() {
+  const { lang, setLang } = useI18n()
+  const copy = ui[lang]
+  const location = useLocation()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    setOpen(false)
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1))
+      const target = document.getElementById(id)
+      if (target) {
+        target.scrollIntoView({ behavior: "auto", block: "start" })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" })
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open])
+
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="description"]')
+    if (meta) meta.setAttribute("content", copy.description)
+  }, [copy.description])
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]")
+    if (motion.matches) {
+      nodes.forEach((node) => node.classList.add("is-in"))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in")
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      { threshold: 0.18 },
+    )
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [location.pathname])
+
+  return (
+    <>
+      <PathScene />
+      <div className="path-veil" aria-hidden="true" />
+      <a className="skip" href="#contenu">
+        {copy.skip}
+      </a>
+      <header className="site-header">
+        <div className="container header-bar">
+          <Link className="brand" to="/">
+            <span className="brand-mark" aria-hidden="true">
+              RF
+            </span>
+            <span className="brand-name">{profile.name}</span>
+          </Link>
+          <nav
+            id="navigation"
+            className={open ? "nav is-open" : "nav"}
+            aria-label={copy.navLabel}
+          >
+            {copy.nav.map((link) => (
+              <Link key={link.href} to={link.href}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <div className="lang" role="group" aria-label={copy.langLabel}>
+              <button
+                type="button"
+                aria-pressed={lang === "fr"}
+                onClick={() => setLang("fr")}
+              >
+                FR
+              </button>
+              <button
+                type="button"
+                aria-pressed={lang === "en"}
+                onClick={() => setLang("en")}
+              >
+                EN
+              </button>
+            </div>
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-expanded={open}
+              aria-controls="navigation"
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? copy.close : copy.menu}
+            </button>
+          </div>
+        </div>
+      </header>
+      <main id="contenu" key={location.pathname} className="page-enter">
+        <Outlet />
+      </main>
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <p className="footer-name">{profile.name}</p>
+          <p>{copy.footer}</p>
+          <p className="footer-meta">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <span aria-hidden="true"> · </span>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+              <span className="sr-only"> ({copy.newTab})</span>
+            </a>
+          </p>
+        </div>
+      </footer>
+    </>
+  )
+}
