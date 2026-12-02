@@ -252,61 +252,68 @@ export const projects: Project[] = [
     name: { fr: "Glauco AI", en: "Glauco AI" },
     motif: "sea",
     url: "https://www.glaucoai.com",
-    kicker: { fr: "IA maritime", en: "Maritime AI" },
+    kicker: { fr: "IA maritime · produit & engineering", en: "Maritime AI · product & engineering" },
     summary: {
-      fr: "Avant de partir, une flotte voit où pêcher, ce que ça coûte en carburant, et ce qu’il faut éviter.",
-      en: "Before leaving, a fleet sees where to fish, what that costs in fuel, and what to avoid.",
+      fr: "Transformer un notebook de recherche fragile en carte que un capitaine peut ouvrir sans que ça casse.",
+      en: "Turn a fragile research notebook into a map a captain can open without it breaking.",
     },
     signal: { fr: "Site en ligne", en: "Live site" },
     role: {
-      fr: "Co-fondateur et CTO",
-      en: "Co-founder and CTO",
+      fr: "Co-fondateur et CTO (produit & engineering)",
+      en: "Co-founder and CTO (product & engineering)",
     },
     period: { fr: "Depuis janvier 2026", en: "Since January 2026" },
     urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
-    privacy: { fr: "Le code et les modèles restent dans la société.", en: "The code and the models stay in the company." },
+    privacy: { fr: "Le code, les modèles et les artefacts restent dans la société.", en: "The code, models and artifacts stay in the company." },
     lede: {
-      fr: "Une flotte de pêche doit choisir sa zone plusieurs jours à l’avance. Le mauvais choix coûte du carburant, des quotas, et des prises qu’on ne voulait pas. Glauco AI est une plateforme d’IA et de données satellitaires, incubée à Neoma Venture Lab. Les modèles arrivent côté R&D : des entrées, des sorties en valeurs non continues. Ce n’est pas du prémâché. Mon job, c’est d’en faire un produit : data produit, forme, parcours, infra, et mise en service.",
-      en: "A fishing fleet has to pick its ground several days ahead. The wrong choice costs fuel, quotas, and catch nobody wanted. Glauco AI is an AI and satellite-data platform, incubated at Neoma Venture Lab. Models come from the R&D side: inputs, and non-continuous values out. Nothing is pre-packaged. My job is to turn that into a product: product data, shape, path, infra, and shipping it.",
+      fr: "Glauco AI aide les flottes à décider où pêcher, avec des zones ML sur une carte (Mauritanie), carburation, quotas et captures à éviter. Incubée à Neoma Venture Lab. Un collaborateur doctorant livre la science en notebook. Moi je possède tout le reste : en faire un produit live, fiable, utilisable en démo sans intervention humaine.",
+      en: "Glauco AI helps fleets decide where to fish, with ML zones on a map (Mauritania), fuel, quotas and catch to avoid. Incubated at Neoma Venture Lab. A doctoral collaborator delivers the science in a notebook. I own everything else: turning it into a live, reliable product a demo can open with no human babysitting.",
     },
     blocks: [
       {
-        heading: { fr: "Le problème", en: "The problem" },
+        heading: { fr: "Répartition", en: "How it splits" },
         body: {
-          fr: "Les skippers décident avant de partir. Ils croisent météo, historique, réglementations et intuition. Les données existent, mais elles sont éparpillées. Glauco les rassemble pour une décision concrète : où aller, pour combien de jours, avec quel risque.",
-          en: "Skippers decide before they leave. They cross weather, history, rules and instinct. The data exists, but it is scattered. Glauco brings it together into a concrete decision: where to go, for how many days, at what risk.",
+          fr: "Côté recherche : notebooks de modélisation (features océan, cibles CPUE / occurrence, XGBoost, expériences), méthode, datasets et artefacts. Côté moi : application, APIs, infra, données live, auth, UX, déploiement, ops, go-to-market technique. Je ne fais pas l’invention scientifique du modèle. Je fais tout ce qui n’est pas le notebook.",
+          en: "Research side: modelling notebooks (ocean features, CPUE / occurrence targets, XGBoost, experiments), method, datasets and artifacts. My side: application, APIs, infra, live data, auth, UX, deployment, ops, technical go-to-market. I do not invent the model scientifically. I own everything that is not the notebook.",
         },
       },
       {
-        heading: { fr: "Ce que le produit montre", en: "What the product shows" },
+        heading: { fr: "La partie dure", en: "The hard part" },
         body: {
-          fr: "Des zones candidates pour les prochains jours. Pour chacune : le carburant estimé, les quotas concernés, et les captures non souhaitées à éviter. Le site public présente le service. Les modèles et l’architecture restent derrière.",
-          en: "Candidate grounds for the coming days. For each one: estimated fuel, the quotas involved, and the unwanted catch to avoid. The public site presents the service. The models and the architecture stay behind it.",
+          fr: "Ce n’est pas “mettre le notebook sur un serveur”. Un notebook suppose uploads manuels, Drive, ordre des cellules, variables globales. Le produit doit tenir une API stable, des artefacts versionnés, un restart machine, plusieurs espèces / engins / jours, zéro intervention. Je réimplémente le pipeline en modules Python testables, je force la parité notebook ↔ prod (médianes, NaN, ordre des features, seuils, checks sur X_test), puis je passe du dataset figé à l’océan live (Copernicus, bathymétrie, trous de données, latence sur une grille entière).",
+          en: "This is not “put the notebook on a server”. A notebook assumes manual uploads, Drive, cell order, globals. The product needs a stable API, versioned artifacts, machine restart, several species / gears / days, zero babysitting. I reimplement the pipeline as testable Python modules, enforce notebook ↔ prod parity (medians, NaNs, feature order, thresholds, X_test checks), then move from a frozen dataset to the live ocean (Copernicus, bathymetry, data holes, latency on a full grid).",
         },
       },
       {
-        heading: { fr: "Mon périmètre", en: "My scope" },
+        heading: { fr: "Du score au capitaine", en: "From score to captain" },
         body: {
-          fr: "Je ne conçois pas les modèles en notebook. Je reçois des sorties brutes (valeurs non continues) et je dois m’en débrouiller : donner une forme, bâtir le parcours, gérer les data produit, l’infra, les bases, et mettre ça en production. Je relie aussi les associés (modèles de données / business) et je pitch le projet.",
-          en: "I do not design the models in notebooks. I get raw outputs (non-continuous values) and have to make something of them: give them shape, build the path, own the product data, the infra, the databases, and put it into production. I also bridge the partners (data models / business) and pitch the project.",
+          fr: "Le modèle sort une proba brute. Le capitaine voit un %, une bande, une confiance : ni sur-promesse, ni contradiction avec le sens scientifique. Je définis le contrat de score, le dashboard carte (zones, timeline, légendes, routing, logbook), les rôles (pilot, admin, garde-côtes), l’i18n, les garde-fous produit (ex. céphalo off), et l’évolution sans casser la prod quand un nouveau notebook arrive (flags, coexistence, rollback).",
+          en: "The model outputs a raw probability. The captain sees a %, a band, a confidence: no over-promise, no clash with the scientific meaning. I define the score contract, the map dashboard (zones, timeline, legends, routing, logbook), roles (pilot, admin, coast guard), i18n, product guardrails (e.g. cephalopod off), and how to evolve without breaking prod when a new notebook lands (flags, coexistence, rollback).",
+        },
+      },
+      {
+        heading: { fr: "Stack livrée", en: "What ships" },
+        body: {
+          fr: "Front React / TypeScript (Vite), carte Leaflet. APIs Vercel (AIS, satellite, routes, leads, admin). Auth et data Supabase (RLS, carnet, flotte). Service ML Python sur Fly (inférence live, santé, staging / prod, contraintes RAM). Données live CMEMS / Copernicus et partenaires maritimes. Schéma app, migrations, docs, CI, domaines www.glaucoai.com.",
+          en: "React / TypeScript front (Vite), Leaflet map. Vercel APIs (AIS, satellite, routes, leads, admin). Supabase auth and data (RLS, logbook, fleet). Python ML service on Fly (live inference, health, staging / prod, RAM limits). Live CMEMS / Copernicus and maritime partners. App schema, migrations, docs, CI, www.glaucoai.com domains.",
         },
       },
     ],
     did: {
       fr: [
-        "J’ai transformé des sorties de modèles non continues en produit utilisable : forme, parcours, data produit, infra.",
-        "Je porte la mise en production et le lien avec les associés (modèles de données / business).",
-        "Je présente le projet à des investisseurs et à des mentors (Neoma Venture Lab).",
+        "J’ai reconstruit une chaîne d’inférence fiable à partir d’un notebook Colab fragile, jusqu’à une carte capitaine en démo.",
+        "J’ai imposé la parité train / infer, les artefacts versionnés, et le passage dataset figé → océan live sous contraintes Fly.",
+        "J’ai porté le produit de bout en bout : UX carte, APIs, Supabase, MLOps appliqué, ops, et pitch Neoma / investisseurs.",
       ],
       en: [
-        "I turned non-continuous model outputs into a usable product: shape, path, product data, infra.",
-        "I own production and the link with the partners (data models / business).",
-        "I present the project to investors and mentors (Neoma Venture Lab).",
+        "I rebuilt a reliable inference chain from a fragile Colab notebook through to a captain map in demo.",
+        "I enforced train / infer parity, versioned artifacts, and frozen dataset → live ocean under Fly constraints.",
+        "I owned the product end to end: map UX, APIs, Supabase, applied MLOps, ops, and Neoma / investor pitch.",
       ],
     },
     context: {
-      fr: "glaucoai.com est la face publique. Modèles, R&D et architecture restent dans la société.",
-      en: "glaucoai.com is the public face. Models, R&D and architecture stay inside the company.",
+      fr: "glaucoai.com est la face publique. Notebooks de recherche, artefacts et architecture restent dans la société.",
+      en: "glaucoai.com is the public face. Research notebooks, artifacts and architecture stay inside the company.",
     },
   },
   {
