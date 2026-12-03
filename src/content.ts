@@ -67,8 +67,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/ricky-fingoue-tanko-b437a61b6/",
   location: "Rouen",
   role: {
-    fr: "Ingénieur logiciel",
-    en: "Software engineer",
+    fr: "Ingénieur produit, IA & logiciel",
+    en: "Product, AI & software engineer",
   } satisfies Bi,
 }
 
