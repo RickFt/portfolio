@@ -254,8 +254,8 @@ export const projects: Project[] = [
     url: "https://www.glaucoai.com",
     kicker: { fr: "IA maritime · produit & engineering", en: "Maritime AI · product & engineering" },
     summary: {
-      fr: "Transformer un notebook de recherche fragile en carte que un capitaine peut ouvrir sans que ça casse.",
-      en: "Turn a fragile research notebook into a map a captain can open without it breaking.",
+      fr: "Passer de la science en notebook à une carte live qu’un capitaine peut ouvrir en démo.",
+      en: "Take science from a research notebook to a live map a captain can open in a demo.",
     },
     signal: { fr: "Site en ligne", en: "Live site" },
     role: {
@@ -266,8 +266,8 @@ export const projects: Project[] = [
     urlLabel: { fr: "Voir glaucoai.com", en: "Open glaucoai.com" },
     privacy: { fr: "Le code, les modèles et les artefacts restent dans la société.", en: "The code, models and artifacts stay in the company." },
     lede: {
-      fr: "Glauco AI aide les flottes à décider où pêcher, avec des zones ML sur une carte (Mauritanie), carburation, quotas et captures à éviter. Incubée à Neoma Venture Lab. Un collaborateur doctorant livre la science en notebook. Moi je possède tout le reste : en faire un produit live, fiable, utilisable en démo sans intervention humaine.",
-      en: "Glauco AI helps fleets decide where to fish, with ML zones on a map (Mauritania), fuel, quotas and catch to avoid. Incubated at Neoma Venture Lab. A doctoral collaborator delivers the science in a notebook. I own everything else: turning it into a live, reliable product a demo can open with no human babysitting.",
+      fr: "Glauco AI aide les flottes à décider où pêcher, avec des zones ML sur une carte (Mauritanie), carburation, quotas et captures à éviter. Incubée à Neoma Venture Lab. Un collaborateur doctorant porte la recherche et les modèles en notebook. Mon scope : tout le reste, jusqu’à un produit live, fiable, ouvrable en démo sans intervention humaine.",
+      en: "Glauco AI helps fleets decide where to fish, with ML zones on a map (Mauritania), fuel, quotas and catch to avoid. Incubated at Neoma Venture Lab. A doctoral collaborator owns the research and models in notebooks. My scope: everything else, through to a live, reliable product a demo can open with no human babysitting.",
     },
     blocks: [
       {
@@ -280,8 +280,8 @@ export const projects: Project[] = [
       {
         heading: { fr: "La partie dure", en: "The hard part" },
         body: {
-          fr: "Ce n’est pas “mettre le notebook sur un serveur”. Un notebook suppose uploads manuels, Drive, ordre des cellules, variables globales. Le produit doit tenir une API stable, des artefacts versionnés, un restart machine, plusieurs espèces / engins / jours, zéro intervention. Je réimplémente le pipeline en modules Python testables, je force la parité notebook ↔ prod (médianes, NaN, ordre des features, seuils, checks sur X_test), puis je passe du dataset figé à l’océan live (Copernicus, bathymétrie, trous de données, latence sur une grille entière).",
-          en: "This is not “put the notebook on a server”. A notebook assumes manual uploads, Drive, cell order, globals. The product needs a stable API, versioned artifacts, machine restart, several species / gears / days, zero babysitting. I reimplement the pipeline as testable Python modules, enforce notebook ↔ prod parity (medians, NaNs, feature order, thresholds, X_test checks), then move from a frozen dataset to the live ocean (Copernicus, bathymetry, data holes, latency on a full grid).",
+          fr: "Ce n’est pas “mettre le notebook sur un serveur”. La recherche et le produit n’ont pas les mêmes contraintes : le notebook sert à itérer ; le produit doit tenir une API stable, des artefacts versionnés, un restart machine, plusieurs espèces / engins / jours, zéro intervention. Je réimplémente le pipeline en modules Python testables, je force la parité notebook ↔ prod (médianes, NaN, ordre des features, seuils, checks sur X_test), puis je passe du dataset figé à l’océan live (Copernicus, bathymétrie, trous de données, latence sur une grille entière).",
+          en: "This is not “put the notebook on a server”. Research and product have different constraints: the notebook is for iterating; the product needs a stable API, versioned artifacts, machine restart, several species / gears / days, zero babysitting. I reimplement the pipeline as testable Python modules, enforce notebook ↔ prod parity (medians, NaNs, feature order, thresholds, X_test checks), then move from a frozen dataset to the live ocean (Copernicus, bathymetry, data holes, latency on a full grid).",
         },
       },
       {
@@ -301,12 +301,12 @@ export const projects: Project[] = [
     ],
     did: {
       fr: [
-        "J’ai reconstruit une chaîne d’inférence fiable à partir d’un notebook Colab fragile, jusqu’à une carte capitaine en démo.",
+        "J’ai productisé la chaîne d’inférence à partir des notebooks de recherche, jusqu’à une carte capitaine en démo.",
         "J’ai imposé la parité train / infer, les artefacts versionnés, et le passage dataset figé → océan live sous contraintes Fly.",
         "J’ai porté le produit de bout en bout : UX carte, APIs, Supabase, MLOps appliqué, ops.",
       ],
       en: [
-        "I rebuilt a reliable inference chain from a fragile Colab notebook through to a captain map in demo.",
+        "I productized the inference chain from the research notebooks through to a captain map in demo.",
         "I enforced train / infer parity, versioned artifacts, and frozen dataset → live ocean under Fly constraints.",
         "I owned the product end to end: map UX, APIs, Supabase, applied MLOps, ops.",
       ],
