@@ -35,21 +35,31 @@ export function Layout() {
   useEffect(() => {
     const body = document.body
     const html = document.documentElement
+    const nav = document.getElementById("navigation")
 
     if (!open) {
+      html.classList.remove("nav-open")
       body.classList.remove("nav-open")
       return
     }
 
-    const scrollY = window.scrollY
+    html.classList.add("nav-open")
     body.classList.add("nav-open")
-    body.style.top = `-${scrollY}px`
+
+    const blockBackgroundScroll = (event: Event) => {
+      const target = event.target as Node | null
+      if (target && nav?.contains(target)) return
+      event.preventDefault()
+    }
+
+    document.addEventListener("wheel", blockBackgroundScroll, { passive: false })
+    document.addEventListener("touchmove", blockBackgroundScroll, { passive: false })
 
     return () => {
+      html.classList.remove("nav-open")
       body.classList.remove("nav-open")
-      body.style.top = ""
-      html.style.scrollBehavior = "auto"
-      window.scrollTo({ top: scrollY, left: 0, behavior: "auto" })
+      document.removeEventListener("wheel", blockBackgroundScroll)
+      document.removeEventListener("touchmove", blockBackgroundScroll)
     }
   }, [open])
 
@@ -82,7 +92,7 @@ export function Layout() {
 
   return (
     <>
-      <PathScene ride={location.pathname === "/"} />
+      <PathScene ride={location.pathname === "/" && !open} />
       <div className="path-veil" aria-hidden="true" />
       <a className="skip" href="#contenu">
         {copy.skip}

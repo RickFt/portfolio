@@ -44,13 +44,14 @@ body {
   text-size-adjust: 100%;
 }
 
+html.nav-open,
 body.nav-open {
-  position: fixed;
-  inset: 0;
-  width: 100%;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
+}
+
+body.nav-open {
+  touch-action: manipulation;
 }
 
 #root {
@@ -196,7 +197,7 @@ a:hover {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 60;
   background: color-mix(in srgb, var(--header) 92%, transparent);
   color: var(--header-text);
   border-bottom: 1px solid rgba(244, 240, 230, 0.12);
@@ -210,6 +211,15 @@ a:hover {
   pointer-events: none;
   background: color-mix(in srgb, var(--header) 88%, transparent);
   backdrop-filter: blur(18px);
+}
+
+body.nav-open .site-header {
+  background: #070908;
+}
+
+body.nav-open .site-header::before {
+  background: #070908;
+  backdrop-filter: none;
 }
 
 .header-bar {
@@ -1016,6 +1026,8 @@ a:hover {
     background: #070908;
     border-bottom: 0;
     padding: 0.4rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
   }
 
