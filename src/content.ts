@@ -171,7 +171,7 @@ export const ui: Record<
     ],
     contactKicker: "Contact",
     contactTitle: "Écrire, ou ouvrir ce qui est déjà en ligne.",
-    contactBody: "Ouvert à des missions freelance et à des CDD, à temps partiel.",
+    contactBody: "Ouvert pour discuter et échanger sur produit, IA appliquée et engineering.",
     footer:
       "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Chronos et les carnets de topologie restent de mon côté. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
     backProjects: "Retour aux produits",
@@ -233,7 +233,7 @@ export const ui: Record<
     ],
     contactKicker: "Contact",
     contactTitle: "Write, or open what is already live.",
-    contactBody: "Open to freelance work and fixed-term contracts, part time.",
+    contactBody: "Open to discuss and exchange on product, applied AI, and engineering.",
     footer:
       "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Chronos and the topology notebooks stay with me. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
     backProjects: "Back to products",

@@ -196,6 +196,12 @@ export function Home() {
               </a>
             </li>
             <li>
+              <a href="https://calendly.com/ja-tankonono/30min" target="_blank" rel="noreferrer">
+                {lang === "fr" ? "Prendre un créneau (30 min)" : "Book a 30-minute chat"}
+                <span className="sr-only"> ({copy.newTab})</span>
+              </a>
+            </li>
+            <li>
               <a href="https://github.com/RickFt/pitch-coach" target="_blank" rel="noreferrer">
                 github.com/RickFt/pitch-coach
                 <span className="sr-only"> ({copy.newTab})</span>
