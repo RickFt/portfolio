@@ -33,8 +33,24 @@ export function Layout() {
   }, [open])
 
   useEffect(() => {
-    document.body.classList.toggle("nav-open", open)
-    return () => document.body.classList.remove("nav-open")
+    const body = document.body
+    const html = document.documentElement
+
+    if (!open) {
+      body.classList.remove("nav-open")
+      return
+    }
+
+    const scrollY = window.scrollY
+    body.classList.add("nav-open")
+    body.style.top = `-${scrollY}px`
+
+    return () => {
+      body.classList.remove("nav-open")
+      body.style.top = ""
+      html.style.scrollBehavior = "auto"
+      window.scrollTo({ top: scrollY, left: 0, behavior: "auto" })
+    }
   }, [open])
 
   useEffect(() => {
