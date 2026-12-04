@@ -79,11 +79,7 @@ export function Layout() {
             </span>
             <span className="brand-name">{profile.name}</span>
           </Link>
-          <nav
-            id="navigation"
-            className={open ? "nav is-open" : "nav"}
-            aria-label={copy.navLabel}
-          >
+          <nav className="nav nav-inline" aria-label={copy.navLabel}>
             {copy.nav.map((link) => (
               <Link key={link.href} to={link.href}>
                 {link.label}
@@ -119,6 +115,18 @@ export function Layout() {
           </div>
         </div>
       </header>
+      <nav
+        id="navigation"
+        className={open ? "nav-sheet is-open" : "nav-sheet"}
+        aria-label={copy.navLabel}
+        hidden={!open}
+      >
+        {copy.nav.map((link) => (
+          <Link key={link.href} to={link.href} onClick={() => setOpen(false)}>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
       <main id="contenu" key={location.pathname} className="page-enter">
         <Outlet />
       </main>
