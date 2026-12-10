@@ -154,9 +154,9 @@ export const ui: Record<
     productsKicker: "01 · Produits",
     productsTitle: "Deux produits en ligne, et un moteur publié.",
     worksKicker: "02 · Travaux",
-    worksTitle: "Le cours, Chronos, et les calculs.",
+    worksTitle: "Le cours, Macro-Type, et les calculs.",
     worksIntro:
-      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Macro-Type (Chronos) : methods preprint public (Zenodo) + spine reproductible sur GitHub.",
+      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Macro-Type : methods preprint public (Zenodo + HAL) et spine reproductible sur GitHub — droits agrégés certifiés via un routeur à commutation.",
     missionsKicker: "03 · Missions",
     missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
     pathKicker: "04 · Parcours",
@@ -176,7 +176,7 @@ export const ui: Record<
     contactTitle: "Écrire, ou ouvrir ce qui est déjà en ligne.",
     contactBody: "Ouvert pour discuter et échanger sur produit, IA appliquée et engineering.",
     footer:
-      "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Macro-Type (Chronos) est public (Zenodo + GitHub). Les carnets de topologie restent de mon côté. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
+      "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Macro-Type est public (Zenodo + GitHub ; HAL en cours). Les carnets de topologie restent de mon côté. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
     backProjects: "Retour aux produits",
     backWorks: "Retour aux travaux",
     didTitle: "Ce que j’ai fait",
@@ -216,9 +216,9 @@ export const ui: Record<
     productsKicker: "01 · Products",
     productsTitle: "Two live products, and one published engine.",
     worksKicker: "02 · Research",
-    worksTitle: "The course, Chronos, and the calculations.",
+    worksTitle: "The course, Macro-Type, and the calculations.",
     worksIntro:
-      "The topology course is written out in full. The sums are named, then calculated line by line. Macro-Type (Chronos): public methods preprint (Zenodo) + reproducible spine on GitHub.",
+      "The topology course is written out in full. The sums are named, then calculated line by line. Macro-Type: public methods preprint (Zenodo + HAL) and reproducible spine on GitHub — certified aggregate rights via a commutation router.",
     missionsKicker: "03 · Missions",
     missionsTitle: "Securities lending, presales, a test bench.",
     pathKicker: "04 · Path",
@@ -238,7 +238,7 @@ export const ui: Record<
     contactTitle: "Write, or open what is already live.",
     contactBody: "Open to discuss and exchange on product, applied AI, and engineering.",
     footer:
-      "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Macro-Type (Chronos) is public (Zenodo + GitHub). The topology notebooks stay with me. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
+      "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Macro-Type is public (Zenodo + GitHub; HAL pending). The topology notebooks stay with me. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
     backProjects: "Back to products",
     backWorks: "Back to research",
     didTitle: "What I did",
@@ -631,15 +631,15 @@ export const works: Work[] = [
     },
   },
   {
-    slug: "chronos",
+    slug: "macro-type",
     index: "02",
     formula: "DB_{t} \\equiv (DB_{0}, \\text{journal}, \\sigma)",
-    kicker: { fr: "Macro-Type", en: "Macro-Type" },
-    title: { fr: "Chronos", en: "Chronos" },
-    status: { fr: "Preprint Zenodo", en: "Zenodo preprint" },
+    kicker: { fr: "Methods preprint", en: "Methods preprint" },
+    title: { fr: "Macro-Type", en: "Macro-Type" },
+    status: { fr: "Zenodo + HAL", en: "Zenodo + HAL" },
     summary: {
-      fr: "Methods preprint public : droits agrégés certifiés via un routeur à commutation. Zenodo + code GitHub.",
-      en: "Public methods preprint: certified aggregate rights via a commutation router. Zenodo + GitHub code.",
+      fr: "Droits agrégés certifiés : n’autoriser une vue macro bon marché que si la commutation passe ; sinon enrichir, refuser ou matérialiser.",
+      en: "Certified aggregate rights: authorize a cheap macro view only if commutation passes; otherwise enrich, refuse, or materialize.",
     },
     links: [
       {
@@ -647,41 +647,45 @@ export const works: Work[] = [
         label: { fr: "Preprint Zenodo (DOI)", en: "Zenodo preprint (DOI)" },
       },
       {
+        href: "https://hal.science/hal-05902801",
+        label: { fr: "Dépôt HAL", en: "HAL deposit" },
+      },
+      {
         href: "https://github.com/RickFt/macrotype",
         label: { fr: "Code + artefacts (GitHub)", en: "Code + artefacts (GitHub)" },
       },
     ],
     lede: {
-      fr: "Chronos est le nom produit d’un programme de recherche, Macro-Type. L’intuition de départ : pour des projets IA sur données massives, traiter la base entière comme un type primitif bidirectionnel micro↔macro, afin d’optimiser puissance et coût sans détruire l’information. Ce n’est pas « compresser puis approximer ». La valeur du type, c’est la BDD entière. Le methods preprint est déposé sur Zenodo (CC BY 4.0) ; le spine reproductible est public sur GitHub.",
-      en: "Chronos is the product name of a research programme, Macro-Type. Starting intuition: for AI projects on massive data, treat the whole database as a primitive bidirectional micro↔macro type, to optimise power and cost without destroying information. This is not “compress then approximate”. The value of the type is the entire database. The methods preprint is on Zenodo (CC BY 4.0); the reproducible spine is public on GitHub.",
+      fr: "Macro-Type formalise un droit typé : une population est une valeur intensionnelle DBₜ = (source, journal, graine). On n’avance une vue macro à coût indépendant de N que si un test de commutation réussit ; sinon enrichissement, abstention, ou replay exact — jamais un agrégat soft non certifié. Chaque réponse porte un certificat de chemin. Ce n’est pas inventer la lumpabilité : c’est l’opérationnaliser dans un routeur. Preprint CC BY 4.0 sur Zenodo ; dépôt HAL en modération ; spine public sur GitHub.",
+      en: "Macro-Type formalises a typed right: a population is an intensional value DBₜ = (source, journal, seed). A macro view may advance at cost independent of N only if a commutation test passes; otherwise enrichment, abstention, or exact replay — never an uncertified soft aggregate. Every answer carries a path certificate. This does not invent lumpability: it operationalises it in a router. CC BY 4.0 preprint on Zenodo; HAL deposit in moderation; public spine on GitHub.",
     },
     blocks: [
       {
-        heading: { fr: "Objectif d’origine", en: "Original objective" },
+        heading: { fr: "Le problème", en: "The problem" },
         body: {
-          fr: "Faire le même saut que NumPy (d’une boucle de scalaires à une valeur avec algèbre), mais pour une base relationnelle, avec des opérateurs d’évolution temporelle. Explorer chocs, politiques, milliers de futurs sur N grand, sans payer O(N) à chaque pas quand ce n’est pas nécessaire. Première formalisation erronée : « résumé compressé + contrat d’erreur ». Correction : l’empreinte mémoire ne doit pas changer ; rien n’est jeté ; le gain vient de l’évaluation (quand avancer une vue est exact), pas de la représentation.",
-          en: "Make the same jump NumPy made (from a loop of scalars to a value with an algebra), but for a relational database, with temporal evolution operators. Explore shocks, policies, thousands of futures at large N, without paying O(N) every step when it is not needed. First formalisation was wrong: “compressed summary + error contract”. Correction: memory footprint must not change; nothing is thrown away; the gain comes from evaluation (when advancing a view is exact), not from representation.",
+          fr: "Les agrégats temporels sur de grandes populations sont partout. Les raccourcis mean-field ou appris sont bon marché parce qu’ils ignorent N ; ils sont dangereux quand la vue ne commute pas avec la dynamique micro : le biais est silencieux et le volume ne le lave pas. À l’opposé, toujours matérialiser (LPM / simulateurs GPU) reste fidèle à Θ(N) par pas.",
+          en: "Temporal aggregates on large populations are ubiquitous. Mean-field or learned shortcuts are cheap because they ignore N; they are dangerous when the view fails to commute with the micro dynamics: the bias is silent and volume does not wash it out. Opposite extreme: always materialise (LPMs / GPU simulators) stays faithful at Θ(N) per step.",
         },
       },
       {
-        heading: { fr: "Sémantique retenue", en: "Settled semantics" },
+        heading: { fr: "Sémantique et routeur", en: "Semantics and router" },
         body: {
-          fr: "DBₜ ≡ (DB₀, journal d’opérateurs, graine σ). Source intacte, lignage, replay bit-à-bit. Les vues macro sont des lenses, pas un substitut. Droit d’avancer au niveau vue seulement si le diagramme commute (résumer puis avancer = avancer puis résumer) : alors le résultat est exact, coût O(dim V). Sinon le détecteur interdit le chemin macro, sans chiffre soft. Chaque réponse porte un certificat (chemin, borne, verdict, coût, parfois dollars).",
-          en: "DBₜ ≡ (DB₀, operator journal, seed σ). Intact source, lineage, bit-for-bit replay. Macro views are lenses, not a substitute. Right to advance at view level only if the diagram commutes (summarise then advance = advance then summarise): then the result is exact, cost O(dim V). Otherwise the detector forbids the macro path, with no soft number. Every answer carries a certificate (path, bound, verdict, cost, sometimes dollars).",
+          fr: "DBₜ ≡ (DB₀, journal d’opérateurs, graine σ) : source intacte, lignage, replay bit-à-bit. Les vues macro sont des observables. Le gate teste la commutation sur des sondes ; s’il refuse, on enrichit l’observable (ex. résumé local), on refuse, ou on matérialise. Conservatisme du routeur = propriété structurelle (pas une borne statistique magique sur le false-accept). Refresh IVM-lite : invalider les autorisations quand la source change.",
+          en: "DBₜ ≡ (DB₀, operator journal, seed σ): intact source, lineage, bit-for-bit replay. Macro views are observables. The gate tests commutation on probes; if it refuses, enrich the observable (e.g. local summary), refuse, or materialize. Router conservatism is a structural property (not a magic finite-sample FA bound). IVM-lite refresh: invalidate authorizations when the source changes.",
         },
       },
       {
-        heading: { fr: "Ce qui a été fait (PoC)", en: "What was built (PoC)" },
+        heading: { fr: "Ce que le paper montre", en: "What the paper shows" },
         body: {
-          fr: "Phase A : marché de l’emploi sous choc, type MacroType, vue commutante 1,5 ms constant vs 14,9 s micro à 10 M, surcoût mémoire 0,0089 %, matérialisation exacte. Phase B : frontière de commutation = intensité du couplage × topologie ; résultats négatifs conservés ; vue enrichie qui répare l’anneau fort ; détecteur sans vérité terrain. Phase C : moteur générique (mtengine), GPU 10⁸ agents en 2,7 s (RTX 4070), données RelBench avec gate qui refuse à juste titre. Phase D : moteur de futurs, 10 000 futurs / 1 M agents en 16,5 s, même classement des 5 politiques que le micro. Phase E : hindcast chômage réel FR/US (couverture, PIT, CRPS), détection de rupture COVID, refus anticipé sur série instable. Hypothèses H1–H14 pré-enregistrées, suite pytest verte.",
-          en: "Phase A: labour market under shock, MacroType, commuting view 1.5 ms constant vs 14.9 s micro at 10 M, 0.0089% memory overhead, exact materialisation. Phase B: commutation frontier = coupling strength × topology; negative results kept; enriched view that repairs a strong ring; detector without ground truth. Phase C: generic engine (mtengine), GPU 10⁸ agents in 2.7 s (RTX 4070), RelBench data with a gate that rightly refuses. Phase D: futures engine, 10,000 futures / 1 M agents in 16.5 s, same ranking of 5 policies as micro. Phase E: real FR/US unemployment hindcast (coverage, PIT, CRPS), COVID break detection, early refusal on an unstable series. Pre-registered hypotheses H1–H14, green pytest suite.",
+          fr: "Spine empirique : ablation hard-cell (l’enrichissement cause le chemin cheap+fidèle), CI sur le false-accept du gate, refus RelBench rel-f₁ justifié, coût iso-question plat en N, carte des pertes explicite. Les bake-offs de prévision restent des artefacts d’annexe, pas la claim. Suite pytest verrouillée (111 tests) avec le manuscript.",
+          en: "Empirical spine: hard-cell ablation (enrichment causes the cheap+faithful path), FA CIs for the gate, justified RelBench rel-f₁ refusal, iso-question cost flat in N, explicit loss map. Forecast bake-offs stay appendix artefacts, not the claim. Locked pytest suite (111 tests) with the manuscript.",
         },
       },
       {
-        heading: { fr: "Ce qui a été fait (produit lab)", en: "What was built (lab product)" },
+        heading: { fr: "Produit lab (hors dépôt paper)", en: "Lab product (outside the paper release)" },
         body: {
-          fr: "Front React/TS + API FastAPI : landing, atlas (indicateurs Banque mondiale / fondamentaux SEC), arbre des futurs (branching décision × révision), hindcast pays à la demande, frontière de commutation interactive, exécution de la suite de tests, espace Recherche avec la thèse en double lecture. API v1 documentée (register / evolve / query certifiée / materialize). Le démo front/serveur reste hors du dépôt paper ; le spine methods (paper + lib + poc + tests) est public.",
-          en: "React/TS front + FastAPI: landing, atlas (World Bank indicators / SEC fundamentals), futures tree (decision × mid-course revision branching), on-demand country hindcast, interactive commutation frontier, test-suite runner, Research space with the thesis in dual reading. Documented API v1 (register / evolve / certified query / materialize). The demo front/server stays outside the paper release; the methods spine (paper + lib + poc + tests) is public.",
+          fr: "Un front React/TS + API FastAPI (atlas, futurs, hindcast, frontier interactive) existe comme lab. Il n’est pas dans le dépôt public paper : le release methods = paper + lib + poc + tests.",
+          en: "A React/TS front + FastAPI (atlas, futures, hindcast, interactive frontier) exists as a lab. It is not in the public paper release: the methods release = paper + lib + poc + tests.",
         },
       },
       {
@@ -694,21 +698,21 @@ export const works: Work[] = [
     ],
     stats: [
       {
-        value: "1,5 ms",
-        label: { fr: "Un pas vue, toute taille", en: "One view step, any size" },
+        value: "τ = 3",
+        label: { fr: "Seuil gate opérant", en: "Operating gate threshold" },
       },
       {
-        value: "0,0089 %",
-        label: { fr: "Mémoire en plus", en: "Extra memory" },
+        value: "111",
+        label: { fr: "Tests pytest verrouillés", en: "Locked pytest tests" },
       },
       {
-        value: "16,5 s",
-        label: { fr: "10 000 futurs / 1 M", en: "10,000 futures / 1 M" },
+        value: "CC BY",
+        label: { fr: "Licence preprint", en: "Preprint license" },
       },
     ],
     close: {
-      fr: "Preprint Zenodo (CC BY 4.0) + repo public. Les essais qui échouent restent dans le journal : un raccourci qui ne se justifie pas ne sort pas. Suite : HAL / arXiv quand l’endorsement est là, puis densifier théorie et surfaces RelBench.",
-      en: "Zenodo preprint (CC BY 4.0) + public repo. Failed trials stay in the journal: a shortcut that cannot justify itself does not ship. Next: HAL / arXiv once endorsed, then denser theory and more RelBench surfaces.",
+      fr: "Zenodo live · HAL en modération · repo GitHub public. Suite : arXiv dès endorsement, puis densifier théorie et surfaces RelBench. Un raccourci qui ne se justifie pas ne sort pas.",
+      en: "Zenodo live · HAL in moderation · public GitHub repo. Next: arXiv once endorsed, then denser theory and more RelBench surfaces. A shortcut that cannot justify itself does not ship.",
     },
   },
   {
