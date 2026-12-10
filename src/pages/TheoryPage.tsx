@@ -34,6 +34,18 @@ export function TheoryPage() {
             <>
               <Formula className="formula formula-lg" source={work.formula} display />
               <p className="deck">{work.lede[lang]}</p>
+              {work.links?.length ? (
+                <p className="work-links">
+                  {work.links.map((link, i) => (
+                    <span key={link.href}>
+                      {i > 0 ? " · " : null}
+                      <a className="text-link" href={link.href} target="_blank" rel="noreferrer">
+                        {link.label[lang]}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </>
           )}
         </header>

@@ -44,6 +44,8 @@ export type CourseBit =
 
 export type CourseSection = { heading: Bi; bits: CourseBit[] }
 
+export type WorkLink = { href: string; label: Bi }
+
 export type Work = {
   slug: string
   index: string
@@ -56,6 +58,7 @@ export type Work = {
   blocks?: WorkBlock[]
   stats?: { value: string; label: Bi }[]
   proof?: { label: Bi; math: string }[]
+  links?: WorkLink[]
   note?: Bi
   close?: Bi
   course?: CourseSection[]
@@ -153,7 +156,7 @@ export const ui: Record<
     worksKicker: "02 · Travaux",
     worksTitle: "Le cours, Chronos, et les calculs.",
     worksIntro:
-      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Chronos : objectif d’origine (BDD comme type), puis ce qui a été mesuré (commutation, gate, futurs, hindcast).",
+      "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Macro-Type (Chronos) : methods preprint public (Zenodo) + spine reproductible sur GitHub.",
     missionsKicker: "03 · Missions",
     missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
     pathKicker: "04 · Parcours",
@@ -173,7 +176,7 @@ export const ui: Record<
     contactTitle: "Écrire, ou ouvrir ce qui est déjà en ligne.",
     contactBody: "Ouvert pour discuter et échanger sur produit, IA appliquée et engineering.",
     footer:
-      "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Chronos et les carnets de topologie restent de mon côté. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
+      "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Macro-Type (Chronos) est public (Zenodo + GitHub). Les carnets de topologie restent de mon côté. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
     backProjects: "Retour aux produits",
     backWorks: "Retour aux travaux",
     didTitle: "Ce que j’ai fait",
@@ -215,7 +218,7 @@ export const ui: Record<
     worksKicker: "02 · Research",
     worksTitle: "The course, Chronos, and the calculations.",
     worksIntro:
-      "The topology course is written out in full. The sums are named, then calculated line by line. Chronos: original goal (DB as a type), then what was measured (commutation, gate, futures, hindcast).",
+      "The topology course is written out in full. The sums are named, then calculated line by line. Macro-Type (Chronos): public methods preprint (Zenodo) + reproducible spine on GitHub.",
     missionsKicker: "03 · Missions",
     missionsTitle: "Securities lending, presales, a test bench.",
     pathKicker: "04 · Path",
@@ -235,7 +238,7 @@ export const ui: Record<
     contactTitle: "Write, or open what is already live.",
     contactBody: "Open to discuss and exchange on product, applied AI, and engineering.",
     footer:
-      "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Chronos and the topology notebooks stay with me. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
+      "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Macro-Type (Chronos) is public (Zenodo + GitHub). The topology notebooks stay with me. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
     backProjects: "Back to products",
     backWorks: "Back to research",
     didTitle: "What I did",
@@ -633,14 +636,24 @@ export const works: Work[] = [
     formula: "DB_{t} \\equiv (DB_{0}, \\text{journal}, \\sigma)",
     kicker: { fr: "Macro-Type", en: "Macro-Type" },
     title: { fr: "Chronos", en: "Chronos" },
-    status: { fr: "Prototype mesuré", en: "Measured prototype" },
+    status: { fr: "Preprint Zenodo", en: "Zenodo preprint" },
     summary: {
-      fr: "Objectif d’origine : la BDD comme type. Ce qui a été fait : moteur mesuré, gate qui refuse, 10 000 futurs, hindcast réel.",
-      en: "Original goal: the DB as a type. What was built: measured engine, a gate that refuses, 10,000 futures, real hindcast.",
+      fr: "Methods preprint public : droits agrégés certifiés via un routeur à commutation. Zenodo + code GitHub.",
+      en: "Public methods preprint: certified aggregate rights via a commutation router. Zenodo + GitHub code.",
     },
+    links: [
+      {
+        href: "https://doi.org/10.5281/zenodo.24996358",
+        label: { fr: "Preprint Zenodo (DOI)", en: "Zenodo preprint (DOI)" },
+      },
+      {
+        href: "https://github.com/RickFt/macrotype",
+        label: { fr: "Code + artefacts (GitHub)", en: "Code + artefacts (GitHub)" },
+      },
+    ],
     lede: {
-      fr: "Chronos est le nom produit d’un programme de recherche, Macro-Type. L’intuition de départ : pour des projets IA sur données massives, traiter la base entière comme un type primitif bidirectionnel micro↔macro, afin d’optimiser puissance et coût sans détruire l’information. Ce n’est pas « compresser puis approximer ». La valeur du type, c’est la BDD entière.",
-      en: "Chronos is the product name of a research programme, Macro-Type. Starting intuition: for AI projects on massive data, treat the whole database as a primitive bidirectional micro↔macro type, to optimise power and cost without destroying information. This is not “compress then approximate”. The value of the type is the entire database.",
+      fr: "Chronos est le nom produit d’un programme de recherche, Macro-Type. L’intuition de départ : pour des projets IA sur données massives, traiter la base entière comme un type primitif bidirectionnel micro↔macro, afin d’optimiser puissance et coût sans détruire l’information. Ce n’est pas « compresser puis approximer ». La valeur du type, c’est la BDD entière. Le methods preprint est déposé sur Zenodo (CC BY 4.0) ; le spine reproductible est public sur GitHub.",
+      en: "Chronos is the product name of a research programme, Macro-Type. Starting intuition: for AI projects on massive data, treat the whole database as a primitive bidirectional micro↔macro type, to optimise power and cost without destroying information. This is not “compress then approximate”. The value of the type is the entire database. The methods preprint is on Zenodo (CC BY 4.0); the reproducible spine is public on GitHub.",
     },
     blocks: [
       {
@@ -667,8 +680,8 @@ export const works: Work[] = [
       {
         heading: { fr: "Ce qui a été fait (produit lab)", en: "What was built (lab product)" },
         body: {
-          fr: "Front React/TS + API FastAPI : landing, atlas (indicateurs Banque mondiale / fondamentaux SEC), arbre des futurs (branching décision × révision), hindcast pays à la demande, frontière de commutation interactive, exécution de la suite de tests, espace Recherche avec la thèse en double lecture. API v1 documentée (register / evolve / query certifiée / materialize), préparée pour des BDD tierces, verrouillée hors programme partenaires. Le code n’est pas publié.",
-          en: "React/TS front + FastAPI: landing, atlas (World Bank indicators / SEC fundamentals), futures tree (decision × mid-course revision branching), on-demand country hindcast, interactive commutation frontier, test-suite runner, Research space with the thesis in dual reading. Documented API v1 (register / evolve / certified query / materialize), ready for third-party DBs, locked outside a partner programme. The code is not published.",
+          fr: "Front React/TS + API FastAPI : landing, atlas (indicateurs Banque mondiale / fondamentaux SEC), arbre des futurs (branching décision × révision), hindcast pays à la demande, frontière de commutation interactive, exécution de la suite de tests, espace Recherche avec la thèse en double lecture. API v1 documentée (register / evolve / query certifiée / materialize). Le démo front/serveur reste hors du dépôt paper ; le spine methods (paper + lib + poc + tests) est public.",
+          en: "React/TS front + FastAPI: landing, atlas (World Bank indicators / SEC fundamentals), futures tree (decision × mid-course revision branching), on-demand country hindcast, interactive commutation frontier, test-suite runner, Research space with the thesis in dual reading. Documented API v1 (register / evolve / certified query / materialize). The demo front/server stays outside the paper release; the methods spine (paper + lib + poc + tests) is public.",
         },
       },
       {
@@ -694,8 +707,8 @@ export const works: Work[] = [
       },
     ],
     close: {
-      fr: "Recherche personnelle, sur ma machine. Les essais qui échouent restent dans le journal : un raccourci qui ne se justifie pas ne sort pas. Prochaines étapes côté lab : durcir le moteur, cas ≥10⁷ entités, benchmark public vs baselines agent / streaming.",
-      en: "Personal research, on my own machine. Failed trials stay in the journal: a shortcut that cannot justify itself does not ship. Next lab steps: harden the engine, ≥10⁷-entity case, public benchmark vs agent / streaming baselines.",
+      fr: "Preprint Zenodo (CC BY 4.0) + repo public. Les essais qui échouent restent dans le journal : un raccourci qui ne se justifie pas ne sort pas. Suite : HAL / arXiv quand l’endorsement est là, puis densifier théorie et surfaces RelBench.",
+      en: "Zenodo preprint (CC BY 4.0) + public repo. Failed trials stay in the journal: a shortcut that cannot justify itself does not ship. Next: HAL / arXiv once endorsed, then denser theory and more RelBench surfaces.",
     },
   },
   {
