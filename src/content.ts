@@ -120,6 +120,8 @@ export const ui: Record<
     notFoundTitle: string
     notFound: string
     backHome: string
+    legalLink: string
+    legalTitle: string
   }
 > = {
   fr: {
@@ -183,6 +185,8 @@ export const ui: Record<
     notFoundTitle: "Page introuvable",
     notFound: "Cette page n’existe pas.",
     backHome: "Retour au portfolio",
+    legalLink: "Mentions légales",
+    legalTitle: "Mentions légales",
   },
   en: {
     skip: "Skip to content",
@@ -245,6 +249,108 @@ export const ui: Record<
     notFoundTitle: "Page not found",
     notFound: "This page does not exist.",
     backHome: "Back to the portfolio",
+    legalLink: "Legal notice",
+    legalTitle: "Legal notice",
+  },
+}
+
+export const legal: Record<
+  Lang,
+  {
+    kicker: string
+    intro: string
+    sections: { heading: string; body: string }[]
+  }
+> = {
+  fr: {
+    kicker: "Informations légales",
+    intro:
+      "Portfolio personnel de présentation. Site informatif, sans boutique ni espace compte.",
+    sections: [
+      {
+        heading: "Éditeur du site",
+        body:
+          "Ricky Fingoue Tanko\nIngénieur produit, IA & logiciel\nRouen, France\nEmail : fingoue.rickywil@hotmail.com",
+      },
+      {
+        heading: "Directeur de la publication",
+        body: "Ricky Fingoue Tanko",
+      },
+      {
+        heading: "Hébergement",
+        body:
+          "Vercel Inc.\n440 Terry Avenue North\nSeattle, WA 98109\nÉtats-Unis\nhttps://vercel.com",
+      },
+      {
+        heading: "Objet du site",
+        body:
+          "Ce site présente le parcours, les produits et les travaux de Ricky Fingoue Tanko. Il ne constitue pas une offre commerciale en ligne et ne permet pas de créer un compte utilisateur.",
+      },
+      {
+        heading: "Propriété intellectuelle",
+        body:
+          "Sauf mention contraire, les textes et éléments de ce portfolio sont la propriété de Ricky Fingoue Tanko. Les marques, logos et projets cités (notamment Altozia, Glauco AI, Projet X, Macro-Type, ainsi que les organisations mentionnées) restent la propriété de leurs titulaires respectifs.",
+      },
+      {
+        heading: "Données personnelles",
+        body:
+          "Ce site ne crée pas de compte et n’a pas pour objet de constituer un fichier client. Si vous écrivez via l’adresse email indiquée, les données échangées sont traitées uniquement pour répondre à votre message. Aucun cookie publicitaire n’est déposé à des fins de ciblage commercial. L’hébergeur peut collecter des journaux techniques nécessaires au fonctionnement et à la sécurité du service.",
+      },
+      {
+        heading: "Responsabilité",
+        body:
+          "Les informations sont fournies à titre indicatif. Les liens externes (GitHub, Zenodo, HAL, sites produits, etc.) relèvent de la responsabilité de leurs éditeurs. Ricky Fingoue Tanko ne saurait être tenu responsable d’un usage détourné du contenu présenté ici.",
+      },
+      {
+        heading: "Contact",
+        body: "Pour toute question relative à ce site : fingoue.rickywil@hotmail.com",
+      },
+    ],
+  },
+  en: {
+    kicker: "Legal information",
+    intro:
+      "Personal portfolio site. Informational only — no shop and no user accounts.",
+    sections: [
+      {
+        heading: "Site publisher",
+        body:
+          "Ricky Fingoue Tanko\nProduct, AI & software engineer\nRouen, France\nEmail: fingoue.rickywil@hotmail.com",
+      },
+      {
+        heading: "Publication director",
+        body: "Ricky Fingoue Tanko",
+      },
+      {
+        heading: "Hosting",
+        body:
+          "Vercel Inc.\n440 Terry Avenue North\nSeattle, WA 98109\nUnited States\nhttps://vercel.com",
+      },
+      {
+        heading: "Purpose of the site",
+        body:
+          "This site presents Ricky Fingoue Tanko’s path, products and research. It is not an online store and does not offer user accounts.",
+      },
+      {
+        heading: "Intellectual property",
+        body:
+          "Unless otherwise stated, the texts and materials on this portfolio belong to Ricky Fingoue Tanko. Cited brands, logos and projects (including Altozia, Glauco AI, Project X, Macro-Type, and named organizations) remain the property of their respective owners.",
+      },
+      {
+        heading: "Personal data",
+        body:
+          "This site does not create accounts and is not intended to build a customer database. If you email the address shown, that correspondence is used only to reply. No advertising cookies are set for commercial targeting. The host may collect technical logs required to operate and secure the service.",
+      },
+      {
+        heading: "Liability",
+        body:
+          "Information is provided for general presentation. External links (GitHub, Zenodo, HAL, product sites, etc.) are the responsibility of their publishers. Ricky Fingoue Tanko is not liable for misuse of the content shown here.",
+      },
+      {
+        heading: "Contact",
+        body: "For questions about this site: fingoue.rickywil@hotmail.com",
+      },
+    ],
   },
 }
 

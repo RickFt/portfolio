@@ -1,6 +1,6 @@
 :root {
   --ink: #f4f0e6;
-  --ink-soft: #b7b1a6;
+  --ink-soft: #c9c3b7;
   --paper: #070908;
   --paper-2: #141816;
   --raised: #101412;
@@ -78,16 +78,21 @@ body.nav-open {
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(7, 9, 8, 0.62) 0%, rgba(7, 9, 8, 0.3) 36%, rgba(7, 9, 8, 0.08) 64%, transparent 100%),
-    linear-gradient(180deg, rgba(7, 9, 8, 0.42), transparent 16%, transparent 78%, rgba(7, 9, 8, 0.34));
+    linear-gradient(90deg, rgba(5, 6, 5, 0.82) 0%, rgba(5, 6, 5, 0.64) 34%, rgba(5, 6, 5, 0.48) 62%, rgba(5, 6, 5, 0.4) 100%),
+    linear-gradient(180deg, rgba(5, 6, 5, 0.62), rgba(5, 6, 5, 0.36) 18%, rgba(5, 6, 5, 0.4) 74%, rgba(5, 6, 5, 0.7));
 }
 
 .hero h1,
 .section h2,
 .deck,
 .project-summary,
-.section-intro {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+.section-intro,
+.hero p,
+.section p,
+.mission p,
+.note,
+.meta {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72), 0 0 28px rgba(0, 0, 0, 0.35);
 }
 
 main,
@@ -919,6 +924,10 @@ body.nav-open .site-header::before {
 
 .footer-meta a {
   color: var(--header-text);
+}
+
+.legal-body {
+  white-space: pre-line;
 }
 
 ::selection {

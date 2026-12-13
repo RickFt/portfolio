@@ -431,8 +431,8 @@ function PostFX({ lite }: { lite: boolean }) {
   if (lite) return null
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      <Bloom intensity={0.12} luminanceThreshold={0.78} luminanceSmoothing={0.35} mipmapBlur />
-      <Vignette eskil={false} offset={0.2} darkness={0.42} />
+      <Bloom intensity={0.08} luminanceThreshold={0.82} luminanceSmoothing={0.35} mipmapBlur />
+      <Vignette eskil={false} offset={0.16} darkness={0.58} />
     </EffectComposer>
   )
 }
@@ -510,7 +510,7 @@ export function PathScene({ ride = true }: { ride?: boolean }) {
           toneMapping: THREE.ACESFilmicToneMapping,
         }}
         onCreated={({ gl }) => {
-          gl.toneMappingExposure = 0.9
+          gl.toneMappingExposure = 0.72
         }}
       >
         <Scene progress={progress} lite={lite} ride={ride} />

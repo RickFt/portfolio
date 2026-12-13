@@ -167,6 +167,8 @@ export function Layout() {
               LinkedIn
               <span className="sr-only"> ({copy.newTab})</span>
             </a>
+            <span aria-hidden="true"> · </span>
+            <Link to="/mentions-legales">{copy.legalLink}</Link>
           </p>
         </div>
       </footer>

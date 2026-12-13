@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Ancienne URL Chronos : redirigée vers Macro-Type (ne pas indexer en double)
+Disallow: /travaux/chronos
+
 Sitemap: https://ricky-fingoue-tanko.vercel.app/sitemap.xml
