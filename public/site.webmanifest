@@ -1,0 +1,24 @@
+{
+  "name": "Ricky Fingoue Tanko",
+  "short_name": "Ricky FT",
+  "description": "Product, AI and software engineer in Rouen. CTO of Glauco AI, founder of Altozia, MIT Critical Data collaborator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070908",
+  "theme_color": "#070908",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/og.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

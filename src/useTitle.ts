@@ -28,6 +28,14 @@ export function useTitle(title: string, description?: string) {
     ensureMeta('meta[property="og:title"]', "property", "og:title").setAttribute("content", title)
     ensureMeta('meta[property="og:url"]', "property", "og:url").setAttribute("content", url)
     ensureMeta('meta[name="twitter:title"]', "name", "twitter:title").setAttribute("content", title)
+    ensureMeta('meta[property="og:image"]', "property", "og:image").setAttribute(
+      "content",
+      `${SITE}/og.png`,
+    )
+    ensureMeta('meta[name="twitter:image"]', "name", "twitter:image").setAttribute(
+      "content",
+      `${SITE}/og.png`,
+    )
 
     if (description) {
       ensureMeta('meta[name="description"]', "name", "description").setAttribute(

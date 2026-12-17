@@ -1,0 +1,14 @@
+/* TEAM */
+Name: Ricky Fingoue Tanko
+Role: Product, AI & software engineer
+Location: Rouen, France
+Contact: fingoue.rickywil@hotmail.com
+LinkedIn: https://www.linkedin.com/in/ricky-fingoue-tanko-b437a61b6/
+ORCID: https://orcid.org/0009-0000-4649-5959
+GitHub: https://github.com/RickFt
+
+/* SITE */
+Last update: 2026-12-17
+Language: en / fr
+Standards: HTML5, CSS3, ES modules
+Software: React, Vite, Vercel

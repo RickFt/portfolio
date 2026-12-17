@@ -10,7 +10,10 @@ export function ProjectPage() {
   const copy = ui[lang]
   const { slug } = useParams()
   const project = projectBySlug(slug)
-  useTitle(project ? `${project.name[lang]} · ${profileName()}` : `${copy.notFoundTitle} · ${profileName()}`)
+  useTitle(
+    project ? `${project.name[lang]} · ${profileName()}` : `${copy.notFoundTitle} · ${profileName()}`,
+    project ? project.summary[lang] : undefined,
+  )
 
   if (!project) return <NotFound />
 

@@ -1,11 +1,56 @@
+# https://ricky-fingoue-tanko.vercel.app/robots.txt
+
 User-agent: *
 Allow: /
-
-# Ancienne URL Chronos : redirigée vers Macro-Type (ne pas indexer en double)
 Disallow: /travaux/chronos
 
+User-agent: Googlebot
+Allow: /
+Disallow: /travaux/chronos
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /travaux/chronos
+
+# AI / answer-engine crawlers — allow portfolio content
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
 Sitemap: https://ricky-fingoue-tanko.vercel.app/sitemap.xml
-
-# Optional machine-readable summary for AI agents
-# https://ricky-fingoue-tanko.vercel.app/llms.txt
-
+Host: https://ricky-fingoue-tanko.vercel.app

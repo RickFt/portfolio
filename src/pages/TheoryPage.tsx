@@ -15,6 +15,7 @@ export function TheoryPage() {
     work
       ? `${work.title[lang]} · Ricky Fingoue Tanko`
       : `${copy.notFoundTitle} · Ricky Fingoue Tanko`,
+    work ? work.summary[lang] : undefined,
   )
 
   if (!work) return <NotFound />

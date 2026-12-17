@@ -1,27 +1,41 @@
 # Ricky Fingoue Tanko
 
-> Product, AI and software engineer in Rouen (France). Portfolio: https://ricky-fingoue-tanko.vercel.app/
+> Product, AI and software engineer in Rouen (France).
+> Portfolio: https://ricky-fingoue-tanko.vercel.app/
 
-## Summary
+## Identity
 
-- Co-founder and CTO of Glauco AI (maritime ML product): https://www.glaucoai.com
-- Founder of Altozia (post-bac guidance): https://altozia.com
-- MIT Critical Data research collaborator (AI and health), University of Rouen affiliation
-- Project X / pitch-coach (open-source spoken-pitch engine): https://github.com/RickFt/pitch-coach
-- Macro-Type methods preprint: https://ricky-fingoue-tanko.vercel.app/travaux/macro-type
-- Three years at BNP Paribas CIB (securities lending, Java)
-- ESIGELEC engineering graduate; Medicine, University of Rouen, year two
-
-## Contact
-
+- Name: Ricky Fingoue Tanko
+- Role: Product, AI & software engineer
+- Location: Rouen, France (remote)
 - Email: fingoue.rickywil@hotmail.com
 - LinkedIn: https://www.linkedin.com/in/ricky-fingoue-tanko-b437a61b6/
 - ORCID: https://orcid.org/0009-0000-4649-5959
 - GitHub: https://github.com/RickFt
 
-## Site map
+## Affiliations
 
-- Home: https://ricky-fingoue-tanko.vercel.app/
-- Products: /projets/glauco-ai, /projets/altozia, /projets/projet-x
-- Research: /travaux/macro-type, /travaux/flux, /travaux/carres, /travaux/cubes, /travaux/impairs
-- Legal: /mentions-legales
+- Glauco AI — co-founder & CTO — https://www.glaucoai.com
+- Altozia — founder — https://altozia.com
+- MIT Critical Data — research collaborator (AI & health), University of Rouen affiliation
+- BNP Paribas CIB — Java developer, securities lending (2023–2026)
+- ESIGELEC — engineering graduate
+- Université de Rouen — Medicine, year two
+
+## Products
+
+- Glauco AI: maritime ML product for fishing fleets — https://ricky-fingoue-tanko.vercel.app/projets/glauco-ai
+- Altozia: post-bac guidance platform — https://ricky-fingoue-tanko.vercel.app/projets/altozia
+- Project X / pitch-coach: open-source spoken-pitch engine — https://ricky-fingoue-tanko.vercel.app/projets/projet-x — https://github.com/RickFt/pitch-coach
+
+## Research
+
+- Macro-Type: methods preprint (Zenodo + GitHub) — https://ricky-fingoue-tanko.vercel.app/travaux/macro-type
+- Topology course / flux — https://ricky-fingoue-tanko.vercel.app/travaux/flux
+- Related: /travaux/carres, /travaux/cubes, /travaux/impairs
+
+## Optional
+
+- Legal notice: https://ricky-fingoue-tanko.vercel.app/mentions-legales
+- Sitemap: https://ricky-fingoue-tanko.vercel.app/sitemap.xml
+- Humans: https://ricky-fingoue-tanko.vercel.app/humans.txt
