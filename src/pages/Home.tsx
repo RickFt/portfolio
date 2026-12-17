@@ -203,7 +203,7 @@ export function Home() {
             </li>
             <li>
               <a href="https://github.com/RickFt/pitch-coach" target="_blank" rel="noreferrer">
-                github.com/RickFt/pitch-coach
+                Pitch Coach (GitHub)
                 <span className="sr-only"> ({copy.newTab})</span>
               </a>
             </li>

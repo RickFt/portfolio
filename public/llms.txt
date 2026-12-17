@@ -26,7 +26,7 @@
 
 - Glauco AI: maritime ML product for fishing fleets — https://ricky-fingoue-tanko.vercel.app/projets/glauco-ai
 - Altozia: post-bac guidance platform — https://ricky-fingoue-tanko.vercel.app/projets/altozia
-- Project X / pitch-coach: open-source spoken-pitch engine — https://ricky-fingoue-tanko.vercel.app/projets/projet-x — https://github.com/RickFt/pitch-coach
+- Pitch Coach (Project X): open-source spoken-pitch coach — https://ricky-fingoue-tanko.vercel.app/projets/projet-x — https://github.com/RickFt/pitch-coach
 
 ## Research
 

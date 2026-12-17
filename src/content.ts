@@ -502,18 +502,18 @@ export const projects: Project[] = [
   {
     slug: "projet-x",
     index: "03",
-    name: { fr: "Projet X", en: "Project X" },
+    name: { fr: "Pitch Coach (Projet X)", en: "Pitch Coach (Project X)" },
     motif: "voice",
     url: "https://github.com/RickFt/pitch-coach",
     kicker: { fr: "Moteur open source · oral", en: "Open-source engine · spoken pitch" },
     summary: {
-      fr: "Évaluer un oral sur le fond et la forme, en live, avec un moteur réutilisable hors du site.",
-      en: "Score a spoken pitch on substance and delivery, live, with an engine reusable outside the site.",
+      fr: "Coach d’oral open source : note le fond et la forme en live (pitch, entretien, oral), moteur réutilisable hors du site.",
+      en: "Open-source pitch coach: scores substance and delivery live (pitch, interview, oral), reusable engine outside the site.",
     },
-    signal: { fr: "Open source · MIT", en: "Open source · MIT" },
+    signal: { fr: "Open source · GitHub", en: "Open source · GitHub" },
     role: { fr: "Conception et développement", en: "Design and development" },
     period: { fr: "2026", en: "2026" },
-    urlLabel: { fr: "Voir le code", en: "View the code" },
+    urlLabel: { fr: "Voir pitch-coach sur GitHub", en: "Open pitch-coach on GitHub" },
     privacy: {
       fr: "Le code est public (MIT). Données d’entraînement, checkpoints et clés restent hors du dépôt.",
       en: "The code is public (MIT). Training data, checkpoints and keys stay out of the repository.",
