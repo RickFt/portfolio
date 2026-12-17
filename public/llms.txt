@@ -31,7 +31,7 @@
 ## Research
 
 - Macro-Type: methods preprint (Zenodo + GitHub) — https://ricky-fingoue-tanko.vercel.app/travaux/macro-type
-- Topology course / flux — https://ricky-fingoue-tanko.vercel.app/travaux/flux
+- Introductory topology course — https://ricky-fingoue-tanko.vercel.app/travaux/flux
 - Related: /travaux/carres, /travaux/cubes, /travaux/impairs
 
 ## Optional
