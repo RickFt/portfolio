@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { Link, Outlet, useLocation } from "react-router-dom"
-import { PathScene } from "./PathScene"
 import { profile, ui } from "../content"
 import { useI18n } from "../i18n"
+
+const PathScene = lazy(() =>
+  import("./PathScene").then((module) => ({ default: module.PathScene })),
+)
 
 export function Layout() {
   const { lang, setLang } = useI18n()
@@ -64,8 +67,19 @@ export function Layout() {
   }, [open])
 
   useEffect(() => {
-    const meta = document.querySelector('meta[name="description"]')
-    if (meta) meta.setAttribute("content", copy.description)
+    const description = copy.description
+    const set = (selector: string, attribute: string, name: string) => {
+      let el = document.head.querySelector(selector)
+      if (!el) {
+        el = document.createElement("meta")
+        el.setAttribute(attribute, name)
+        document.head.appendChild(el)
+      }
+      el.setAttribute("content", description)
+    }
+    set('meta[name="description"]', "name", "description")
+    set('meta[property="og:description"]', "property", "og:description")
+    set('meta[name="twitter:description"]', "name", "twitter:description")
   }, [copy.description])
 
   useEffect(() => {
@@ -92,7 +106,9 @@ export function Layout() {
 
   return (
     <>
-      <PathScene ride={location.pathname === "/" && !open} />
+      <Suspense fallback={null}>
+        <PathScene ride={location.pathname === "/" && !open} />
+      </Suspense>
       <div className="path-veil" aria-hidden="true" />
       <a className="skip" href="#contenu">
         {copy.skip}

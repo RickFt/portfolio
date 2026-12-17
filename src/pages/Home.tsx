@@ -7,7 +7,7 @@ import { useTitle } from "../useTitle"
 export function Home() {
   const { lang } = useI18n()
   const copy = ui[lang]
-  useTitle(copy.title)
+  useTitle(copy.title, copy.description)
 
   return (
     <>

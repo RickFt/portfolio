@@ -133,7 +133,7 @@ export const ui: Record<
     newTab: "nouvel onglet",
     title: "Ricky Fingoue Tanko · Ingénieur produit, IA & logiciel",
     description:
-      "Ricky Fingoue Tanko, ingénieur produit, IA et logiciel à Rouen. CTO de Glauco AI, fondateur d’Altozia, Projet X, trois ans en finance de marché chez BNP Paribas CIB.",
+      "Ricky Fingoue Tanko, ingénieur produit, IA et logiciel à Rouen. CTO de Glauco AI, fondateur d’Altozia, collaborateur MIT Critical Data, Projet X, trois ans en finance de marché chez BNP Paribas CIB.",
     nav: [
       { href: "/#projets", label: "Produits" },
       { href: "/#travaux", label: "Travaux" },
@@ -144,11 +144,12 @@ export const ui: Record<
     heroKicker: "Ingénieur produit, IA & logiciel · Rouen · remote",
     heroTitle: "Je construis des produits, et j'aime explorer comment les choses fonctionnent.",
     heroDeck:
-      "Diplômé de l’ESIGELEC. Co-fondateur et CTO de Glauco AI. Fondateur d’Altozia. Trois ans en finance de marché chez BNP Paribas CIB. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
+      "Diplômé de l’ESIGELEC. Co-fondateur et CTO de Glauco AI. Fondateur d’Altozia. Collaborateur MIT Critical Data. Trois ans en finance de marché chez BNP Paribas CIB. Projet X est un moteur open source. Sur mon temps libre, je travaille le topological deep learning : le temps comme flux, l’espace comme coupe.",
     stack: "Produit · IA appliquée · MLOps · DevOps · Python · SQL · Java / Spring · React",
     facts: [
       "ESIGELEC, diplôme d’ingénieur",
       "Médecine, Université de Rouen, 2e année",
+      "MIT Critical Data, collaborateur",
     ],
     plateKicker: "En cours",
     plateCaption: "n orifices, P ponts internes. La circulation avant la métrique.",
@@ -160,7 +161,7 @@ export const ui: Record<
     worksIntro:
       "Le cours de topologie est écrit en entier. Les sommes sont nommées, puis calculées ligne à ligne. Macro-Type : methods preprint public (Zenodo + HAL) et spine reproductible sur GitHub — droits agrégés certifiés via un routeur à commutation.",
     missionsKicker: "03 · Missions",
-    missionsTitle: "Prêt-emprunt de titres, avant-vente, banc de tests.",
+    missionsTitle: "MIT Critical Data, prêt-emprunt, avant-vente, banc de tests.",
     pathKicker: "04 · Parcours",
     pathTitle: "Prototyper vite, puis construire plus lourd.",
     pathIntro:
@@ -178,7 +179,7 @@ export const ui: Record<
     contactTitle: "Écrire, ou ouvrir ce qui est déjà en ligne.",
     contactBody: "Ouvert pour discuter et échanger sur produit, IA appliquée et engineering.",
     footer:
-      "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Macro-Type est public (Zenodo + GitHub ; HAL en cours). Les carnets de topologie restent de mon côté. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
+      "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Macro-Type est public (Zenodo + GitHub ; HAL en cours). Les carnets de topologie restent de mon côté. MIT Critical Data est une affiliation de recherche. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
     backProjects: "Retour aux produits",
     backWorks: "Retour aux travaux",
     didTitle: "Ce que j’ai fait",
@@ -197,7 +198,7 @@ export const ui: Record<
     newTab: "new tab",
     title: "Ricky Fingoue Tanko · Product, AI & software engineer",
     description:
-      "Ricky Fingoue Tanko, product, AI and software engineer in Rouen. CTO of Glauco AI, founder of Altozia, Project X, three years in markets at BNP Paribas CIB.",
+      "Ricky Fingoue Tanko, product, AI and software engineer in Rouen. CTO of Glauco AI, founder of Altozia, MIT Critical Data collaborator, Project X, three years in markets at BNP Paribas CIB.",
     nav: [
       { href: "/#projets", label: "Products" },
       { href: "/#travaux", label: "Research" },
@@ -208,11 +209,12 @@ export const ui: Record<
     heroKicker: "Product, AI & software engineer · Rouen · remote",
     heroTitle: "I build products, and I like to explore how things work.",
     heroDeck:
-      "ESIGELEC Master's in engineering. Co-founder and CTO of Glauco AI. Founder of Altozia. Three years in markets at BNP Paribas CIB. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
+      "ESIGELEC Master's in engineering. Co-founder and CTO of Glauco AI. Founder of Altozia. MIT Critical Data collaborator. Three years in markets at BNP Paribas CIB. Project X is an open-source engine. In my own time I work on topological deep learning: time as a flux, space as a cut.",
     stack: "Product · Applied AI · MLOps · DevOps · Python · SQL · Java / Spring · React",
     facts: [
       "ESIGELEC, Master's degree in engineering",
       "Medicine, University of Rouen, year two",
+      "MIT Critical Data, collaborator",
     ],
     plateKicker: "In progress",
     plateCaption: "n orifices, P internal bridges. Circulation before any metric.",
@@ -224,7 +226,7 @@ export const ui: Record<
     worksIntro:
       "The topology course is written out in full. The sums are named, then calculated line by line. Macro-Type: public methods preprint (Zenodo + HAL) and reproducible spine on GitHub — certified aggregate rights via a commutation router.",
     missionsKicker: "03 · Missions",
-    missionsTitle: "Securities lending, presales, a test bench.",
+    missionsTitle: "MIT Critical Data, securities lending, presales, a test bench.",
     pathKicker: "04 · Path",
     pathTitle: "Prototype fast, then build something heavier.",
     pathIntro:
@@ -242,7 +244,7 @@ export const ui: Record<
     contactTitle: "Write, or open what is already live.",
     contactBody: "Open to discuss and exchange on product, applied AI, and engineering.",
     footer:
-      "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Macro-Type is public (Zenodo + GitHub; HAL pending). The topology notebooks stay with me. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
+      "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Macro-Type is public (Zenodo + GitHub; HAL pending). The topology notebooks stay with me. MIT Critical Data is a research affiliation. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
     backProjects: "Back to products",
     backWorks: "Back to research",
     didTitle: "What I did",
@@ -572,6 +574,34 @@ export const projects: Project[] = [
 ]
 
 export const missions: Mission[] = [
+  {
+    id: "critical-data",
+    org: "MIT Critical Data",
+    title: {
+      fr: "Collaborateur recherche, IA et santé",
+      en: "Research collaborator, AI and health",
+    },
+    meta: {
+      fr: "Cambridge, MA · depuis 2026 · affiliation Université de Rouen",
+      en: "Cambridge, MA · since 2026 · University of Rouen affiliation",
+    },
+    lede: {
+      fr: "Je contribue au collectif MIT Critical Data sur l’IA appliquée à la santé : angle produit et technique, avec un pied en médecine. Double casquette pour relier usage clinique et instrumentation.",
+      en: "I contribute to the MIT Critical Data collective on AI applied to health: product and engineering angle, with a foot in medicine. A hybrid seat to connect clinical use and instrumentation.",
+    },
+    points: {
+      fr: [
+        "Travail sur l’IA opportuniste en médecine (protocoles, revue narrative, site public ENSAIO) et les ateliers multi-agents AGORA.",
+        "Apport craft / produit et lecture clinique–tech : use cases, rétention d’information, décisions, pas seulement le pipeline.",
+        "Participation aux échanges du collectif (papers, design, commentaires de méthodes) depuis l’Université de Rouen.",
+      ],
+      en: [
+        "Work on opportunistic AI in medicine (protocols, narrative review, public ENSAIO site) and the AGORA multi-agent workshops.",
+        "Craft / product contribution and a clinical–tech read: use cases, information retention, decisions, not only the pipeline.",
+        "Participation in the collective’s exchanges (papers, design, methods comments) from the University of Rouen.",
+      ],
+    },
+  },
   {
     id: "bnp",
     org: "BNP Paribas CIB",

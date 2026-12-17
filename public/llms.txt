@@ -1,0 +1,27 @@
+# Ricky Fingoue Tanko
+
+> Product, AI and software engineer in Rouen (France). Portfolio: https://ricky-fingoue-tanko.vercel.app/
+
+## Summary
+
+- Co-founder and CTO of Glauco AI (maritime ML product): https://www.glaucoai.com
+- Founder of Altozia (post-bac guidance): https://altozia.com
+- MIT Critical Data research collaborator (AI and health), University of Rouen affiliation
+- Project X / pitch-coach (open-source spoken-pitch engine): https://github.com/RickFt/pitch-coach
+- Macro-Type methods preprint: https://ricky-fingoue-tanko.vercel.app/travaux/macro-type
+- Three years at BNP Paribas CIB (securities lending, Java)
+- ESIGELEC engineering graduate; Medicine, University of Rouen, year two
+
+## Contact
+
+- Email: fingoue.rickywil@hotmail.com
+- LinkedIn: https://www.linkedin.com/in/ricky-fingoue-tanko-b437a61b6/
+- ORCID: https://orcid.org/0009-0000-4649-5959
+- GitHub: https://github.com/RickFt
+
+## Site map
+
+- Home: https://ricky-fingoue-tanko.vercel.app/
+- Products: /projets/glauco-ai, /projets/altozia, /projets/projet-x
+- Research: /travaux/macro-type, /travaux/flux, /travaux/carres, /travaux/cubes, /travaux/impairs
+- Legal: /mentions-legales

@@ -5,3 +5,7 @@ Allow: /
 Disallow: /travaux/chronos
 
 Sitemap: https://ricky-fingoue-tanko.vercel.app/sitemap.xml
+
+# Optional machine-readable summary for AI agents
+# https://ricky-fingoue-tanko.vercel.app/llms.txt
+

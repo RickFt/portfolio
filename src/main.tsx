@@ -7,6 +7,8 @@ import "./styles.css"
 const root = document.getElementById("root")
 if (!root) throw new Error("Racine introuvable")
 
+document.getElementById("crawl-summary")?.remove()
+
 createRoot(root).render(
   <StrictMode>
     <I18nProvider>
