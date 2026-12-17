@@ -179,6 +179,10 @@ export function Layout() {
           <p className="footer-meta">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <span aria-hidden="true"> · </span>
+            <a href={profile.cv} download="CV_Ricky_Fingoue_Tanko.pdf">
+              {copy.cvLabel}
+            </a>
+            <span aria-hidden="true"> · </span>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
               <span className="sr-only"> ({copy.newTab})</span>

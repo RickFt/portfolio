@@ -69,6 +69,7 @@ export const profile = {
   email: "fingoue.rickywil@hotmail.com",
   linkedin: "https://www.linkedin.com/in/ricky-fingoue-tanko-b437a61b6/",
   location: "Rouen",
+  cv: "/cv/CV_Ricky_Fingoue_Tanko.pdf",
   role: {
     fr: "Ingénieur produit, IA & logiciel",
     en: "Product, AI & software engineer",
@@ -113,6 +114,7 @@ export const ui: Record<
     contactKicker: string
     contactTitle: string
     contactBody: string
+    cvLabel: string
     footer: string
     backProjects: string
     backWorks: string
@@ -178,6 +180,7 @@ export const ui: Record<
     contactKicker: "Contact",
     contactTitle: "Écrire, ou ouvrir ce qui est déjà en ligne.",
     contactBody: "Ouvert pour discuter et échanger sur produit, IA appliquée et engineering.",
+    cvLabel: "CV (PDF)",
     footer:
       "Altozia et Glauco AI sont des actifs : leur code reste privé. Projet X est open source. Macro-Type est public (Zenodo + GitHub ; HAL en cours). Les carnets de topologie restent de mon côté. MIT Critical Data est une affiliation de recherche. PING27 appartient à Legrand. Le prêt-emprunt reste dans le cadre de BNP Paribas.",
     backProjects: "Retour aux produits",
@@ -243,6 +246,7 @@ export const ui: Record<
     contactKicker: "Contact",
     contactTitle: "Write, or open what is already live.",
     contactBody: "Open to discuss and exchange on product, applied AI, and engineering.",
+    cvLabel: "Resume (PDF)",
     footer:
       "Altozia and Glauco AI are company assets: their code stays private. Project X is open source. Macro-Type is public (Zenodo + GitHub; HAL pending). The topology notebooks stay with me. MIT Critical Data is a research affiliation. PING27 belongs to Legrand. Securities lending stays inside BNP Paribas.",
     backProjects: "Back to products",

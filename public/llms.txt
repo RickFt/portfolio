@@ -12,6 +12,7 @@
 - LinkedIn: https://www.linkedin.com/in/ricky-fingoue-tanko-b437a61b6/
 - ORCID: https://orcid.org/0009-0000-4649-5959
 - GitHub: https://github.com/RickFt
+- Resume (PDF): https://ricky-fingoue-tanko.vercel.app/cv/CV_Ricky_Fingoue_Tanko.pdf
 
 ## Affiliations
 
@@ -36,6 +37,7 @@
 
 ## Optional
 
+- Resume (PDF): https://ricky-fingoue-tanko.vercel.app/cv/CV_Ricky_Fingoue_Tanko.pdf
 - Legal notice: https://ricky-fingoue-tanko.vercel.app/mentions-legales
 - Sitemap: https://ricky-fingoue-tanko.vercel.app/sitemap.xml
 - Humans: https://ricky-fingoue-tanko.vercel.app/humans.txt

@@ -190,6 +190,11 @@ export function Home() {
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </li>
             <li>
+              <a href={profile.cv} download="CV_Ricky_Fingoue_Tanko.pdf">
+                {copy.cvLabel}
+              </a>
+            </li>
+            <li>
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
                 <span className="sr-only"> ({copy.newTab})</span>
