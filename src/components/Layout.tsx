@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState, type MouseEvent } from "react"
 import { Link, Outlet, useLocation } from "react-router-dom"
 import { profile, ui } from "../content"
 import { useI18n } from "../i18n"
@@ -6,6 +6,15 @@ import { useI18n } from "../i18n"
 const PathScene = lazy(() =>
   import("./PathScene").then((module) => ({ default: module.PathScene })),
 )
+
+function scrollToHash(hash: string, behavior: ScrollBehavior = "smooth") {
+  const id = decodeURIComponent(hash.replace(/^#/, ""))
+  if (!id) return false
+  const target = document.getElementById(id)
+  if (!target) return false
+  target.scrollIntoView({ behavior, block: "start" })
+  return true
+}
 
 export function Layout() {
   const { lang, setLang } = useI18n()
@@ -16,15 +25,28 @@ export function Layout() {
   useEffect(() => {
     setOpen(false)
     if (location.hash) {
-      const id = decodeURIComponent(location.hash.slice(1))
-      const target = document.getElementById(id)
-      if (target) {
-        target.scrollIntoView({ behavior: "auto", block: "start" })
-        return
-      }
+      // Wait a frame so the home sections exist after route changes.
+      requestAnimationFrame(() => {
+        if (!scrollToHash(location.hash, "auto")) {
+          window.scrollTo({ top: 0, left: 0, behavior: "auto" })
+        }
+      })
+      return
     }
     window.scrollTo({ top: 0, left: 0, behavior: "auto" })
   }, [location.pathname, location.hash])
+
+  const onSectionNav = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false)
+    const hashIndex = href.indexOf("#")
+    if (hashIndex === -1) return
+    const hash = href.slice(hashIndex)
+    // Same hash again: React Router does not re-fire, so force scroll.
+    if (location.pathname === "/" && location.hash === hash) {
+      event.preventDefault()
+      scrollToHash(hash, "smooth")
+    }
+  }
 
   useEffect(() => {
     if (!open) return
@@ -123,7 +145,7 @@ export function Layout() {
           </Link>
           <nav className="nav nav-inline" aria-label={copy.navLabel}>
             {copy.nav.map((link) => (
-              <Link key={link.href} to={link.href}>
+              <Link key={link.href} to={link.href} onClick={onSectionNav(link.href)}>
                 {link.label}
               </Link>
             ))}
@@ -164,7 +186,7 @@ export function Layout() {
         hidden={!open}
       >
         {copy.nav.map((link) => (
-          <Link key={link.href} to={link.href} onClick={() => setOpen(false)}>
+          <Link key={link.href} to={link.href} onClick={onSectionNav(link.href)}>
             {link.label}
           </Link>
         ))}
