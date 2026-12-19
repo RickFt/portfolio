@@ -615,18 +615,18 @@ export const missions: Mission[] = [
       en: "Montreuil · September 2023 – September 2026",
     },
     lede: {
-      fr: "J’ai passé trois ans sur une application de prêt-emprunt de titres financiers. C’est un système de marché critique, utilisé avec le front-office, les quantitatifs et les testeurs, dans un cadre réglementé.",
-      en: "I spent three years on a securities lending and borrowing application. It is a critical market system, used with the front office, the quants and the testers, inside a regulated setting.",
+      fr: "J’ai passé trois ans sur une application de prêt-emprunt de titres financiers. C’est un système de marché critique, utilisé par toute la chaîne (front, middle et back office), dans un cadre réglementé.",
+      en: "I spent three years on a securities lending and borrowing application. It is a critical market system used across the full chain (front, middle and back office), inside a regulated setting.",
     },
     points: {
       fr: [
         "Développement de fonctionnalités pour des systèmes de trading critiques, et accélération d’algorithmes de traitement de flux financiers.",
-        "Travail quotidien avec le front-office, les quantitatifs et les testeurs, dans un cadre réglementé : revues de code, tests unitaires, CI.",
+        "Travail quotidien avec toute la chaîne du marché (front, middle et back office), dans un cadre réglementé : revues de code, tests unitaires, CI.",
         "Outil centralisé de tests automatisés pour l’application : j’ai dû porter seul tout le scope (benchmarking, choix des techs, exécution, suivi).",
       ],
       en: [
         "Feature work on critical trading systems, and faster algorithms for financial flow processing.",
-        "Day-to-day work with the front office, quants and testers, in a regulated setting: code review, unit tests, CI.",
+        "Day-to-day work with the full market chain (front, middle and back office), in a regulated setting: code review, unit tests, CI.",
         "A centralised automated testing tool for the application: I had to own the full scope alone (benchmarking, tech choices, execution, follow-up).",
       ],
     },
